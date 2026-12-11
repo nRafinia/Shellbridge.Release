@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/apple-touch-icon.png" alt="Shellbridge logo" width="96" height="96"></p>
+<p align="center"><img src="docs/assets/icon-256.png" alt="Shellbridge logo" width="128" height="128"></p>
 
 <h1 align="center">Shellbridge</h1>
 
@@ -33,7 +33,7 @@ Get the file for your system from the [latest release](https://github.com/nRafin
 | Linux (arm64) | `Shellbridge-<version>-linux-arm64.tar.gz` | Single-file app, .NET runtime bundled |
 | Android | `Shellbridge-<version>-android.apk` | Sideload the APK (`-android-unsigned.apk` if the release was built without signing keys) |
 
-Not every platform has a file in every release yet. The [website download page](https://nrafinia.github.io/Shellbridge.Release/features/download.html) lists what the latest release contains and links each file directly.
+If a release lacks a file for your system, check an earlier one. The [website download page](https://nrafinia.github.io/Shellbridge.Release/features/download.html) lists what the latest release contains and links each file directly.
 
 ### Install notes
 
