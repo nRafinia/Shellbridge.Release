@@ -1,1 +1,252 @@
-# Shellbridge.Release
+<p align="center"><img src="docs/assets/apple-touch-icon.png" alt="Shellbridge logo" width="96" height="96"></p>
+
+<h1 align="center">Shellbridge</h1>
+
+<p align="center"><strong>A cross-platform SSH client with server monitoring, fleet automation, an AI assistant that asks first, and self-hosted end-to-end encrypted sync.</strong></p>
+
+<p align="center">
+<a href="https://github.com/nRafinia/Shellbridge.Release/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/nRafinia/Shellbridge.Release?color=f2a900&label=release"></a>
+<a href="https://github.com/nRafinia/Shellbridge.Release/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/nRafinia/Shellbridge.Release/total?color=8fb573"></a>
+<img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-a59c8c">
+</p>
+
+<p align="center"><a href="https://nrafinia.github.io/Shellbridge.Release/">Website</a> &middot; <a href="https://nrafinia.github.io/Shellbridge.Release/features/download.html">Download page</a> &middot; <a href="https://nrafinia.github.io/Shellbridge.Release/features/index.html">All features</a> &middot; <a href="https://nrafinia.github.io/Shellbridge.Release/features/sync-server.html">Self-host the sync server</a></p>
+
+<p align="center"><img src="docs/assets/shots/monitor.webp" alt="Shellbridge Monitor with live CPU, memory, network and load charts and a process list" width="820"></p>
+
+<p align="center">
+<img src="docs/assets/shots/ai-story.webp" alt="Terminal with the AI assistant asking approval to run a command" width="270">
+<img src="docs/assets/shots/fleet-approval.webp" alt="Fleet running a script on many servers" width="270">
+<img src="docs/assets/shots/team-vaults.webp" alt="Team vaults" width="270">
+</p>
+
+## Download
+
+Get the file for your system from the [latest release](https://github.com/nRafinia/Shellbridge.Release/releases/latest). Files are named `Shellbridge-<version>-<os>-<arch>.<ext>`.
+
+| Platform | File | Notes |
+| --- | --- | --- |
+| Windows (x64) | `Shellbridge-<version>-windows-x64.zip` | Unzip and run `Shellbridge.App.exe` |
+| macOS (Apple Silicon) | `Shellbridge-<version>-macos-arm64.zip` | Contains `Shellbridge.app` |
+| macOS (Intel) | `Shellbridge-<version>-macos-x64.zip` | Contains `Shellbridge.app` |
+| Linux (x64) | `Shellbridge-<version>-linux-x64.tar.gz` | Single-file app, .NET runtime bundled |
+| Linux (arm64) | `Shellbridge-<version>-linux-arm64.tar.gz` | Single-file app, .NET runtime bundled |
+| Android | `Shellbridge-<version>-android.apk` | Sideload the APK (`-android-unsigned.apk` if the release was built without signing keys) |
+
+Not every platform has a file in every release yet. The [website download page](https://nrafinia.github.io/Shellbridge.Release/features/download.html) lists what the latest release contains and links each file directly.
+
+### Install notes
+
+- **Windows:** unzip and run `Shellbridge.App.exe`.
+- **macOS:** unzip and move `Shellbridge.app` to Applications. The app is only ad-hoc signed and not notarized, so macOS blocks the first launch of a downloaded copy. Right-click the app and choose Open, or remove the quarantine flag once:
+  ```
+  xattr -dr com.apple.quarantine Shellbridge.app
+  ```
+- **Linux:** needs a desktop with X11 or Wayland/XWayland.
+  ```
+  tar xzf Shellbridge-<version>-linux-x64.tar.gz
+  ./Shellbridge/Shellbridge.App
+  ```
+  The archive also holds `shellbridge.desktop` and `shellbridge.png` for a menu entry: copy them to `~/.local/share/applications/` and `~/.local/share/icons/`, and set `Exec=` to the absolute path of `Shellbridge.App`.
+- **Android:** open the APK on the device and allow installs from your browser or file manager when asked.
+
+### Verify the download
+
+Each release includes `SHA256SUMS.txt`. Put it next to the file and run:
+
+```
+sha256sum -c SHA256SUMS.txt --ignore-missing      # Linux
+shasum -a 256 -c SHA256SUMS.txt --ignore-missing  # macOS
+Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windows PowerShell, compare by eye
+```
+
+### Requirements
+
+- Windows 10 or newer, x64
+- macOS 11 or newer, Apple Silicon or Intel
+- Linux x64 or arm64 with a desktop (X11 or Wayland/XWayland)
+- Android 7.0 or newer (arm64 or x64)
+
+## Highlights
+
+- **One window for the whole job:** SSH, SFTP, port forwarding, server Monitor, systemd, cron, containers and Fleet scripts, instead of a terminal plus five other tools.
+- **Zero-knowledge sync you host yourself:** your server only ever stores ciphertext and opaque key envelopes.
+- **An AI assistant that asks first:** off until you add a provider, and every command needs your approval unless you turn on Auto-run for a tab.
+- **Teams:** shared vaults with Owner, Admin, Editor and Viewer roles and pinned member keys.
+- **Desktop and phone:** the same app on Windows, macOS, Linux and Android.
+- **Its own terminal engine:** truecolor, mouse reporting, 16 panes per workspace, tmux integration and 8 themes.
+
+## Features
+
+111 features at the time of writing. Open a category for the list; the [website](https://nrafinia.github.io/Shellbridge.Release/features/index.html) has the same list with details and screenshots.
+
+<details>
+<summary><strong>Terminal</strong> (40)</summary>
+
+- **SSH sessions.** Password, key, certificate, keyboard-interactive and ssh-agent logins, with host key checks.
+- **Telnet.** Telnet hosts for switches, routers and older gear.
+- **Serial ports.** Baud rate, parity, stop bits and flow control (none, XON/XOFF, RTS/CTS). Desktop only.
+- **Local shell.** ConPTY on Windows, a pseudo-terminal on Linux and macOS. Choose the shell and a start directory.
+- **PowerShell shell integration.** Local PowerShell sessions can report where each command starts and ends.
+- **WSL hosts.** Open a WSL distribution as a host with its own user and start directory, or import your distributions.
+- **Terminal type, encoding and keep-alive.** Per host: the TERM value, the character set and the SSH keep-alive interval.
+- **Environment variables and sets.** Per-host variables, plus named environment sets that you attach to hosts and groups.
+- **Terminal profiles.** Reusable terminal looks you assign to hosts and groups.
+- **Startup snippet.** Run a snippet automatically when a host connects.
+- **Own xterm engine.** Truecolor, alternate screen, scroll regions, bracketed paste, wide characters and scrollback, written for Shellbridge.
+- **Mouse reporting.** Normal, button-event and any-event tracking in SGR and urxvt encodings, focus events and alternate scroll.
+- **Links, clipboard and dynamic colours.** Understands OSC 8 hyperlinks, OSC 52 clipboard writes and OSC 4, 10, 11 and 12 colour changes.
+- **Search the scrollback.** Find text with case-sensitive, regular-expression and backwards options.
+- **Cursor, scrollback and bell options.** Scrollback lines, cursor style and blink, line height, bold-is-bright and the bell behaviour.
+- **Readable colours.** Colour pairs that would be unreadable are adjusted for you. You can switch it off.
+- **Eight terminal themes.** Default, Solarized Dark and Light, Dracula, Nord, Monokai, One Dark and Gruvbox Dark, plus a light or dark app theme.
+- **Fonts.** Bundled Cascadia Mono, or any installed monospace font, with a per-host override.
+- **Right-to-left text.** The renderer shapes right-to-left scripts such as Persian, Arabic and Hebrew.
+- **Keyword highlighting.** Colour words such as errors and warnings with your own rules, optionally inside full-screen apps.
+- **Triggers.** React to output: highlight a line, show a notification or send fixed text. Scope a trigger to hosts or groups.
+- **Copy and paste options.** Copy on select, right-click paste, Ctrl+C/V/X, confirmation for multi-line paste and word separators.
+- **Split panes and workspaces.** Up to 16 panes per workspace in columns, rows or a grid. Save a workspace and reopen it in one click.
+- **Broadcast input.** Type once and send keystrokes to every pane of a workspace.
+- **Tabs that tear off.** Drag a tab into its own window, or send it back, from the tab menu too.
+- **Restored tabs.** Tabs and splits come back after you unlock the profile.
+- **Tab colours and tool panels.** Colour tabs, and open Files, Containers, Notes, Snippets or the AI assistant beside the shell.
+- **Command palette.** One search box for hosts, tabs, snippets, sections and settings.
+- **Customisable shortcuts.** See and change the keyboard shortcuts used across the app.
+- **Snippets.** Organised in packages, pasted or run, run on many hosts, or run at startup.
+- **Smart autocomplete.** Suggestions ranked by use (frecency) on each host, with ghost text. Secrets are kept out of the history.
+- **Command blocks.** Shell integration marks where each command starts and ends so you can move between them.
+- **tmux sessions.** List, attach, create and kill tmux sessions from the tab, auto-attach a session per host, and set your tmux prefix.
+- **Host notes runbook.** Markdown notes per host. Code blocks have Copy and Run in terminal buttons.
+- **Session sharing.** Share a live terminal end-to-end encrypted. Guests can ask for control, or you can allow typing for everyone.
+- **Session logs and replay.** Per-host logs with bookmarks and comments, a viewer, replay and export. Team logs are encrypted.
+- **Hosts, groups and tags.** Nested groups with inherited settings, tags, search, sorting and a card or list view.
+- **Quick connect.** Type user@host:port or an ssh command line in the Hosts page and press Enter.
+- **OS icons and detection.** Hosts show the operating system icon, detected from the server when you connect.
+- **Server status bar.** The status bar of an SSH tab shows the connection and a live CPU reading for the server.
+
+</details>
+
+<details>
+<summary><strong>Files and transfers</strong> (10)</summary>
+
+- **Dual-pane SFTP file manager.** Local to remote and remote to remote, with drag and drop, filters, hidden files and a drives list.
+- **Transfer queue and conflict policies.** A queue with review before you start, parallel transfers you can limit, and a policy for files that already exist.
+- **Edit remote files locally.** Open a remote file in your own editor and it is uploaded again when you save. Choose the program in Settings.
+- **Copy and paste files.** Copy and paste files inside the file manager.
+- **Root access in the file manager.** Switch an SSH pane to root through sudo. The password is asked only when sudo asks, and is never stored.
+- **FTP and FTPS.** FTP hosts with explicit or implicit TLS, or anonymous login.
+- **S3 buckets.** Open an S3 or S3-compatible bucket with a custom endpoint, region, and path-style option. Keys live in the keychain.
+- **Files panel in the terminal.** Browse the current host next to your shell without leaving the tab.
+- **Start folder per host.** Choose where the file manager opens for each host.
+- **ZModem.** Receive and send files with sz and rz inside a terminal tab, with a progress card.
+
+</details>
+
+<details>
+<summary><strong>Network</strong> (13)</summary>
+
+- **Port forwarding.** Local, remote and dynamic (SOCKS) rules that you start and stop with one click.
+- **Jump hosts.** Chain hosts through as many hops as you need.
+- **Proxies.** Reusable SOCKS5 and HTTP proxies, with optional login, picked per host or group.
+- **Port knocking.** Send an optional knock sequence of TCP or UDP ports before connecting to an SSH or Telnet host.
+- **Ping chart.** Continuous ping with a live chart, loss, jitter, min, average and max.
+- **MTR and traceroute.** See where the path breaks, with per-hop statistics.
+- **DNS, subnet and port scan.** A DNS lookup, a subnet calculator and a port scan in the same window.
+- **Run tools from a server.** Run the network tools from this device or from any SSH host.
+- **Online and offline dots.** A green or grey dot per host in the Hosts list, checked in the background (you can turn it off).
+- **Wake-on-LAN.** Send a magic packet from the host menu, or wake the machine before connecting and wait for it.
+- **Remote Desktop (RDP).** Embedded on Windows or in the system client. Full screen, clipboard, drive and printer redirection are per-host options.
+- **VNC.** VNC hosts open in a tab with view-only, scaling and shared-session options.
+- **Ping, traceroute and port check from the host menu.** Right from a host, no typing.
+
+</details>
+
+<details>
+<summary><strong>Servers</strong> (15)</summary>
+
+- **Monitor.** Live CPU, memory, network and load charts, disks, interfaces and a process list with Kill and Force kill.
+- **Monitor overview and alerts.** Watch several servers at once and get alerts for full disks, sustained high CPU and unreachable servers.
+- **System: systemd.** Start, stop, restart, reload, enable and disable services, optionally with sudo.
+- **System: journal logs.** Filter and follow the journal of a service or the whole host.
+- **Scheduler: cron.** Edit a user crontab as plain sentences with the next runs, enable, disable and run now.
+- **Scheduler: updates.** See pending package updates for a server.
+- **Docker and Kubernetes.** Shell, logs, start, stop and restart for containers, grouped by compose project or namespace.
+- **WSL containers (wslc).** Manage wslc containers grouped by their compose network.
+- **Proxmox and Hyper-V guests.** List virtual machines from Proxmox and Hyper-V, open a console, and use the SSH button on Proxmox guests.
+- **Containers panel in a tab.** A side panel in an SSH tab shows the containers of that host.
+- **Fleet scripts.** Run one script on many servers with a concurrency limit, time limit and a rule for stopping after failures.
+- **Fleet sudo, Stop and rerun.** A sudo password asked once, Stop that really kills the remote process, and rerun of failed hosts.
+- **Fleet AI mode.** One restricted assistant per server. Identical commands are approved once for all hosts.
+- **Cloud account import.** Import servers from AWS EC2, DigitalOcean, Hetzner Cloud, Azure, Google Cloud and Tailscale.
+- **Import from other tools.** Termius exports, OpenSSH config with known_hosts and keys, PuTTY (including the Windows registry) and CSV.
+
+</details>
+
+<details>
+<summary><strong>Security and teams</strong> (18)</summary>
+
+- **End-to-end encrypted vaults.** Argon2id, HKDF, XChaCha20-Poly1305 and X25519. Everything is encrypted before it leaves your device.
+- **Self-hosted sync server.** Your server stores only ciphertext. Run it on Windows, Linux or in Docker.
+- **Vaults you can copy and move.** Personal, local and team vaults, with copy or move of hosts, snippets and keys between them.
+- **Sync keys and identities toggle.** Choose whether keychain items are synced at all.
+- **Switch sync servers safely.** Moving to a new server detaches team vaults instead of deleting them.
+- **Require sync at app start.** A team vault can be locked until the device has synced, so removed members cannot work offline.
+- **Teams and shared vaults.** Teams with Owner, Admin, Editor and Viewer roles, and vaults each team can use.
+- **Key pinning and rotation.** Members' keys are pinned on first use, a changed key is refused, and a vault key is rotated when someone loses access.
+- **Approval for shared items.** Startup snippets and trigger text from a team vault run only after you approve them, and so do shared RDP drive redirections.
+- **Host key verification.** Known hosts with a warning when a host key or its type changes.
+- **Keys and certificates.** Generate or import Ed25519, ECDSA and RSA keys, use OpenSSH user certificates, and export a key to a host's authorized_keys.
+- **Identities.** Save a username with a password or key once and reuse it on many hosts.
+- **SSH agent and Pageant.** Authenticate through your running ssh-agent or, on Windows, Pageant.
+- **Password managers.** Fetch host passwords from Bitwarden, KeePassXC or 1Password when you connect.
+- **TOTP auto-answer.** Store a TOTP secret on a host, group or identity and Shellbridge answers one-time-code prompts.
+- **Master password and auto-lock.** Change your master password, and lock the app automatically after a time you choose.
+- **Encrypted export and import.** Export your data to a passphrase-protected file and import it, with or without keychain items.
+- **Plain warnings about recovery.** The first-run and unlock screens explain how your data is protected and that a forgotten password cannot be recovered.
+
+</details>
+
+<details>
+<summary><strong>AI assistant</strong> (6)</summary>
+
+- **AI assistant panel.** Ask questions about a terminal, or switch to Agent mode and let it run commands that you approve one by one.
+- **Approval for every command.** Run, edit then run, skip or stop. Auto-run is a per-tab switch and off by default.
+- **Dockable panel.** Put the assistant on the right, left or bottom of the tab.
+- **Step limit.** A cap on how many steps one agent run can take.
+- **Your provider.** Anthropic, an OpenAI-compatible endpoint (a local one such as Ollama works over loopback) or the Claude Code CLI. Off until you configure it.
+- **Fleet AI.** The same approval flow across many servers at once.
+
+</details>
+
+<details>
+<summary><strong>Android</strong> (9)</summary>
+
+- **Android app.** The same app on your phone: terminal, SFTP, Monitor, Fleet, network tools and your synced vault.
+- **Touch terminal.** Drag to scroll, long-press for select, copy and paste, and the keyboard opens only on a tap.
+- **Extra keys bar.** Esc, Tab, Ctrl, Alt and arrow keys above the phone keyboard.
+- **Pinch and volume keys for font size.** Pinch the terminal, or turn on the volume keys, to change the font size.
+- **Home-screen host shortcuts.** Pin a host to the Android home screen and open it directly.
+- **Built for small screens.** Compact layouts, in-view dialogs and the phone back button closes what is open.
+- **Phone storage and files.** Browse the phone's storage in the file manager.
+- **Keep-alive for long sessions.** Long-lived connections hold a keep-alive lease.
+- **Ping on Android.** Ping and traceroute work by running the system ping utility.
+
+</details>
+
+## Security in short
+
+- Your master password goes through Argon2id and is split with HKDF into an `AuthKey` (sent to the server) and a `MasterKey` that never leaves your device.
+- Vault records are encrypted on your device with XChaCha20-Poly1305. Team vault keys are shared with X25519 and an authenticated seal envelope, and members' public keys are pinned on first use.
+- The sync server is zero-knowledge: it sees ciphertext and opaque key envelopes only.
+- There is no password recovery. If you forget the master password, the data cannot be decrypted.
+- The apps only connect to a sync server over HTTPS (plain HTTP is accepted for localhost only).
+
+The full threat model and a list of known gaps is on the [Security page](https://nrafinia.github.io/Shellbridge.Release/features/security.html).
+
+## Self-hosted sync server
+
+Sync is optional: without it, vaults are encrypted files on your disk and work offline. If you want sync or teams, run the server yourself with Docker, a Linux install script or on Windows. See [Self-host the sync server](https://nrafinia.github.io/Shellbridge.Release/features/sync-server.html).
+
+## Feedback and issues
+
+Found a bug or missing something? Open an issue in [this repository's Issues](https://github.com/nRafinia/Shellbridge.Release/issues).
