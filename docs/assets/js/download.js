@@ -41,13 +41,13 @@
   function load() {
     try {
       var c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-      if (c && c.assets) return Promise.resolve(c);
+      if (c && c.assets && c.at && Date.now() - c.at < 600000) return Promise.resolve(c); // re-check every 10 minutes
     } catch (e) { /* storage blocked or bad cache */ }
     return fetch(API, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (j) {
-      var rel = { tag: j.tag_name, url: j.html_url, assets: (j.assets || []).map(function (a) { return { name: a.name, size: a.size, url: a.browser_download_url }; }) };
+      var rel = { at: Date.now(), tag: j.tag_name, url: j.html_url, assets: (j.assets || []).map(function (a) { return { name: a.name, size: a.size, url: a.browser_download_url }; }) };
       try { sessionStorage.setItem(KEY, JSON.stringify(rel)); } catch (e) { /* storage blocked */ }
       return rel;
     });
