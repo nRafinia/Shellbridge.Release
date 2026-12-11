@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-host the sync server | Shellbridge</title>
+<meta name="description" content="Run the Shellbridge sync server on Docker, Linux or Windows. Zero-knowledge storage: the server holds only ciphertext. docker-compose example included.">
+<meta name="theme-color" content="#12110f">
+<link rel="canonical" href="https://nrafinia.github.io/Shellbridge.Release/features/sync-server.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shellbridge">
+<meta property="og:title" content="Self-host the sync server | Shellbridge">
+<meta property="og:description" content="Run the Shellbridge sync server on Docker, Linux or Windows. Zero-knowledge storage: the server holds only ciphertext. docker-compose example included.">
+<meta property="og:url" content="https://nrafinia.github.io/Shellbridge.Release/features/sync-server.html">
+<meta property="og:image" content="https://nrafinia.github.io/Shellbridge.Release/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self-host the sync server | Shellbridge">
+<meta name="twitter:description" content="Run the Shellbridge sync server on Docker, Linux or Windows. Zero-knowledge storage: the server holds only ciphertext. docker-compose example included.">
+<meta name="twitter:image" content="https://nrafinia.github.io/Shellbridge.Release/assets/og.png">
+<script>try{var t=localStorage.getItem('sb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div><div class="bg-scan" aria-hidden="true"></div><div class="bg-noise" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="28" height="28">Shellbridge</a>
+<button class="icon-btn burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="nav-links" id="nav-links" aria-label="Main">
+<div class="has-mega"><button class="mega-btn" type="button" aria-expanded="false" aria-controls="mega">Features<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="mega" id="mega"><div class="mega-grid"><a class="mega-item" href="../features/terminal.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg><span><strong>Terminal</strong><small>SSH, Telnet, serial, local shells, workspaces, tmux</small></span></a><a class="mega-item" href="../features/files.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span><strong>Files</strong><small>SFTP, root access, FTP, S3, ZModem</small></span></a><a class="mega-item" href="../features/network.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span><strong>Network</strong><small>Forwarding, jump hosts, knocking, network tools</small></span></a><a class="mega-item" href="../features/servers.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg><span><strong>Servers</strong><small>Monitor, systemd, cron, containers, Fleet</small></span></a><a class="mega-item" href="../features/security.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><strong>Security</strong><small>Encrypted vaults, teams, keychain, 2FA</small></span></a><a class="mega-item" href="../features/ai.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><span><strong>AI assistant</strong><small>Ask or Agent, with approval for every command</small></span></a><a class="mega-item" href="../features/mobile.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span><strong>Mobile</strong><small>Android app, touch terminal, shortcuts</small></span></a></div><div class="mega-foot"><a href="../features/index.html">All features &rarr;</a><a href="../features/download.html">Download</a><a href="../features/sync-server.html">Self-host the sync server</a></div></div></div>
+<a href="../features/security.html">Security</a><a href="../features/sync-server.html" aria-current="page">Self-host</a><a class="btn btn-primary btn-sm" data-magnetic href="../features/download.html" style="margin-left:.4rem">Download</a>
+<button class="icon-btn nav-theme" data-theme-toggle type="button" aria-label="Toggle light or dark theme"><svg class="theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button></nav>
+</div></header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Features</a> / Self-host</p>
+<span class="eyebrow">Self-host</span>
+<h1 class="reveal">Your sync server, your rules</h1>
+<p class="lede reveal">An ASP.NET Core server with an SQLite database. It stores ciphertext and opaque key envelopes, never your data. It runs on Linux, Windows or Docker, and it is optional: Shellbridge works fully offline with a local encrypted vault.</p>
+<div class="split" style="margin-top:2rem"><div class="reveal left">
+<h2>What you need</h2>
+<ul><li><strong>Two secrets</strong> of at least 32 bytes each, different from each other: <code>Auth__Pepper</code> and <code>Jwt__Key</code>. The server refuses to start without them.</li>
+<li><strong>HTTPS in front.</strong> The apps connect over HTTPS only (except to localhost), so put a TLS reverse proxy such as Caddy or nginx in front of port 5080.</li>
+<li><strong>A backup</strong> of the keys together with the data volume. Losing the pepper locks every user out; losing the JWT key signs everyone out.</li></ul>
+<p>Generate a secret:</p>
+<pre class="code"><code>openssl rand -base64 48</code></pre>
+</div><div class="reveal right">
+<div class="dnode dev"><b>Your devices</b><small>encrypt, then sync</small></div><div class="dflow"><i></i><i style="--d:1.3s"></i><em>ciphertext over HTTPS</em></div>
+<div class="dnode"><b>TLS reverse proxy</b><small>Caddy, nginx, IIS/ARR</small></div><div class="dflow"><i style="--d:.6s"></i></div>
+<div class="dnode server"><b>Shellbridge server :5080</b><small>sees ciphertext only</small></div></div></div>
+<h2 id="docker" style="font-size:1.9rem">Docker</h2>
+<p>Create a <code>.env</code> next to the file with <code>SHELLBRIDGE_PEPPER</code> and <code>SHELLBRIDGE_JWT_KEY</code>, never commit it, then run <code>docker compose up -d</code>. The image is built for linux/amd64 and linux/arm64, runs as a non-root user and keeps the database in the <code>/data</code> volume.</p>
+<pre class="code"><code>services:
+  shellbridge-server:
+    image: ghcr.io/nrafinia/shellbridge-server:latest   # or pin a version, e.g. :1.0.0
+    restart: unless-stopped
+    ports:
+      - &quot;5080:5080&quot;
+    environment:
+      Auth__Pepper: ${SHELLBRIDGE_PEPPER:?set SHELLBRIDGE_PEPPER (at least 32 bytes)}
+      Jwt__Key: ${SHELLBRIDGE_JWT_KEY:?set SHELLBRIDGE_JWT_KEY (at least 32 bytes)}
+      # Set to true only when the port is reachable solely through your reverse proxy.
+      Server__TrustForwardedHeaders: &quot;false&quot;
+    volumes:
+      - shellbridge-data:/data
+
+volumes:
+  shellbridge-data:</code></pre>
+<h2 id="linux" style="font-size:1.9rem;margin-top:3rem">Linux (systemd)</h2>
+<p>Extract the server archive, then run the installer as root. It creates a service user, generates the two keys, and sets up a systemd unit. Re-running it upgrades in place and never touches your data or keys.</p>
+<pre class="code"><code>sudo ./install.sh                              # plain HTTP on 0.0.0.0:5080, use your own TLS proxy
+sudo ./install.sh --domain sync.example.com    # also installs Caddy for automatic HTTPS
+sudo ./install.sh --uninstall                  # remove service and program, keep data and keys</code></pre>
+<h2 id="windows" style="font-size:1.9rem;margin-top:3rem">Windows</h2>
+<p>Unzip <code>Shellbridge.Server.exe</code> (self-contained x64) and set the environment variables, then run it in a console to try it. For a service, wrap it with a tool such as NSSM, because it is a plain console host.</p>
+<pre class="code"><code>set ASPNETCORE_ENVIRONMENT=Production
+set ASPNETCORE_URLS=http://0.0.0.0:5080
+set Auth__Pepper=&lt;generated value&gt;
+set Jwt__Key=&lt;generated value&gt;
+set ConnectionStrings__Default=Data Source=C:\ProgramData\Shellbridge\shellbridge.db
+Shellbridge.Server.exe</code></pre>
+<p>Open <code>http://localhost:5080/health</code>. It answers <code>ok</code>. Allow the port in the firewall only for your proxy.</p>
+<h2 style="font-size:1.9rem;margin-top:3rem">Then, in the app</h2>
+<ol><li>Settings &rarr; Account &rarr; sign in or register against your server URL.</li><li>Sign in on your other devices. Each derives its keys from your master password.</li><li>Create a team and a shared vault when you need one.</li></ol>
+<div class="note">The server is released separately from the apps, by tag. Check the project's releases for the current version, and read the SECURITY document before you expose a server to the internet.</div>
+<div class="next"><a href="security.html"><strong>Security</strong><small>Continue &rarr;</small></a><a href="download.html"><strong>Download</strong><small>Continue &rarr;</small></a><a href="index.html"><strong>All features</strong><small>Search and filter</small></a></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="../index.html"><img src="../assets/favicon.svg" alt="" width="30" height="30">Shellbridge</a>
+<p style="margin-top:.8rem;max-width:34ch">A cross-platform SSH client with an end-to-end-encrypted, self-hosted sync server. Built with .NET and Avalonia.</p></div>
+<div><h4>Product</h4><a href="../features/index.html">All features</a><a href="../features/terminal.html">Terminal</a><a href="../features/files.html">Files</a><a href="../features/network.html">Network</a></div>
+<div><h4>Platform</h4><a href="../features/servers.html">Servers</a><a href="../features/security.html">Security</a><a href="../features/ai.html">AI assistant</a><a href="../features/mobile.html">Android</a></div>
+<div><h4>Get it</h4><a href="../features/download.html">Download</a><a href="../features/sync-server.html">Self-host sync</a><a href="https://github.com/nRafinia/Shellbridge.Release/releases">Release notes</a><a href="https://github.com/nRafinia/Shellbridge.Release">GitHub</a></div>
+</div>
+<div class="foot-bottom"><span>&copy; <span data-year>2026</span> Shellbridge</span><span>No trackers. No cookies. No external requests from this site.</span></div>
+</div></footer>
+<script src="../assets/js/common.js"></script>
+</body>
+</html>
