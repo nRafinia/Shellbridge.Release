@@ -78,10 +78,10 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 
 ## Features
 
-111 features at the time of writing. Open a category for the list; the [website](https://nrafinia.github.io/Shellbridge.Release/features/index.html) has the same list with details and screenshots.
+126 features at the time of writing. Open a category for the list; the [website](https://nrafinia.github.io/Shellbridge.Release/features/index.html) has the same list with details and screenshots.
 
 <details>
-<summary><strong>Terminal</strong> (40)</summary>
+<summary><strong>Terminal</strong> (42)</summary>
 
 - **SSH sessions.** Password, key, certificate, keyboard-interactive and ssh-agent logins, with host key checks.
 - **Telnet.** Telnet hosts for switches, routers and older gear.
@@ -123,6 +123,8 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Quick connect.** Type user@host:port or an ssh command line in the Hosts page and press Enter.
 - **OS icons and detection.** Hosts show the operating system icon, detected from the server when you connect.
 - **Server status bar.** The status bar of an SSH tab shows the connection and a live CPU reading for the server.
+- **System notifications.** Alerts, finished transfers and triggers can show a system notification while the app is in the background. Text is generic while the app is locked.
+- **Optional Native AOT build.** Extra, experimental download files for desktop that start faster. The regular build stays the default. In the AOT build embedded RDP and per-host SSH environment variables are off.
 
 </details>
 
@@ -143,7 +145,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 </details>
 
 <details>
-<summary><strong>Network</strong> (13)</summary>
+<summary><strong>Network</strong> (14)</summary>
 
 - **Port forwarding.** Local, remote and dynamic (SOCKS) rules that you start and stop with one click.
 - **Jump hosts.** Chain hosts through as many hops as you need.
@@ -158,11 +160,12 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Remote Desktop (RDP).** Embedded on Windows or in the system client. Full screen, clipboard, drive and printer redirection are per-host options.
 - **VNC.** VNC hosts open in a tab with view-only, scaling and shared-session options.
 - **Ping, traceroute and port check from the host menu.** Right from a host, no typing.
+- **Web pages through an SSH tunnel.** Save a host's web page and open it in your browser through a temporary tunnel on this device. It ends on stop, lock or quit.
 
 </details>
 
 <details>
-<summary><strong>Servers</strong> (15)</summary>
+<summary><strong>Servers</strong> (20)</summary>
 
 - **Monitor.** Live CPU, memory, network and load charts, disks, interfaces and a process list with Kill and Force kill.
 - **Monitor overview and alerts.** Watch several servers at once and get alerts for full disks, sustained high CPU and unreachable servers.
@@ -179,11 +182,16 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Fleet AI mode.** One restricted assistant per server. Identical commands are approved once for all hosts.
 - **Cloud account import.** Import servers from AWS EC2, DigitalOcean, Hetzner Cloud, Azure, Google Cloud and Tailscale.
 - **Import from other tools.** Termius exports, OpenSSH config with known_hosts and keys, PuTTY (including the Windows registry) and CSV.
+- **Server: firewall.** Change ufw and firewalld rules. nftables and iptables are read-only. A change that would block your SSH session is refused, and a risky change is undone by the server after 60 seconds unless a new SSH login works.
+- **Server: users and SSH keys.** See a server's Linux accounts and authorized SSH keys, add or remove keys, lock accounts. Changes that would lock your own connection out are refused or ask twice. Accounts are never deleted.
+- **Server: web servers and certificates.** Read nginx, Apache and Caddy sites and certificates, and enable or disable a site. The configuration is tested right after the change, and a failed test undoes it.
+- **Server: WireGuard.** See WireGuard interfaces and peers of a server, and add or remove a peer without a restart. Private keys are removed on the server and never sent to the app.
+- **Server: security check.** A read-only check of SSH settings, updates, firewall, open ports, accounts and time, with commands to copy. It changes nothing by itself.
 
 </details>
 
 <details>
-<summary><strong>Security and teams</strong> (18)</summary>
+<summary><strong>Security and teams</strong> (23)</summary>
 
 - **End-to-end encrypted vaults.** Argon2id, HKDF, XChaCha20-Poly1305 and X25519. Everything is encrypted before it leaves your device.
 - **Self-hosted sync server.** Your server stores only ciphertext. Run it on Windows, Linux or in Docker.
@@ -203,6 +211,11 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Master password and auto-lock.** Change your master password, and lock the app automatically after a time you choose.
 - **Encrypted export and import.** Export your data to a passphrase-protected file and import it, with or without keychain items.
 - **Plain warnings about recovery.** The first-run and unlock screens explain how your data is protected and that a forgotten password cannot be recovered.
+- **Two-step sign-in for the sync account.** A new device can be asked for an authenticator app code or a one-time recovery code after the password. Devices that are already signed in are never asked.
+- **Approve a sign-in on your phone.** Send the request to your phone, type the number the computer shows and confirm with your fingerprint. A typed code always works too.
+- **Fingerprint unlock (Android only).** Unlock with a fingerprint on Android 11 and newer. Optional; the master password always works and is never stored.
+- **Passwords for RDP and VNC on a phone.** Where the password manager tools cannot run, an RDP or VNC host asks for its password and says why.
+- **Two-step first-run screen.** The first step asks whether to create a profile or use an existing account; the second asks for the master password.
 
 </details>
 
@@ -219,17 +232,19 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 </details>
 
 <details>
-<summary><strong>Android</strong> (9)</summary>
+<summary><strong>Android</strong> (11)</summary>
 
 - **Android app.** The same app on your phone: terminal, SFTP, Monitor, Fleet, network tools and your synced vault.
 - **Touch terminal.** Drag to scroll, long-press for select, copy and paste, and the keyboard opens only on a tap.
 - **Extra keys bar.** Esc, Tab, Ctrl, Alt and arrow keys above the phone keyboard.
+- **Swipe gestures.** Give one-finger and two-finger swipes an action: the next tab, the next tmux or screen window, or keys of your own.
 - **Pinch and volume keys for font size.** Pinch the terminal, or turn on the volume keys, to change the font size.
 - **Home-screen host shortcuts.** Pin a host to the Android home screen and open it directly.
 - **Built for small screens.** Compact layouts, in-view dialogs and the phone back button closes what is open.
 - **Phone storage and files.** Browse the phone's storage in the file manager.
 - **Keep-alive for long sessions.** Long-lived connections hold a keep-alive lease.
 - **Ping on Android.** Ping and traceroute work by running the system ping utility.
+- **Fingerprint unlock.** Android only, optional, on Android 11 and newer. The master password always works.
 
 </details>
 
