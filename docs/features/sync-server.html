@@ -47,18 +47,54 @@
 <span class="eyebrow">Self-host</span>
 <h1 class="reveal">Your sync server, your rules</h1>
 <p class="lede reveal">An ASP.NET Core server with an SQLite database. It stores ciphertext and opaque key envelopes, never your data. It runs on Linux, Windows or Docker, and it is optional: Shellbridge works fully offline with a local encrypted vault.</p>
-<div class="split" style="margin-top:2rem"><div class="reveal left">
-<h2>What you need</h2>
-<ul><li><strong>Two secrets</strong> of at least 32 bytes each, different from each other: <code>Auth__Pepper</code> and <code>Jwt__Key</code>. The server refuses to start without them.</li>
-<li><strong>HTTPS in front.</strong> The apps connect over HTTPS only (except to localhost), so put a TLS reverse proxy such as Caddy or nginx in front of port 5080.</li>
-<li><strong>A backup</strong> of the keys together with the data volume. Losing the pepper locks every user out; losing the JWT key signs everyone out.</li></ul>
+<style>
+.blind-head{max-width:48rem;margin:0 auto 2.4rem;text-align:center}
+.blind-head .lede{margin-inline:auto}
+.blind-head .lede b{color:var(--text)}
+.blind-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:2.6rem;align-items:center}
+.bfig{margin:0;border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:1.2rem 1.2rem 1rem}
+.bfig svg{display:block;width:100%;height:auto}
+.bfig .bv{display:none;max-width:400px;margin-inline:auto}
+.bfig figcaption{margin-top:.9rem;color:var(--muted);font-size:.92rem;text-align:center}
+.bpts{list-style:none;margin:0;padding:0;display:grid;gap:1.6rem}
+.bpts li{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;align-items:start}
+.bpts .bico{width:3rem;height:3rem;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;color:var(--accent);background:var(--surface)}
+.bpts .bico svg{width:1.4rem;height:1.4rem}
+.bpts h3{margin:.1rem 0 .3rem;font:700 1.05rem var(--mono)}
+.bpts p{margin:0;color:var(--muted);font-size:.96rem}
+.bnote{margin:1.6rem 0 0;color:var(--muted);font-size:.9rem;display:flex;gap:.6rem;align-items:center}
+.bnote svg{flex:none;width:1.1rem;height:1.1rem;color:var(--ok)}
+.blind .btn-row{justify-content:center;margin-top:2.4rem}
+.sb-box{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.sb-dev{stroke:var(--ok)}
+.sb-srv{fill:var(--bg2);stroke:var(--warn);stroke-width:2}
+.sb-in{fill:var(--surface2);stroke:var(--line);stroke-width:1}
+.sb-bad{fill:none;stroke:var(--warn);stroke-width:1.5;stroke-dasharray:4 3}
+.sb-t{font:700 15px var(--mono);fill:var(--text)}
+.sb-h{font:700 13.5px var(--mono);fill:var(--text)}
+.sb-s{font:12.5px var(--sans);fill:var(--muted)}
+.sb-x{font:700 13px var(--mono);fill:var(--warn)}
+.sb-hx{font:12px var(--mono);fill:var(--accent);letter-spacing:.02em}
+.sb-key{font:700 13px var(--mono);fill:var(--accent)}
+.sb-fl{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:7 9;animation:sbflow 1s linear infinite}
+.sb-ar{fill:var(--accent)}
+.sb-cross{stroke:var(--warn);stroke-width:2.6;stroke-linecap:round}
+.sb-no{fill:var(--warn)}
+.sb-pulse{transform-box:fill-box;transform-origin:center;animation:sbpulse 2.8s ease-in-out infinite}
+.sb-lock{fill:none;stroke:var(--ok);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes sbflow{to{stroke-dashoffset:-16}}
+@keyframes sbpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.7;transform:scale(1.12)}}
+@media (min-width:641px){.bh .sb-s{font-size:14.5px}.bh .sb-h{font-size:15px}.bh .sb-t{font-size:17px}.bh .sb-hx{font-size:13.5px}.bh .sb-key{font-size:14.5px}.bh .sb-x{font-size:14px}}
+@media (max-width:900px){.blind-grid{grid-template-columns:1fr;gap:2rem}}
+@media (max-width:640px){.bfig{padding:.9rem .6rem .8rem}.bfig .bh{display:none}.bfig .bv{display:block}}
+@media (prefers-reduced-motion:reduce){.sb-fl,.sb-pulse{animation:none}}
+.sb-host{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5}
+.host-setup{margin:2.6rem 0 3rem}
+.bpts code{overflow-wrap:anywhere}
+</style><h2 style="font-size:1.9rem;margin-top:3rem">What you need</h2><div class="blind-grid host-setup"><figure class="bfig reveal left"><svg class="bh" viewBox="0 0 820 400" role="img" aria-labelledby="shh-t shh-d"><title id="shh-t">How a self-hosted sync server is set up</title><desc id="shh-d">Your devices seal everything before they upload it. The ciphertext travels over HTTPS to a TLS reverse proxy on your own machine, which passes it on to the Shellbridge server on port 5080. The server keeps sealed records and a login proof in an SQLite database and cannot read your data.</desc><rect class="sb-box sb-dev" x="1" y="112" width="176" height="176" rx="6"/><text class="sb-t" x="89" y="143" text-anchor="middle">Your devices</text><text class="sb-s" x="89" y="168" text-anchor="middle">seal your data</text><text class="sb-s" x="89" y="187" text-anchor="middle">before upload</text><rect class="sb-in" x="14" y="206" width="150" height="62" rx="4" style="stroke:var(--ok)"/><text class="sb-key" x="26" y="231">MasterKey</text><text class="sb-s" x="26" y="251">never leaves</text><g class="sb-lock" transform="translate(140 214)"><rect x="0" y="7" width="12" height="9" rx="2"/><path d="M3 7V5a3 3 0 016 0v2"/></g><path class="sb-fl" d="M177 200H278"/><polygon class="sb-ar" points="286,200 275,194 275,206"/><text class="sb-s" x="229" y="186" text-anchor="middle">ciphertext</text><text class="sb-s" x="229" y="224" text-anchor="middle">over HTTPS</text><rect class="sb-host" x="288" y="10" width="531" height="380" rx="8"/><text class="sb-t" x="306" y="40">Your own machine</text><rect class="sb-box" x="306" y="140" width="166" height="120" rx="6"/><text class="sb-t" x="389" y="172" text-anchor="middle">Reverse proxy</text><text class="sb-s" x="389" y="197" text-anchor="middle">Caddy, nginx, IIS</text><text class="sb-s" x="389" y="222" text-anchor="middle">has the certificate</text><path class="sb-fl" d="M472 200H562"/><polygon class="sb-ar" points="570,200 559,194 559,206"/><text class="sb-s" x="519" y="186" text-anchor="middle">port 5080</text><text class="sb-s" x="519" y="224" text-anchor="middle">inside only</text><rect class="sb-box sb-srv" x="572" y="58" width="232" height="314" rx="8"/><text class="sb-t" x="688" y="90" text-anchor="middle">Shellbridge server</text><rect class="sb-in" x="588" y="106" width="200" height="78" rx="4"/><text class="sb-h" x="602" y="130">Sealed records</text><text class="sb-hx" x="602" y="152">a9f3c0e1 7b41d2</text><text class="sb-hx" x="602" y="170">5e08ff31 c4a9&#8230;</text><rect class="sb-in" x="588" y="196" width="200" height="60" rx="4"/><text class="sb-h" x="602" y="219">Login proof</text><text class="sb-s" x="602" y="240">a hash, not a password</text><text class="sb-s" x="688" y="284" text-anchor="middle">in an SQLite database</text><rect class="sb-bad" x="591" y="306" width="194" height="40" rx="20"/><g class="sb-pulse"><circle class="sb-no" cx="613" cy="326" r="11"/><path class="sb-cross" style="stroke:var(--bg)" d="M608.5 321.5l9 9M617.5 321.5l-9 9"/></g><text class="sb-x" x="633" y="331">cannot read this</text></svg><svg class="bv" viewBox="0 0 340 700" role="img" aria-labelledby="shv-t shv-d"><title id="shv-t">How a self-hosted sync server is set up</title><desc id="shv-d">Your devices seal everything before they upload it. The ciphertext travels over HTTPS to a TLS reverse proxy on your own machine, which passes it on to the Shellbridge server on port 5080. The server keeps sealed records and a login proof in an SQLite database and cannot read your data.</desc><rect class="sb-box sb-dev" x="1" y="1" width="338" height="136" rx="6"/><text class="sb-t" x="170" y="30" text-anchor="middle">Your devices</text><text class="sb-s" x="170" y="52" text-anchor="middle">seal your data before upload</text><rect class="sb-in" x="70" y="66" width="200" height="56" rx="4" style="stroke:var(--ok)"/><text class="sb-key" x="84" y="90">MasterKey</text><text class="sb-s" x="84" y="109">never leaves</text><g class="sb-lock" transform="translate(244 76)"><rect x="0" y="7" width="12" height="9" rx="2"/><path d="M3 7V5a3 3 0 016 0v2"/></g><path class="sb-fl" d="M170 137V200"/><polygon class="sb-ar" points="170,208 164,197 176,197"/><text class="sb-s" x="186" y="176">ciphertext over HTTPS</text><rect class="sb-host" x="1" y="210" width="338" height="489" rx="8"/><text class="sb-t" x="170" y="238" text-anchor="middle">Your own machine</text><rect class="sb-box" x="14" y="254" width="312" height="80" rx="6"/><text class="sb-t" x="170" y="284" text-anchor="middle">Reverse proxy</text><text class="sb-s" x="170" y="306" text-anchor="middle">Caddy, nginx, IIS: has the certificate</text><path class="sb-fl" d="M170 334V388"/><polygon class="sb-ar" points="170,396 164,385 176,385"/><text class="sb-s" x="186" y="368">port 5080, inside only</text><rect class="sb-box sb-srv" x="14" y="398" width="312" height="288" rx="8"/><text class="sb-t" x="170" y="428" text-anchor="middle">Shellbridge server</text><rect class="sb-in" x="28" y="444" width="284" height="76" rx="4"/><text class="sb-h" x="42" y="467">Sealed records</text><text class="sb-hx" x="42" y="488">a9f3c0e1 7b41d2 5e08ff31</text><text class="sb-hx" x="42" y="506">c4a9&#8230;</text><rect class="sb-in" x="28" y="530" width="284" height="56" rx="4"/><text class="sb-h" x="42" y="553">Login proof</text><text class="sb-s" x="42" y="573">a hash, not a password</text><text class="sb-s" x="170" y="610" text-anchor="middle">in an SQLite database</text><rect class="sb-bad" x="60" y="628" width="220" height="40" rx="20"/><g class="sb-pulse"><circle class="sb-no" cx="82" cy="648" r="11"/><path class="sb-cross" style="stroke:var(--bg)" d="M77.5 643.5l9 9M86.5 643.5l-9 9"/></g><text class="sb-x" x="102" y="653">cannot read this</text></svg><figcaption>Only the proxy faces the internet. The server behind it stores what it cannot read.</figcaption></figure><div class="right"><ul class="bpts"><li class="reveal"><span class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></span><div><h3>Two secrets</h3><p><code>Auth__Pepper</code> and <code>Jwt__Key</code>: at least 32 bytes each, different from each other. The server refuses to start without them.</p></div></li><li class="reveal"><span class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><div><h3>HTTPS in front</h3><p>The apps connect over HTTPS only (except to localhost), so put a TLS reverse proxy such as Caddy or nginx in front of port 5080.</p></div></li><li class="reveal"><span class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><div><h3>A backup</h3><p>Back up the keys together with the data volume. Losing the pepper locks every user out; losing the JWT key signs everyone out.</p></div></li></ul></div></div>
 <p>Generate a secret:</p>
 <pre class="code"><code>openssl rand -base64 48</code></pre>
-</div><div class="reveal right">
-<div class="dnode dev"><b>Your devices</b><small>encrypt, then sync</small></div><div class="dflow"><i></i><i style="--d:1.3s"></i><em>ciphertext over HTTPS</em></div>
-<div class="dnode"><b>TLS reverse proxy</b><small>Caddy, nginx, IIS/ARR</small></div><div class="dflow"><i style="--d:.6s"></i></div>
-<div class="dnode server"><b>Shellbridge server :5080</b><small>sees ciphertext only</small></div></div></div>
-<h2 id="docker" style="font-size:1.9rem">Docker</h2>
+<h2 id="docker" style="font-size:1.9rem;margin-top:3rem">Docker</h2>
 <p>Create a <code>.env</code> next to the file with <code>SHELLBRIDGE_PEPPER</code> and <code>SHELLBRIDGE_JWT_KEY</code>, never commit it, then run <code>docker compose up -d</code>. The image is built for linux/amd64 and linux/arm64, runs as a non-root user and keeps the database in the <code>/data</code> volume.</p>
 <pre class="code"><code>services:
   shellbridge-server:
