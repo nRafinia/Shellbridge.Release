@@ -10,7 +10,7 @@
 <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-a59c8c">
 </p>
 
-<p align="center"><a href="https://nrafinia.github.io/Shellbridge.Release/">Website</a> &middot; <a href="https://nrafinia.github.io/Shellbridge.Release/features/download.html">Download page</a> &middot; <a href="https://nrafinia.github.io/Shellbridge.Release/features/index.html">All features</a> &middot; <a href="https://nrafinia.github.io/Shellbridge.Release/features/sync-server.html">Self-host the sync server</a></p>
+<p align="center"><a href="https://shellbridge.site/">Website</a> &middot; <a href="https://shellbridge.site/features/download.html">Download page</a> &middot; <a href="https://shellbridge.site/features/index.html">All features</a> &middot; <a href="https://shellbridge.site/features/sync-server.html">Self-host the sync server</a></p>
 
 <p align="center"><img src="docs/assets/shots/monitor.webp" alt="Shellbridge Monitor with live CPU, memory, network and load charts and a process list" width="820"></p>
 
@@ -33,7 +33,7 @@ Get the file for your system from the [latest release](https://github.com/nRafin
 | Linux (arm64) | `Shellbridge-<version>-linux-arm64.tar.gz` | Single-file app, .NET runtime bundled |
 | Android | `Shellbridge-<version>-android.apk` | Sideload the APK (`-android-unsigned.apk` if the release was built without signing keys) |
 
-If a release lacks a file for your system, check an earlier one. The [website download page](https://nrafinia.github.io/Shellbridge.Release/features/download.html) lists what the latest release contains and links each file directly.
+If a release lacks a file for your system, check an earlier one. The [website download page](https://shellbridge.site/features/download.html) lists what the latest release contains and links each file directly.
 
 ### Install notes
 
@@ -78,7 +78,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 
 ## Features
 
-126 features at the time of writing. Open a category for the list; the [website](https://nrafinia.github.io/Shellbridge.Release/features/index.html) has the same list with details and screenshots.
+126 features at the time of writing. Open a category for the list; the [website](https://shellbridge.site/features/index.html) has the same list with details and screenshots.
 
 <details>
 <summary><strong>Terminal</strong> (42)</summary>
@@ -256,11 +256,11 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - There is no password recovery. If you forget the master password, the data cannot be decrypted.
 - The apps only connect to a sync server over HTTPS (plain HTTP is accepted for localhost only).
 
-The full threat model and a list of known gaps is on the [Security page](https://nrafinia.github.io/Shellbridge.Release/features/security.html).
+The full threat model and a list of known gaps is on the [Security page](https://shellbridge.site/features/security.html).
 
 ## Self-hosted sync server
 
-Sync is optional: without it, vaults are encrypted files on your disk and work offline. If you want sync or teams, run the server yourself with Docker, a Linux install script or on Windows. See [Self-host the sync server](https://nrafinia.github.io/Shellbridge.Release/features/sync-server.html).
+Sync is optional: without it, vaults are encrypted files on your disk and work offline. If you want sync or teams, run the server yourself with Docker, a Linux install script or on Windows. See [Self-host the sync server](https://shellbridge.site/features/sync-server.html).
 
 ## Feedback and issues
 

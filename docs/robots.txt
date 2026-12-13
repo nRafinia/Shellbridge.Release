@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nrafinia.github.io/Shellbridge.Release/sitemap.xml
+Sitemap: https://shellbridge.site/sitemap.xml
