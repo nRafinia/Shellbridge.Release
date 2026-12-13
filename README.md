@@ -10,7 +10,7 @@
 <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-a59c8c">
 </p>
 
-<p align="center"><a href="https://shellbridge.site/">Website</a> &middot; <a href="https://shellbridge.site/features/download.html">Download page</a> &middot; <a href="https://shellbridge.site/features/index.html">All features</a> &middot; <a href="https://shellbridge.site/features/sync-server.html">Self-host the sync server</a></p>
+<p align="center"><a href="https://shellbridge.site/">Website</a> &middot; <a href="https://shellbridge.site/features/download.html">Download page</a> &middot; <a href="https://shellbridge.site/features/">All features</a> &middot; <a href="https://shellbridge.site/features/sync-server.html">Self-host the sync server</a></p>
 
 <p align="center"><img src="docs/assets/shots/monitor.webp" alt="Shellbridge Monitor with live CPU, memory, network and load charts and a process list" width="820"></p>
 
@@ -78,7 +78,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 
 ## Features
 
-126 features at the time of writing. Open a category for the list; the [website](https://shellbridge.site/features/index.html) has the same list with details and screenshots.
+126 features at the time of writing. Open a category for the list; the [website](https://shellbridge.site/features/) has the same list with details and screenshots.
 
 <details>
 <summary><strong>Terminal</strong> (42)</summary>
