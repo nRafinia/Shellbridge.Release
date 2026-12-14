@@ -174,7 +174,7 @@ Runs on Windows, macOS, Linux and Android. Free to download. The sync server is 
 - Is the AI assistant on by default? No. It is off until you choose a provider, nothing is sent unless you message it, and in Agent mode every command waits for your approval.
 - Does Monitor install an agent on my servers? No. It runs one fixed read-only script over your existing SSH connection, only while the section is showing.
 - Can I import my existing hosts? Yes: AWS EC2, DigitalOcean, Hetzner, Azure, Google Cloud, Tailscale, Termius exports, OpenSSH config, PuTTY and CSV.
-- Does this website track me? No. It has no analytics, no cookies and no third-party requests. The only thing stored is your light or dark theme choice, in your browser.
+- Does this website track me? It counts visits with Google Tag Manager, which loads from Google and may set cookies. The version number on the download buttons comes from GitHub, and your light or dark theme choice is kept in your browser.
 
 ## Links
 
