@@ -1,0 +1,26 @@
+/* SBBeam (prefix bm-). Colours are --bm-* on the root. */
+.bm-root{--bm-a:242,169,0;--bm-w:255,244,222;--bm-h:255,236,190;--bm-k:.1;--bm-b:lighter;--bm-g:72px;position:relative;padding-left:var(--bm-g)}
+[data-theme=light] .bm-root{--bm-a:222,142,0;--bm-w:255,240,190;--bm-h:206,126,0;--bm-k:.22;--bm-b:source-over}
+@media (max-width:640px){.bm-root{--bm-g:44px}}
+.bm-root:not(.bm-on)::before{content:"";position:absolute;left:max(11px,calc(var(--bm-g)*.3));top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(rgba(var(--bm-a),0),rgba(var(--bm-a),.5) 6%,rgba(var(--bm-a),.5) 94%,rgba(var(--bm-a),0))}
+.bm-on>:not(.bm-layer){position:relative;z-index:2}
+.bm-cv{position:absolute;left:0;top:0;z-index:1;pointer-events:none;display:none}
+.bm-layer{position:absolute;inset:0;z-index:3;pointer-events:none}
+.bm-node{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.42),rgba(255,255,255,.07) 45%,rgba(0,0,0,.34));box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.3)}
+.bm-end{scale:1.4}
+.bm-node::before,.bm-node::after{content:"";position:absolute;border-radius:50%}
+.bm-node::after{inset:4px;background:radial-gradient(rgba(var(--bm-a),.4),rgba(var(--bm-a),.08));transition:background .6s,box-shadow .6s}
+.bm-node::before{inset:0;opacity:0;background:radial-gradient(transparent 50%,rgb(var(--bm-h)) 56%,transparent 68%)}
+.bm-lit::after{background:radial-gradient(rgb(var(--bm-w)),rgb(var(--bm-a)) 70%);box-shadow:0 0 12px 3px rgba(var(--bm-a),.4)}
+.bm-f::after{animation:bmC 1.4s ease-out}.bm-f::before{animation:bmR 1.1s ease-out}
+@keyframes bmC{from{transform:scale(2.4);box-shadow:0 0 34px 14px rgba(var(--bm-h),.85)}}
+@keyframes bmR{from{opacity:.95;transform:scale(1)}to{opacity:0;transform:scale(3.6)}}
+.bm-anim [data-bm-hop]>*{opacity:0;transform:perspective(900px) translate3d(0,34px,-90px) rotateX(9deg);transform-origin:50% 100%;transition:opacity .8s,transform 1s cubic-bezier(.16,.8,.24,1)}
+.bm-anim [data-bm-hop]>*+*{transition-delay:.12s}
+.bm-anim [data-bm-hop].bm-in>*{opacity:1;transform:none}
+[data-bm-media]{position:relative;isolation:isolate}
+[data-bm-media]::before{content:"";position:absolute;inset:6% 4%;z-index:-1;border-radius:inherit;background:rgba(var(--bm-a),.55);filter:blur(34px);opacity:0;transition:opacity 1.4s .2s}
+.bm-in [data-bm-media]::before{opacity:.4}
+[data-bm-media]::after{content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 38%,rgb(var(--bm-h)) 50%,transparent 62%) 140% 0/260% 100% no-repeat;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.bm-anim .bm-in [data-bm-media]::after{animation:bmS 1.7s .25s ease-out forwards}
+@keyframes bmS{0%{opacity:1;background-position:140% 0}70%{opacity:1}100%{opacity:.28;background-position:-40% 0}}
