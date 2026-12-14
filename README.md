@@ -81,7 +81,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 126 features at the time of writing. Open a category for the list; the [website](https://shellbridge.site/features/) has the same list with details and screenshots.
 
 <details>
-<summary><strong>Terminal</strong> (42)</summary>
+<summary><strong>Terminal</strong> (44)</summary>
 
 - **SSH sessions.** Password, key, certificate, keyboard-interactive and ssh-agent logins, with host key checks.
 - **Telnet.** Telnet hosts for switches, routers and older gear.
@@ -90,6 +90,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **PowerShell shell integration.** Local PowerShell sessions can report where each command starts and ends.
 - **WSL hosts.** Open a WSL distribution as a host with its own user and start directory, or import your distributions.
 - **Terminal type, encoding and keep-alive.** Per host: the TERM value, the character set and the SSH keep-alive interval.
+- **Automatic reconnect.** Terminals, remote desktops and the file manager reconnect on their own when the connection is lost: after 1, 2, 5, 10, 20 and 30 seconds, then every 30 seconds for ten minutes, at once when the network comes back or the device wakes. It never asks for a password or a host key: if one is needed you get the normal Reconnect button. Switch it off per host or group.
 - **Environment variables and sets.** Per-host variables, plus named environment sets that you attach to hosts and groups.
 - **Terminal profiles.** Reusable terminal looks you assign to hosts and groups.
 - **Startup snippet.** Run a snippet automatically when a host connects.
@@ -124,12 +125,13 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **OS icons and detection.** Hosts show the operating system icon, detected from the server when you connect.
 - **Server status bar.** The status bar of an SSH tab shows the connection and a live CPU reading for the server.
 - **System notifications.** Alerts, finished transfers and triggers can show a system notification while the app is in the background. Text is generic while the app is locked.
-- **Optional Native AOT build.** Extra, experimental download files for desktop that start faster. The regular build stays the default. In the AOT build embedded RDP and per-host SSH environment variables are off.
+- **Optional Native AOT build.** Extra, experimental download files for desktop that start faster. The regular build stays the default.
+- **Installers for the desktop app.** A Windows setup (per user, no administrator rights, silent install possible), .deb and .rpm packages, install scripts that need one command (PowerShell on Windows, a shell without root on Linux and macOS), and a macOS disk image. Uninstalling never removes your profile. The packages are not code-signed.
 
 </details>
 
 <details>
-<summary><strong>Files and transfers</strong> (10)</summary>
+<summary><strong>Files and transfers</strong> (12)</summary>
 
 - **Dual-pane SFTP file manager.** Local to remote and remote to remote, with drag and drop, filters, hidden files and a drives list.
 - **Transfer queue and conflict policies.** A queue with review before you start, parallel transfers you can limit, and a policy for files that already exist.
@@ -138,6 +140,8 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Root access in the file manager.** Switch an SSH pane to root through sudo. The password is asked only when sudo asks, and is never stored.
 - **FTP and FTPS.** FTP hosts with explicit or implicit TLS, or anonymous login.
 - **S3 buckets.** Open an S3 or S3-compatible bucket with a custom endpoint, region, and path-style option. Keys live in the keychain.
+- **WebDAV servers.** Open a WebDAV server (Nextcloud, ownCloud, Apache, nginx) in the file manager over https, with resumable downloads and streamed uploads that are checked against the stored size. A file someone else changes while you copy over it is noticed before the old one is moved aside, and a server with its own certificate can be pinned. Devices on Shellbridge 0.4.1 or older cannot open a synced vault that contains a WebDAV source.
+- **Copy between two servers.** Copy between two SSH servers through this device with progress, pause and cancel, or let the first server copy to the second itself in a terminal tab you can watch: rsync keeps files that already exist unless you ask it to replace them and continues interrupted files, scp replaces same-named files and asks you to confirm that first.
 - **Files panel in the terminal.** Browse the current host next to your shell without leaving the tab.
 - **Start folder per host.** Choose where the file manager opens for each host.
 - **ZModem.** Receive and send files with sz and rz inside a terminal tab, with a progress card.
@@ -145,7 +149,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 </details>
 
 <details>
-<summary><strong>Network</strong> (14)</summary>
+<summary><strong>Network</strong> (24)</summary>
 
 - **Port forwarding.** Local, remote and dynamic (SOCKS) rules that you start and stop with one click.
 - **Jump hosts.** Chain hosts through as many hops as you need.
@@ -153,7 +157,17 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Port knocking.** Send an optional knock sequence of TCP or UDP ports before connecting to an SSH or Telnet host.
 - **Ping chart.** Continuous ping with a live chart, loss, jitter, min, average and max.
 - **MTR and traceroute.** See where the path breaks, with per-hop statistics.
-- **DNS, subnet and port scan.** A DNS lookup, a subnet calculator and a port scan in the same window.
+- **DNS, subnet and port scan.** A DNS lookup of every record type, a subnet calculator and a port scan in the same window.
+- **Network overview.** This device, your router and the internet as three boxes with the latency between them, your adapters, and a live download and upload chart. The internet and your public IP are asked only when you press a button.
+- **TCP and HTTP ping.** Time a TCP connect to a port or the answer of a web server, and see a certificate problem in plain words.
+- **Local network scan.** Find the devices on your network with their name, address, latency and open ports, then ping, scan, wake or add one as a host. It scans only when you press the button.
+- **Whois.** Look up a domain or address from this device, with no server needed, or from a server you pick.
+- **UPnP and Bonjour discovery.** Search for UPnP devices and Bonjour services and see them grouped by device. A device page opens only when you click it.
+- **Wake on LAN tool.** Send a magic packet for any MAC address, with an optional broadcast address and port, or pick a saved host.
+- **Wi-Fi scanner.** See the Wi-Fi networks around you with signal bars, channel, band, width and security, sort and filter them, and read which channel is least crowded from a chart per band. Asks for location access only when you press Scan.
+- **iperf3 client.** Measure the speed to your own iperf3 server over TCP or UDP, upload or download, with up to 16 streams, a live chart, retransmits, packet loss and jitter. No iperf3 program needed.
+- **Internet speed test.** Latency, jitter, download and upload against Cloudflare, or a download from your own address. It says what the service sees and how much data it can use before it starts, keeps to your data limit and warns on a metered connection.
+- **Network tools without unlocking.** Ping, DNS, whois, scans and the rest work from the unlock screen too. Your profile stays locked and nothing you type is saved.
 - **Run tools from a server.** Run the network tools from this device or from any SSH host.
 - **Online and offline dots.** A green or grey dot per host in the Hosts list, checked in the background (you can turn it off).
 - **Wake-on-LAN.** Send a magic packet from the host menu, or wake the machine before connecting and wait for it.
@@ -165,7 +179,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 </details>
 
 <details>
-<summary><strong>Servers</strong> (20)</summary>
+<summary><strong>Servers</strong> (24)</summary>
 
 - **Monitor.** Live CPU, memory, network and load charts, disks, interfaces and a process list with Kill and Force kill.
 - **Monitor overview and alerts.** Watch several servers at once and get alerts for full disks, sustained high CPU and unreachable servers.
@@ -178,15 +192,19 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Proxmox and Hyper-V guests.** List virtual machines from Proxmox and Hyper-V, open a console, and use the SSH button on Proxmox guests.
 - **Containers panel in a tab.** A side panel in an SSH tab shows the containers of that host.
 - **Fleet scripts.** Run one script on many servers with a concurrency limit, time limit and a rule for stopping after failures.
-- **Fleet sudo, Stop and rerun.** A sudo password asked once, Stop that really kills the remote process, and rerun of failed hosts.
+- **Fleet sudo, Stop and rerun.** A sudo password asked once or taken from the keychain, Stop that really kills the remote process, and rerun of failed hosts.
 - **Fleet AI mode.** One restricted assistant per server. Identical commands are approved once for all hosts.
 - **Cloud account import.** Import servers from AWS EC2, DigitalOcean, Hetzner Cloud, Azure, Google Cloud and Tailscale.
 - **Import from other tools.** Termius exports, OpenSSH config with known_hosts and keys, PuTTY (including the Windows registry) and CSV.
 - **Server: firewall.** Change ufw and firewalld rules. nftables and iptables are read-only. A change that would block your SSH session is refused, and a risky change is undone by the server after 60 seconds unless a new SSH login works.
 - **Server: users and SSH keys.** See a server's Linux accounts and authorized SSH keys, add or remove keys, lock accounts. Changes that would lock your own connection out are refused or ask twice. Accounts are never deleted.
-- **Server: web servers and certificates.** Read nginx, Apache and Caddy sites and certificates, and enable or disable a site. The configuration is tested right after the change, and a failed test undoes it.
+- **Server: web servers and certificates.** Read nginx, Apache and Caddy sites and certificates, and enable or disable a site. The configuration is tested right after the change, and a failed test undoes it. Request a Let's Encrypt certificate with certbot in a terminal tab (you answer certbot's questions yourself), and renew or test one of the certificates certbot manages.
 - **Server: WireGuard.** See WireGuard interfaces and peers of a server, and add or remove a peer without a restart. Private keys are removed on the server and never sent to the app.
+- **Server: Samba.** See Samba shares, their guest and write access and the Samba users of a server, add or remove a share, and set a Samba password. A change is tested with testparm before it replaces smb.conf, and removing a share deletes no files. Password hashes are never read.
+- **Server: Git repositories.** Find Git repositories on a server, see their branch, last commit, remotes and state, and create an empty bare repository. Reading never runs a program from a repository's own settings, credentials in remote URLs are removed on the server, and clone addresses can be copied.
 - **Server: security check.** A read-only check of SSH settings, updates, firewall, open ports, accounts and time, with commands to copy. It changes nothing by itself.
+- **Server: packages.** Search, install and remove packages on apt, dnf, zypper, pacman and apk servers. A simulation shows exactly what would be installed, upgraded and removed, protected packages such as the SSH server are never removed, and the real command runs in a terminal tab where you answer its question.
+- **Databases.** Browse PostgreSQL and MySQL / MariaDB databases of a server through its SSH connection: schemas, tables, rows, structure and SQL. Sessions start read-only, with caps on rows, text and time, and CSV export. No database port is opened to the network. The login can come from the keychain, and saved connections sync with the vault of their server.
 
 </details>
 
@@ -204,7 +222,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Approval for shared items.** Startup snippets and trigger text from a team vault run only after you approve them, and so do shared RDP drive redirections.
 - **Host key verification.** Known hosts with a warning when a host key or its type changes.
 - **Keys and certificates.** Generate or import Ed25519, ECDSA and RSA keys, use OpenSSH user certificates, and export a key to a host's authorized_keys.
-- **Identities.** Save a username with a password or key once and reuse it on many hosts.
+- **Identities.** Save a username with a password or key once and reuse it on many hosts, for a database, a virtual machine's SSH, the AWS import and sudo in Fleet. Deleting one tells you what still uses it.
 - **SSH agent and Pageant.** Authenticate through your running ssh-agent or, on Windows, Pageant.
 - **Password managers.** Fetch host passwords from Bitwarden, KeePassXC or 1Password when you connect.
 - **TOTP auto-answer.** Store a TOTP secret on a host, group or identity and Shellbridge answers one-time-code prompts.
@@ -220,7 +238,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 </details>
 
 <details>
-<summary><strong>AI assistant</strong> (6)</summary>
+<summary><strong>AI assistant</strong> (7)</summary>
 
 - **AI assistant panel.** Ask questions about a terminal, or switch to Agent mode and let it run commands that you approve one by one.
 - **Approval for every command.** Run, edit then run, skip or stop. Auto-run is a per-tab switch and off by default.
@@ -228,6 +246,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Step limit.** A cap on how many steps one agent run can take.
 - **Your provider.** Anthropic, an OpenAI-compatible endpoint (a local one such as Ollama works over loopback) or the Claude Code CLI. Off until you configure it.
 - **Fleet AI.** The same approval flow across many servers at once.
+- **Outside AI programs (MCP).** Let Claude Code and other AI programs on your computer list the servers you allow and run commands on them. Off by default, one token per program, and they never see a password or key.
 
 </details>
 
