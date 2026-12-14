@@ -33,6 +33,19 @@ Get the file for your system from the [latest release](https://github.com/nRafin
 | Linux (arm64) | `Shellbridge-<version>-linux-arm64.tar.gz` | Single-file app, .NET runtime bundled |
 | Android | `Shellbridge-<version>-android.apk` | Sideload the APK (`-android-unsigned.apk` if the release was built without signing keys) |
 
+Installers and scripts (all unsigned, see [Installers](#installers)):
+
+| Platform | File | Notes |
+| --- | --- | --- |
+| Windows (x64) | `Shellbridge-<version>-setup-x64.exe` | Setup for the current user, no administrator rights needed |
+| Debian, Ubuntu | `shellbridge_<version>-1_amd64.deb`, `shellbridge_<version>-1_arm64.deb` | `sudo apt install ./<file>` |
+| Fedora, RHEL, openSUSE | `shellbridge-<version>-1.x86_64.rpm`, `shellbridge-<version>-1.aarch64.rpm` | `sudo dnf install ./<file>` |
+| macOS | `Shellbridge-<version>-mac-arm64.dmg`, `Shellbridge-<version>-mac-x64.dmg` | Drag Shellbridge to Applications |
+| Windows script | `install.ps1` | Downloads and runs the setup silently |
+| Linux and macOS script | `install.sh` | Installs for the current user, no root |
+
+Files ending in `-aot` are the same app compiled ahead of time. They start faster but are experimental; take the regular file unless you want that.
+
 If a release lacks a file for your system, check an earlier one. The [website download page](https://shellbridge.site/features/download.html) lists what the latest release contains and links each file directly.
 
 ### Install notes
@@ -49,6 +62,30 @@ If a release lacks a file for your system, check an earlier one. The [website do
   ```
   The archive also holds `shellbridge.desktop` and `shellbridge.png` for a menu entry: copy them to `~/.local/share/applications/` and `~/.local/share/icons/`, and set `Exec=` to the absolute path of `Shellbridge.App`.
 - **Android:** open the APK on the device and allow installs from your browser or file manager when asked.
+
+### Installers
+
+None of the installers, packages and scripts is code-signed. The files are checked against `SHA256SUMS.txt` of the same release by the scripts, which catches a damaged download but not a replaced release.
+
+- **Windows setup:** run `Shellbridge-<version>-setup-x64.exe`. It installs for the current user without administrator rights. Windows SmartScreen shows "Windows protected your PC" because the setup is not signed: choose More info, then Run anyway. Silent install: `Shellbridge-<version>-setup-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`. A newer setup upgrades in place.
+- **Windows, from PowerShell:**
+  ```
+  irm https://github.com/nRafinia/Shellbridge.Release/releases/latest/download/install.ps1 | iex
+  .\install.ps1 -Version <version>
+  .\install.ps1 -Uninstall
+  ```
+  The last two run on a saved copy of the script. It needs Windows PowerShell 5.1 or PowerShell 7, and stops when Shellbridge is running. It installs 0.5.0 and newer.
+- **Linux, Debian and Ubuntu:** `sudo apt install ./shellbridge_<version>-1_amd64.deb`. **Fedora, RHEL, openSUSE:** `sudo dnf install ./shellbridge-<version>-1.x86_64.rpm`. Use the `arm64` or `aarch64` file on ARM. There is no apt or dnf repository, so to update install the newer file.
+- **Linux and macOS, from a shell, no root:**
+  ```
+  curl -fsSL https://github.com/nRafinia/Shellbridge.Release/releases/latest/download/install.sh | sh
+  sh install.sh --version <version>
+  sh install.sh --uninstall
+  ```
+  The last two run on a saved copy of the script. It installs to `~/.local/opt/shellbridge` on Linux (with a menu entry) and to `~/Applications/Shellbridge.app` on macOS.
+- **macOS disk image:** open the `.dmg` and drag Shellbridge to Applications. The app is not notarized: right-click and choose Open, or use System Settings > Privacy & Security > Open Anyway.
+- Uninstalling never removes your profile and settings.
+- winget manifests (`Shellbridge-<version>-winget-manifests.zip`) and a Homebrew cask (`shellbridge.rb`) are attached to each release as files only. They are not in the winget or Homebrew catalogues, so `winget install` and `brew install` do not find Shellbridge yet.
 
 ### Verify the download
 
@@ -78,7 +115,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 
 ## Features
 
-126 features at the time of writing. Open a category for the list; the [website](https://shellbridge.site/features/) has the same list with details and screenshots.
+145 features at the time of writing. Open a category for the list; the [website](https://shellbridge.site/features/) has the same list with details and screenshots.
 
 <details>
 <summary><strong>Terminal</strong> (44)</summary>
