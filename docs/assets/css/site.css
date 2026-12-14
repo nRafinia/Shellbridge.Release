@@ -319,7 +319,8 @@ pre.code code{background:none;padding:0;font-size:inherit}
 .cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.2rem;margin:2rem 0}
 .dl-card{padding:1.5rem;border:1px solid var(--line);border-radius:4px;background:var(--surface);display:flex;flex-direction:column;gap:.5rem}
 .dl-card.main{border-color:var(--accent);border-top-width:2px}
-.dl-card h3{margin:0}.dl-card p{color:var(--muted);margin:0 0 .6rem}.dl-card .btn{margin-top:auto;justify-content:center}
+.dl-card h3{margin:0}.dl-card p{color:var(--muted);margin:0 0 .6rem}.dl-card .btn{justify-content:center}
+.dl-actions{margin-top:auto;display:flex;flex-direction:column;gap:.6rem}.dl-actions [hidden]{display:none}
 .next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin-top:3rem}
 .next a{padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--text);background:var(--surface)}
 .next a:hover{border-color:var(--accent)}

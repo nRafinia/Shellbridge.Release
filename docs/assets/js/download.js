@@ -5,14 +5,34 @@
   'use strict';
   var API = 'https://api.github.com/repos/nRafinia/Shellbridge.Release/releases/latest';
   var KEY = 'sb-latest-release';
-  var PLATFORMS = {
-    'windows-x64': { label: 'Windows', re: /-windows-x64\./i },
-    'macos-arm64': { label: 'macOS (Apple Silicon)', re: /-macos-arm64\./i },
-    'macos-x64': { label: 'macOS (Intel)', re: /-macos-x64\./i },
-    'linux-x64': { label: 'Linux (x64)', re: /-linux-x64\./i },
-    'linux-arm64': { label: 'Linux (ARM64)', re: /-linux-arm64\./i },
+  // Every file a button can point at. `-aot` builds are experimental and never picked: findFile()
+  // skips them, so a regex only has to describe the wanted file.
+  var FILES = {
+    'win-setup': { label: 'Windows setup', re: /-setup-x64\.exe$/i },
+    'win-zip': { label: 'Windows zip', re: /-windows-x64\./i },
+    'mac-arm64-dmg': { label: 'macOS (Apple Silicon) disk image', re: /-mac-arm64\.dmg$/i },
+    'mac-x64-dmg': { label: 'macOS (Intel) disk image', re: /-mac-x64\.dmg$/i },
+    'mac-arm64-zip': { label: 'macOS (Apple Silicon) zip', re: /-macos-arm64\./i },
+    'mac-x64-zip': { label: 'macOS (Intel) zip', re: /-macos-x64\./i },
+    'linux-x64-deb': { label: 'Debian and Ubuntu package', re: /_amd64\.deb$/i },
+    'linux-x64-rpm': { label: 'Fedora, RHEL and openSUSE package', re: /\.x86_64\.rpm$/i },
+    'linux-x64-tgz': { label: 'Linux (x64) archive', re: /-linux-x64\./i },
+    'linux-arm64-deb': { label: 'Debian and Ubuntu package', re: /_arm64\.deb$/i },
+    'linux-arm64-rpm': { label: 'Fedora, RHEL and openSUSE package', re: /\.aarch64\.rpm$/i },
+    'linux-arm64-tgz': { label: 'Linux (ARM64) archive', re: /-linux-arm64\./i },
     'android': { label: 'Android', re: /-android(-unsigned)?\.apk$/i }
   };
+  // Per platform card: the installers (main buttons) and the archive. The first of `any` that exists
+  // is what the home page's "Download for ..." button uses.
+  var PLATFORMS = {
+    'windows-x64': { label: 'Windows', any: ['win-setup', 'win-zip'] },
+    'macos-arm64': { label: 'macOS (Apple Silicon)', any: ['mac-arm64-dmg', 'mac-arm64-zip'] },
+    'macos-x64': { label: 'macOS (Intel)', any: ['mac-x64-dmg', 'mac-x64-zip'] },
+    'linux-x64': { label: 'Linux (x64)', any: ['linux-x64-deb', 'linux-x64-rpm', 'linux-x64-tgz'] },
+    'linux-arm64': { label: 'Linux (ARM64)', any: ['linux-arm64-deb', 'linux-arm64-rpm', 'linux-arm64-tgz'] },
+    'android': { label: 'Android', any: ['android'] }
+  };
+  var INSTALLERS = /(setup-x64\.exe|\.dmg|\.deb|\.rpm)$/i;
 
   function detect() {
     var ua = navigator.userAgent || '', p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
@@ -32,8 +52,17 @@
     }, function () { cb(key); });
   }
 
+  function findFile(assets, id) {
+    for (var i = 0; i < assets.length; i++) if (!/-aot/i.test(assets[i].name) && FILES[id].re.test(assets[i].name)) return assets[i];
+    return null;
+  }
   function find(assets, key) {
-    for (var i = 0; i < assets.length; i++) if (PLATFORMS[key].re.test(assets[i].name)) return assets[i];
+    var any = PLATFORMS[key].any;
+    for (var i = 0; i < any.length; i++) { var a = findFile(assets, any[i]); if (a) return a; }
+    return null;
+  }
+  function byName(assets, name) {
+    for (var i = 0; i < assets.length; i++) if (assets[i].name === name) return assets[i];
     return null;
   }
   function size(b) { return b >= 1048576 ? (b / 1048576).toFixed(b >= 10485760 ? 0 : 1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
@@ -59,21 +88,35 @@
     rel.assets.forEach(function (a) { if (/^SHA256SUMS/i.test(a.name)) sums = a; });
 
     document.querySelectorAll('[data-platform]').forEach(function (card) {
-      var key = card.getAttribute('data-platform'), a = find(rel.assets, key);
-      var btn = card.querySelector('[data-dl-btn]'), meta = card.querySelector('[data-meta]'), sha = card.querySelector('[data-sha]');
-      if (a) {
-        btn.href = a.url; btn.textContent = 'Download ' + PLATFORMS[key].label;
-        if (meta) meta.textContent = 'v' + ver + ' \u00b7 ' + size(a.size) + ' \u00b7 ' + a.name;
+      var key = card.getAttribute('data-platform'), sha = card.querySelector('[data-sha]'), meta = card.querySelector('[data-meta]');
+      var shown = [], names = [];
+      card.querySelectorAll('[data-dl]').forEach(function (btn) {
+        var id = btn.getAttribute('data-dl'), a = FILES[id] && findFile(rel.assets, id);
+        if (!a) { btn.hidden = true; return; }
+        btn.hidden = false; btn.href = a.url;
+        btn.title = a.name + ' \u00b7 ' + size(a.size);
+        shown.push(btn); names.push(a.name + ' (' + size(a.size) + ')');
+      });
+      // The archive is the main button only when the release has no installer for this card.
+      var hasInstaller = shown.some(function (b) { return INSTALLERS.test(b.href); });
+      shown.forEach(function (b) { b.classList.toggle('btn-primary', !hasInstaller || INSTALLERS.test(b.href)); });
+      var actions = card.querySelector('.dl-actions');
+      if (shown.length) {
+        if (meta) meta.textContent = 'v' + ver + ' \u00b7 ' + names.join(' \u00b7 ');
         if (sha && sums) { sha.href = sums.url; sha.hidden = false; }
         if (key === mine) card.classList.add('main');
       } else {
         var off = document.createElement('span');
         off.className = 'btn'; off.setAttribute('aria-disabled', 'true'); off.textContent = 'Coming soon';
         off.style.opacity = '.6'; off.style.cursor = 'not-allowed';
-        btn.replaceWith(off);
+        if (actions) actions.appendChild(off);
         if (meta) meta.textContent = 'Not in the latest release yet';
         if (sha) sha.hidden = true;
       }
+    });
+
+    document.querySelectorAll('[data-script]').forEach(function (el) {
+      el.hidden = !byName(rel.assets, el.getAttribute('data-script'));
     });
 
     var hit = mine && find(rel.assets, mine);
