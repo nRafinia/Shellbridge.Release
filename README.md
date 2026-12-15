@@ -43,6 +43,8 @@ Installers and scripts (all unsigned, see [Installers](#installers)):
 | macOS | `Shellbridge-<version>-mac-arm64.dmg`, `Shellbridge-<version>-mac-x64.dmg` | Drag Shellbridge to Applications |
 | Windows script | `install.ps1` | Downloads and runs the setup silently |
 | Linux and macOS script | `install.sh` | Installs for the current user, no root |
+| Server agent (Linux x64, arm64) | `shellbridge-agent-<version>-linux-x64.tar.gz`, `shellbridge-agent-<version>-linux-arm64.tar.gz` | A small program for a server, see [Server agent](#server-agent) |
+| Server agent installer | `install-agent.sh` | Installs the agent as a systemd service on a Linux server |
 
 Files ending in `-aot` are the same app compiled ahead of time. They start faster but are experimental; take the regular file unless you want that.
 
@@ -106,19 +108,20 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 
 ## Highlights
 
-- **One window for the whole job:** SSH, SFTP, port forwarding, server Monitor, systemd, cron, containers and Fleet scripts, instead of a terminal plus five other tools.
+- **One window for the whole job:** SSH, SFTP, port forwarding, server Monitor, uptime checks, a dashboard, systemd, cron, containers, KVM, restic backups, databases and Fleet scripts, instead of a terminal plus five other tools.
 - **Zero-knowledge sync you host yourself:** your server only ever stores ciphertext and opaque key envelopes.
 - **An AI assistant that asks first:** off until you add a provider, and every command needs your approval unless you turn on Auto-run for a tab.
+- **Servers behind a firewall:** an optional agent dials out to your own sync server, so you reach a Linux server without opening a port on it.
 - **Teams:** shared vaults with Owner, Admin, Editor and Viewer roles and pinned member keys.
 - **Desktop and phone:** the same app on Windows, macOS, Linux and Android.
 - **Its own terminal engine:** truecolor, mouse reporting, 16 panes per workspace, tmux integration and 8 themes.
 
 ## Features
 
-145 features at the time of writing. Open a category for the list; the [website](https://shellbridge.site/features/) has the same list with details and screenshots.
+160 features at the time of writing. Open a category for the list; the [website](https://shellbridge.site/features/) has the same list with details and screenshots.
 
 <details>
-<summary><strong>Terminal</strong> (44)</summary>
+<summary><strong>Terminal</strong> (45)</summary>
 
 - **SSH sessions.** Password, key, certificate, keyboard-interactive and ssh-agent logins, with host key checks.
 - **Telnet.** Telnet hosts for switches, routers and older gear.
@@ -157,6 +160,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Host notes runbook.** Markdown notes per host. Code blocks have Copy and Run in terminal buttons.
 - **Session sharing.** Share a live terminal end-to-end encrypted. Guests can ask for control, or you can allow typing for everyone.
 - **Session logs and replay.** Per-host logs with bookmarks and comments, a viewer, replay and export. Team logs are encrypted.
+- **Screen recording and replay.** Record what appears on a terminal tab with one button, or always for a host or group. Play it back from the Logs section with speed, a seek bar, skipping long pauses, 10-second jumps and a search that jumps to the moment. Export it as an asciinema .cast file. Only the screen is recorded, never what you type. Recordings are encrypted like the logs.
 - **Hosts, groups and tags.** Nested groups with inherited settings, tags, search, sorting and a card or list view.
 - **Quick connect.** Type user@host:port or an ssh command line in the Hosts page and press Enter.
 - **OS icons and detection.** Hosts show the operating system icon, detected from the server when you connect.
@@ -168,9 +172,10 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 </details>
 
 <details>
-<summary><strong>Files and transfers</strong> (12)</summary>
+<summary><strong>Files and transfers</strong> (13)</summary>
 
 - **Dual-pane SFTP file manager.** Local to remote and remote to remote, with drag and drop, filters, hidden files and a drives list.
+- **More panes and type to jump.** Add panes to the file manager, up to six side by side. Copy and move go to the pane that was active before (marked Target), and Copy to and Move to list the others. Typing a file name jumps to the first entry that starts with it.
 - **Transfer queue and conflict policies.** A queue with review before you start, parallel transfers you can limit, and a policy for files that already exist.
 - **Edit remote files locally.** Open a remote file in your own editor and it is uploaded again when you save. Choose the program in Settings.
 - **Copy and paste files.** Copy and paste files inside the file manager.
@@ -186,7 +191,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 </details>
 
 <details>
-<summary><strong>Network</strong> (24)</summary>
+<summary><strong>Network</strong> (27)</summary>
 
 - **Port forwarding.** Local, remote and dynamic (SOCKS) rules that you start and stop with one click.
 - **Jump hosts.** Chain hosts through as many hops as you need.
@@ -194,10 +199,13 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Port knocking.** Send an optional knock sequence of TCP or UDP ports before connecting to an SSH or Telnet host.
 - **Ping chart.** Continuous ping with a live chart, loss, jitter, min, average and max.
 - **MTR and traceroute.** See where the path breaks, with per-hop statistics.
+- **Traceroute with TCP.** Trace with TCP SYN probes to a port (443 by default) next to ICMP, for networks that drop ICMP. It runs on this device (Windows 10 2004 or later, Linux, Android) or on a server with traceroute -T, which usually needs root there.
 - **DNS, subnet and port scan.** A DNS lookup of every record type, a subnet calculator and a port scan in the same window.
 - **Network overview.** This device, your router and the internet as three boxes with the latency between them, your adapters, and a live download and upload chart. The internet and your public IP are asked only when you press a button.
 - **TCP and HTTP ping.** Time a TCP connect to a port or the answer of a web server, and see a certificate problem in plain words.
 - **Local network scan.** Find the devices on your network with their name, address, latency and open ports, then ping, scan, wake or add one as a host. It scans only when you press the button.
+- **Local network memory.** With a profile open, the scanned networks and their devices are remembered on this device only, encrypted with the profile and never synced: own names, first and last seen, a New mark, devices not seen in the last scan, a guessed type with the reason, and CSV export. Nothing is looked up online.
+- **Router check and camera hints.** Press one button to see if your router is safe from the inside: open Telnet or http-only admin pages, UPnP port mappings, DNS that invents answers, a changed router and weak Wi-Fi security, each with a plain reason and what to do. A filter lists devices that may be cameras and why. It only looks, never logs in, and says what it could not check.
 - **Whois.** Look up a domain or address from this device, with no server needed, or from a server you pick.
 - **UPnP and Bonjour discovery.** Search for UPnP devices and Bonjour services and see them grouped by device. A device page opens only when you click it.
 - **Wake on LAN tool.** Send a magic packet for any MAC address, with an optional broadcast address and port, or pick a saved host.
@@ -216,10 +224,15 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 </details>
 
 <details>
-<summary><strong>Servers</strong> (24)</summary>
+<summary><strong>Servers</strong> (31)</summary>
 
 - **Monitor.** Live CPU, memory, network and load charts, disks, interfaces and a process list with Kill and Force kill.
 - **Monitor overview and alerts.** Watch several servers at once and get alerts for full disks, sustained high CPU and unreachable servers.
+- **Monitor: GPU and disk health.** See GPU load, memory, temperature and power of NVIDIA, AMD and Intel cards, check the SMART health of every disk on demand, and get alerts for a failing disk or a hot GPU.
+- **Uptime checks.** Check websites (status, text, certificate days left), TCP ports and hosts at an interval, keep the history on this device and get told when one goes down, comes back or its certificate is about to expire: by notification, webhook, ntfy, Telegram, Discord or Slack.
+- **Dashboard and wall display.** One page of widgets: servers at a glance, server load, uptime checks, quick connect, port forwards, a note and a clock. Wall mode shows them full screen for a screen on the wall, and can rotate through host groups. It reads only over logins that already exist. The layout stays on this device.
+- **Server agents.** Install a small program on a Linux server that dials out to your own sync server, then reach that server with no open port on it. The agent only relays encrypted bytes; the SSH session still runs end to end. Needs sync server 0.5.0 or newer.
+- **Backups with restic.** Back up folders, Docker volumes and databases of a server with restic: run now, list and browse snapshots, restore, apply keep rules, and schedule it on the server with a systemd timer or cron.
 - **System: systemd.** Start, stop, restart, reload, enable and disable services, optionally with sudo.
 - **System: journal logs.** Filter and follow the journal of a service or the whole host.
 - **Scheduler: cron.** Edit a user crontab as plain sentences with the next runs, enable, disable and run now.
@@ -227,11 +240,13 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Docker and Kubernetes.** Shell, logs, start, stop and restart for containers, grouped by compose project or namespace.
 - **WSL containers (wslc).** Manage wslc containers grouped by their compose network.
 - **Proxmox and Hyper-V guests.** List virtual machines from Proxmox and Hyper-V, open a console, and use the SSH button on Proxmox guests.
+- **KVM machines and Podman.** Manage libvirt (KVM) machines of a server: state, power, autostart, snapshots, console and VNC through SSH. Podman containers appear beside Docker, as the login user or as root through sudo.
 - **Containers panel in a tab.** A side panel in an SSH tab shows the containers of that host.
 - **Fleet scripts.** Run one script on many servers with a concurrency limit, time limit and a rule for stopping after failures.
 - **Fleet sudo, Stop and rerun.** A sudo password asked once or taken from the keychain, Stop that really kills the remote process, and rerun of failed hosts.
 - **Fleet AI mode.** One restricted assistant per server. Identical commands are approved once for all hosts.
 - **Cloud account import.** Import servers from AWS EC2, DigitalOcean, Hetzner Cloud, Azure, Google Cloud and Tailscale.
+- **Saved cloud API tokens.** The host import can save the API token of Hetzner Cloud, DigitalOcean, Azure, Google Cloud or Tailscale in the keychain (off by default) and pick it next time. They sync like other keychain items.
 - **Import from other tools.** Termius exports, OpenSSH config with known_hosts and keys, PuTTY (including the Windows registry) and CSV.
 - **Server: firewall.** Change ufw and firewalld rules. nftables and iptables are read-only. A change that would block your SSH session is refused, and a risky change is undone by the server after 60 seconds unless a new SSH login works.
 - **Server: users and SSH keys.** See a server's Linux accounts and authorized SSH keys, add or remove keys, lock accounts. Changes that would lock your own connection out are refused or ask twice. Accounts are never deleted.
@@ -241,15 +256,16 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Server: Git repositories.** Find Git repositories on a server, see their branch, last commit, remotes and state, and create an empty bare repository. Reading never runs a program from a repository's own settings, credentials in remote URLs are removed on the server, and clone addresses can be copied.
 - **Server: security check.** A read-only check of SSH settings, updates, firewall, open ports, accounts and time, with commands to copy. It changes nothing by itself.
 - **Server: packages.** Search, install and remove packages on apt, dnf, zypper, pacman and apk servers. A simulation shows exactly what would be installed, upgraded and removed, protected packages such as the SSH server are never removed, and the real command runs in a terminal tab where you answer its question.
-- **Databases.** Browse PostgreSQL and MySQL / MariaDB databases of a server through its SSH connection: schemas, tables, rows, structure and SQL. Sessions start read-only, with caps on rows, text and time, and CSV export. No database port is opened to the network. The login can come from the keychain, and saved connections sync with the vault of their server.
+- **Databases.** Browse PostgreSQL, MySQL / MariaDB, MongoDB and Redis databases, and SQLite files, of a server through its SSH connection. SQL engines: schemas, tables, rows, structure and SQL, with caps on rows, text and time, and CSV export; cells can be edited and rows added or deleted in tables with a key, reviewed first and applied in one transaction. SQLite files: the server's own sqlite3 runs over SSH (no download), read-only by default, with the same grid, structure and SQL tabs. MongoDB: databases, collections with counts, documents a page at a time with a filter, projection and sort in Extended JSON, indexes, a command page, and confirmed insert, replace and delete by _id. Redis: keys by SCAN with a pattern, strings, hashes, lists, sets, sorted sets and streams a page at a time as text, hex or JSON, a command page with redis-cli quoting, and a few confirmed edits. Sessions start read-only (on Redis a guard against accidents, since Redis has no read-only mode). No database port is opened to the network. The login can come from the keychain, and saved connections sync with the vault of their server.
 
 </details>
 
 <details>
-<summary><strong>Security and teams</strong> (23)</summary>
+<summary><strong>Security and teams</strong> (26)</summary>
 
 - **End-to-end encrypted vaults.** Argon2id, HKDF, XChaCha20-Poly1305 and X25519. Everything is encrypted before it leaves your device.
-- **Self-hosted sync server.** Your server stores only ciphertext. Run it on Windows, Linux or in Docker.
+- **Self-hosted sync server.** Your server stores only ciphertext. Run it on Windows, Linux or in Docker, on SQLite or PostgreSQL.
+- **Sync server on PostgreSQL.** The sync server keeps its data in SQLite by default, or in PostgreSQL if you already run it. A copy command moves an existing SQLite database over in one transaction. MySQL is not supported.
 - **Vaults you can copy and move.** Personal, local and team vaults, with copy or move of hosts, snippets and keys between them.
 - **Sync keys and identities toggle.** Choose whether keychain items are synced at all.
 - **Switch sync servers safely.** Moving to a new server detaches team vaults instead of deleting them.
@@ -259,6 +275,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Approval for shared items.** Startup snippets and trigger text from a team vault run only after you approve them, and so do shared RDP drive redirections.
 - **Host key verification.** Known hosts with a warning when a host key or its type changes.
 - **Keys and certificates.** Generate or import Ed25519, ECDSA and RSA keys, use OpenSSH user certificates, and export a key to a host's authorized_keys.
+- **Short-lived certificates from Vault, OpenBao and step-ca.** An identity can name a certificate authority. At every login the app asks it for a short-lived SSH certificate for a key made on the spot. The key stays in memory, and the token or password is never stored.
 - **Identities.** Save a username with a password or key once and reuse it on many hosts, for a database, a virtual machine's SSH, the AWS import and sudo in Fleet. Deleting one tells you what still uses it.
 - **SSH agent and Pageant.** Authenticate through your running ssh-agent or, on Windows, Pageant.
 - **Password managers.** Fetch host passwords from Bitwarden, KeePassXC or 1Password when you connect.
@@ -268,6 +285,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Plain warnings about recovery.** The first-run and unlock screens explain how your data is protected and that a forgotten password cannot be recovered.
 - **Two-step sign-in for the sync account.** A new device can be asked for an authenticator app code or a one-time recovery code after the password. Devices that are already signed in are never asked.
 - **Approve a sign-in on your phone.** Send the request to your phone, type the number the computer shows and confirm with your fingerprint. A typed code always works too.
+- **Authenticator code at unlock.** Optional: after the master password, ask for a code from an authenticator app each time a profile is unlocked on this device. It works offline, has ten one-time recovery codes and is separate from the sync account. It is a lock in the app, not extra encryption.
 - **Fingerprint unlock (Android only).** Unlock with a fingerprint on Android 11 and newer. Optional; the master password always works and is never stored.
 - **Passwords for RDP and VNC on a phone.** Where the password manager tools cannot run, an RDP or VNC host asks for its password and says why.
 - **Two-step first-run screen.** The first step asks whether to create a profile or use an existing account; the second asks for the master password.
@@ -299,7 +317,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Built for small screens.** Compact layouts, in-view dialogs and the phone back button closes what is open.
 - **Phone storage and files.** Browse the phone's storage in the file manager.
 - **Keep-alive for long sessions.** Long-lived connections hold a keep-alive lease.
-- **Ping on Android.** Ping and traceroute work by running the system ping utility.
+- **Ping on Android.** Ping and traceroute work without root.
 - **Fingerprint unlock.** Android only, optional, on Android 11 and newer. The master password always works.
 
 </details>
@@ -316,7 +334,17 @@ The full threat model and a list of known gaps is on the [Security page](https:/
 
 ## Self-hosted sync server
 
-Sync is optional: without it, vaults are encrypted files on your disk and work offline. If you want sync or teams, run the server yourself with Docker, a Linux install script or on Windows. See [Self-host the sync server](https://shellbridge.site/features/sync-server.html).
+Sync is optional: without it, vaults are encrypted files on your disk and work offline. If you want sync or teams, run the server yourself with Docker, a Linux install script or on Windows, on SQLite (the default) or PostgreSQL. See [Self-host the sync server](https://shellbridge.site/features/sync-server.html).
+
+## Server agent
+
+An agent is a small program on a Linux server (systemd, x64 or arm64) that dials out to your own sync server, so you can reach the server with no open port on it. It needs sync server 0.5.0 or newer. In the app, open Agents and choose Install agent, or run this on the server and enter the enrolment code from the app when asked (the code is valid for one hour and works once):
+
+```
+curl -fsSL https://github.com/nRafinia/Shellbridge.Release/releases/latest/download/install-agent.sh | sudo sh
+```
+
+The sync server only relays encrypted bytes. This version relays connections and runs no commands. Details: [Server agents](https://shellbridge.site/features/servers.html#agents).
 
 ## Feedback and issues
 

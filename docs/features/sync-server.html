@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Self-host the end-to-end encrypted sync server · Shellbridge</title>
-<meta name="description" content="Run the Shellbridge sync server yourself with Docker, a Linux install script or Windows. It stores only ciphertext and opaque keys. Step-by-step setup.">
+<meta name="description" content="Run the Shellbridge sync server yourself with Docker, Linux or Windows, on SQLite or PostgreSQL. It stores only ciphertext and can relay agents.">
 <meta name="theme-color" content="#12110f">
 <link rel="canonical" href="https://shellbridge.site/features/sync-server.html">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shellbridge">
 <meta property="og:title" content="Self-host the end-to-end encrypted sync server · Shellbridge">
-<meta property="og:description" content="Run the Shellbridge sync server yourself with Docker, a Linux install script or Windows. It stores only ciphertext and opaque keys. Step-by-step setup.">
+<meta property="og:description" content="Run the Shellbridge sync server yourself with Docker, Linux or Windows, on SQLite or PostgreSQL. It stores only ciphertext and can relay agents.">
 <meta property="og:url" content="https://shellbridge.site/features/sync-server.html">
 <meta property="og:image" content="https://shellbridge.site/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Self-host the end-to-end encrypted sync server · Shellbridge">
-<meta name="twitter:description" content="Run the Shellbridge sync server yourself with Docker, a Linux install script or Windows. It stores only ciphertext and opaque keys. Step-by-step setup.">
+<meta name="twitter:description" content="Run the Shellbridge sync server yourself with Docker, Linux or Windows, on SQLite or PostgreSQL. It stores only ciphertext and can relay agents.">
 <meta name="twitter:image" content="https://shellbridge.site/assets/og.png">
 <meta name="twitter:image:alt" content="Shellbridge, a cross-platform SSH client with self-hosted encrypted sync">
 <script>try{var t=localStorage.getItem('sb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -49,7 +49,7 @@
 <p class="crumbs"><a href="/">Home</a> / <a href="/features/">Features</a> / Self-host</p>
 <span class="eyebrow">Self-host</span>
 <h1 class="reveal">Your sync server, your rules</h1>
-<p class="lede reveal">An ASP.NET Core server with an SQLite database. It stores ciphertext and opaque key envelopes, never your data. It runs on Linux, Windows or Docker, and it is optional: Shellbridge works fully offline with a local encrypted vault.</p>
+<p class="lede reveal">An ASP.NET Core server with an SQLite or PostgreSQL database. It stores ciphertext and opaque key envelopes, never your data. It runs on Linux, Windows or Docker, and it is optional: Shellbridge works fully offline with a local encrypted vault.</p>
 <style>
 .blind-head{max-width:48rem;margin:0 auto 2.4rem;text-align:center}
 .blind-head .lede{margin-inline:auto}
@@ -129,6 +129,10 @@ set Jwt__Key=&lt;generated value&gt;
 set ConnectionStrings__Default=Data Source=C:\ProgramData\Shellbridge\shellbridge.db
 Shellbridge.Server.exe</code></pre>
 <p>Open <code>http://localhost:5080/health</code>. It answers <code>ok</code>. Allow the port in the firewall only for your proxy.</p>
+<h2 id="postgresql" style="font-size:1.9rem;margin-top:3rem">PostgreSQL instead of SQLite</h2>
+<p>SQLite is the default and needs nothing. If you already run PostgreSQL (tested with 17), set <code>Database__Provider=PostgreSql</code> and put the Npgsql connection string in <code>ConnectionStrings__Default</code>. The server creates its tables itself. Use TLS (<code>SSL Mode=VerifyFull</code>) to any database on another machine, and run one server per database. An existing SQLite database moves over with <code>--copy-database-to PostgreSql</code>, in one transaction that is checked row by row and leaves the target empty on any error. MySQL and MariaDB are not supported.</p>
+<h2 id="agents" style="font-size:1.9rem;margin-top:3rem">Agents</h2>
+<p>From server 0.5.0 the server can relay connections to <a href="servers.html#agents">agents</a> on private servers. It only passes encrypted bytes. Agents are on by default; <code>Agents__Enabled=false</code> switches the relay off. Behind a reverse proxy the WebSockets must pass: with nginx add <code>proxy_http_version 1.1</code>, the Upgrade and Connection headers and a long <code>proxy_read_timeout</code>. The Caddy set up by <code>install.sh --domain</code> needs nothing.</p>
 <h2 style="font-size:1.9rem;margin-top:3rem">Then, in the app</h2>
 <ol><li>Settings &rarr; Account &rarr; sign in or register against your server URL.</li><li>Sign in on your other devices. Each derives its keys from your master password.</li><li>Create a team and a shared vault when you need one.</li></ol>
 <div class="note">The server is released separately from the apps, by tag. Check the project's releases for the current version, and read the SECURITY document before you expose a server to the internet.</div>
@@ -146,6 +150,6 @@ Shellbridge.Server.exe</code></pre>
 <div class="foot-bottom"><span>&copy; <span data-year>2026</span> Shellbridge</span><span>Visits are counted only if you accept. <button type="button" class="link-btn" data-consent hidden>Cookie choice</button></span></div>
 </div></footer>
 <script defer src="../assets/js/common.js?v=65683aea"></script>
-<script defer src="../assets/js/consent.js?v=370fd040"></script>
+<script defer src="../assets/js/consent.js?v=63bd4c34"></script>
 </body>
 </html>
