@@ -128,12 +128,19 @@ section{position:relative}
 .hero-zoom{position:absolute;z-index:2;background:transparent;border:0;padding:0;margin:0;cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(10,9,8,.88);padding:2vmin}
 .lb video,.lb img{max-width:96vw;max-height:92vh;width:auto;height:auto;border:1px solid #3a352e}
+.lb video::cue{font-size:72%;background:rgba(10,9,8,.8)}
 .lb button{position:absolute;top:1rem;right:1rem;font:600 .85rem var(--mono);color:#ede6d8;background:#1b1916;border:1px solid #3a352e;padding:.4rem .8rem;cursor:pointer}
 @media (max-width:900px){
   .hero{flex-direction:column;align-items:stretch;height:auto;padding-top:1.4rem;--hx:100%;--hy:60%}
-  .hero-grid{order:1}
-  .hero-copy{padding:0}
-  .hero-media{order:2;position:relative;inset:auto;height:104vw;margin-top:1.2rem;z-index:0}
+  /* what it is, then the picture, then the buttons: the copy's parts and the picture become one column */
+  .hero-grid,.hero-copy{display:contents}
+  .hero-copy>*{order:3;margin-inline:1.25rem;pointer-events:auto}
+  .hero-copy>h1,.hero-copy>.lede{order:1}
+  .hero-copy>.lede{margin-bottom:0}
+  .hero-copy>.pill{order:4;align-self:flex-start;margin:1.2rem 1.25rem 0}
+  .hero-copy>.hero-actions{margin-top:-.6rem;margin-inline:1.25rem;z-index:2}
+  .hero-copy>.badges{order:5}
+  .hero-media{order:2;position:relative;inset:auto;height:min(92vw,62svh);margin-top:.4rem;z-index:0}
   .hero-media::after{background:linear-gradient(to bottom,#12110f 0,rgba(18,17,15,0) 22%)}
 }
 .hero h1{margin-bottom:.35em}
@@ -355,6 +362,8 @@ pre.code code{background:none;padding:0;font-size:inherit}
 }
 .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0 .4rem}
 .textlink{font:600 .86rem var(--mono);display:inline-block;margin-top:.4rem}
+.hero-more{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem}
+.btn-film::before{content:"";width:0;height:0;border-left:.72em solid var(--accent);border-block:.44em solid transparent}
 
 /* the end of the road: text starts where the light arrives */
 .road-end .blind-head{text-align:left;margin-inline:0;max-width:52rem}

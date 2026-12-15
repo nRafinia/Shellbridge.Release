@@ -6,10 +6,16 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- larger view of a recording; hero.js uses it too. src: [picture, clip] ---------- */
-  window.SBBox = function (src) {
+  window.SBBox = function (src, film) {
     var box = document.createElement('div'), prev = document.activeElement, m;
     box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Shellbridge recording');
-    if (src[1] && !still.matches) { m = document.createElement('video'); m.src = src[1]; m.poster = src[0]; m.muted = true; m.loop = true; m.autoplay = true; m.playsInline = true; m.controls = true; }
+    if (film) {
+      // Someone asked for it, so it plays with sound, from the start and once.
+      m = document.createElement('video'); m.src = src[1]; m.poster = src[0]; m.autoplay = true; m.playsInline = true; m.controls = true;
+      var t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = film; t.default = true; m.appendChild(t);
+      box.setAttribute('aria-label', 'Shellbridge introduction');
+    }
+    else if (src[1] && !still.matches) { m = document.createElement('video'); m.src = src[1]; m.poster = src[0]; m.muted = true; m.loop = true; m.autoplay = true; m.playsInline = true; m.controls = true; }
     else { m = document.createElement('img'); m.src = src[2] || src[0]; m.alt = 'Shellbridge'; }
     var close = document.createElement('button'); close.type = 'button'; close.textContent = 'Close';
     function done() { document.removeEventListener('keydown', key); box.remove(); if (prev && prev.focus) prev.focus({ preventScroll: true }); }
@@ -18,6 +24,14 @@
     document.addEventListener('keydown', key);
     box.appendChild(close); box.appendChild(m); document.body.appendChild(box); close.focus();
   };
+
+  /* ---------- the introduction film; without this script the link opens the file ---------- */
+  $$('[data-film]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); window.SBBox([a.dataset.poster, a.href], a.dataset.captions);
+    });
+  });
 
   /* ---------- recordings ---------- */
   $$('.rec').forEach(function (b) {

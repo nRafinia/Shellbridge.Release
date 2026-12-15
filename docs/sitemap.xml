@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url><loc>https://shellbridge.site/</loc><lastmod>2026-12-14</lastmod>
+  <url><loc>https://shellbridge.site/</loc><lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/hero/dp-1920.webp</image:loc></image:image>
     <video:video><video:thumbnail_loc>https://shellbridge.site/assets/clips/terminal-end.webp</video:thumbnail_loc><video:title>Shellbridge: Opening a server from its card and checking nginx in the terminal</video:title><video:description>Opening a server from its card and checking nginx in the terminal. Recorded from the app itself.</video:description><video:content_loc>https://shellbridge.site/assets/clips/terminal.webm</video:content_loc><video:duration>6</video:duration></video:video>
     <video:video><video:thumbnail_loc>https://shellbridge.site/assets/clips/files-end.webp</video:thumbnail_loc><video:title>Shellbridge: Copying files from this computer to a server in the two-pane file manager</video:title><video:description>Copying files from this computer to a server in the two-pane file manager. Recorded from the app itself.</video:description><video:content_loc>https://shellbridge.site/assets/clips/files.webm</video:content_loc><video:duration>8</video:duration></video:video>
