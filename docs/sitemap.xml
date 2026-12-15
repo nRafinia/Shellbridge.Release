@@ -22,11 +22,11 @@
   </url>
   <url><loc>https://shellbridge.site/features/download.html</loc><lastmod>2026-12-14</lastmod>
   </url>
-  <url><loc>https://shellbridge.site/features/files.html</loc><lastmod>2026-12-14</lastmod>
+  <url><loc>https://shellbridge.site/features/files.html</loc><lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/files.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/terminal.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/</loc><lastmod>2026-12-14</lastmod>
+  <url><loc>https://shellbridge.site/features/</loc><lastmod>2026-12-15</lastmod>
   </url>
   <url><loc>https://shellbridge.site/features/mobile.html</loc><lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-hosts.webp</image:loc></image:image>
@@ -36,33 +36,42 @@
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-picker.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-fleet.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/network.html</loc><lastmod>2026-12-14</lastmod>
+  <url><loc>https://shellbridge.site/features/network.html</loc><lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/forwarding.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/network-ping.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-network.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/network-lan.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/security.html</loc><lastmod>2026-12-14</lastmod>
+  <url><loc>https://shellbridge.site/features/security.html</loc><lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/team-vaults.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/password-managers.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/signin-number.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-approve.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/servers.html</loc><lastmod>2026-12-14</lastmod>
+  <url><loc>https://shellbridge.site/features/servers.html</loc><lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/monitor.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-monitor.webp</image:loc></image:image>
+    <image:image><image:loc>https://shellbridge.site/assets/shots/uptime.webp</image:loc></image:image>
+    <image:image><image:loc>https://shellbridge.site/assets/shots/phone-uptime.webp</image:loc></image:image>
+    <image:image><image:loc>https://shellbridge.site/assets/shots/dashboard.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/system.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/scheduler.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/containers.webp</image:loc></image:image>
+    <image:image><image:loc>https://shellbridge.site/assets/shots/kvm.webp</image:loc></image:image>
+    <image:image><image:loc>https://shellbridge.site/assets/shots/backups.webp</image:loc></image:image>
+    <image:image><image:loc>https://shellbridge.site/assets/shots/agents.webp</image:loc></image:image>
+    <image:image><image:loc>https://shellbridge.site/assets/shots/phone-agents.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/fleet.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-fleet.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/server.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-server.webp</image:loc></image:image>
-    <image:image><image:loc>https://shellbridge.site/assets/shots/databases.webp</image:loc></image:image>
+    <image:image><image:loc>https://shellbridge.site/assets/shots/databases-edit.webp</image:loc></image:image>
+    <image:image><image:loc>https://shellbridge.site/assets/shots/redis.webp</image:loc></image:image>
+    <image:image><image:loc>https://shellbridge.site/assets/shots/cloud-tokens.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/sync-server.html</loc><lastmod>2026-12-14</lastmod>
+  <url><loc>https://shellbridge.site/features/sync-server.html</loc><lastmod>2026-12-15</lastmod>
   </url>
-  <url><loc>https://shellbridge.site/features/terminal.html</loc><lastmod>2026-12-14</lastmod>
+  <url><loc>https://shellbridge.site/features/terminal.html</loc><lastmod>2026-12-15</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/terminal.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/workspace.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/command-blocks.webp</image:loc></image:image>
@@ -70,6 +79,7 @@
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-terminal.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/notes.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/multiplayer.webp</image:loc></image:image>
+    <image:image><image:loc>https://shellbridge.site/assets/shots/recording.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/hosts.webp</image:loc></image:image>
   </url>
 </urlset>
