@@ -421,3 +421,5 @@ pre.code code{background:none;padding:0;font-size:inherit}
   .srv-list li{grid-template-columns:minmax(0,1fr)}
   .srv-sec{margin-top:3rem}
 }
+/* A long address in a sentence breaks instead of running off a phone. */
+main p,main li,main dd{overflow-wrap:anywhere}

@@ -26,11 +26,11 @@ Get the file for your system from the [latest release](https://github.com/nRafin
 
 | Platform | File | Notes |
 | --- | --- | --- |
-| Windows (x64) | `Shellbridge-<version>-windows-x64.zip` | Unzip and run `Shellbridge.App.exe` |
+| Windows (x64) | `Shellbridge-<version>-windows-x64.zip` | Unzip, keep the files together and run `Shellbridge.App.exe` |
 | macOS (Apple Silicon) | `Shellbridge-<version>-macos-arm64.zip` | Contains `Shellbridge.app` |
 | macOS (Intel) | `Shellbridge-<version>-macos-x64.zip` | Contains `Shellbridge.app` |
-| Linux (x64) | `Shellbridge-<version>-linux-x64.tar.gz` | Single-file app, .NET runtime bundled |
-| Linux (arm64) | `Shellbridge-<version>-linux-arm64.tar.gz` | Single-file app, .NET runtime bundled |
+| Linux (x64) | `Shellbridge-<version>-linux-x64.tar.gz` | A folder with the program and its libraries; keep them together |
+| Linux (arm64) | `Shellbridge-<version>-linux-arm64.tar.gz` | A folder with the program and its libraries; keep them together |
 | Android | `Shellbridge-<version>-android.apk` | Sideload the APK (`-android-unsigned.apk` if the release was built without signing keys) |
 
 Installers and scripts (all unsigned, see [Installers](#installers)):
@@ -46,13 +46,11 @@ Installers and scripts (all unsigned, see [Installers](#installers)):
 | Server agent (Linux x64, arm64) | `shellbridge-agent-<version>-linux-x64.tar.gz`, `shellbridge-agent-<version>-linux-arm64.tar.gz` | A small program for a server, see [Server agent](#server-agent) |
 | Server agent installer | `install-agent.sh` | Installs the agent as a systemd service on a Linux server |
 
-Files ending in `-aot` are the same app compiled ahead of time. They start faster but are experimental; take the regular file unless you want that.
-
 If a release lacks a file for your system, check an earlier one. The [website download page](https://shellbridge.site/features/download.html) lists what the latest release contains and links each file directly.
 
 ### Install notes
 
-- **Windows:** unzip and run `Shellbridge.App.exe`.
+- **Windows:** unzip into an empty folder, keep the files together and run `Shellbridge.App.exe`.
 - **macOS:** unzip and move `Shellbridge.app` to Applications. The app is only ad-hoc signed and not notarized, so macOS blocks the first launch of a downloaded copy. Right-click the app and choose Open, or remove the quarantine flag once:
   ```
   xattr -dr com.apple.quarantine Shellbridge.app
@@ -118,10 +116,10 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 
 ## Features
 
-160 features at the time of writing. Open a category for the list; the [website](https://shellbridge.site/features/) has the same list with details and screenshots.
+169 features at the time of writing. Open a category for the list; the [website](https://shellbridge.site/features/) has the same list with details and screenshots.
 
 <details>
-<summary><strong>Terminal</strong> (45)</summary>
+<summary><strong>Terminal</strong> (47)</summary>
 
 - **SSH sessions.** Password, key, certificate, keyboard-interactive and ssh-agent logins, with host key checks.
 - **Telnet.** Telnet hosts for switches, routers and older gear.
@@ -166,13 +164,15 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **OS icons and detection.** Hosts show the operating system icon, detected from the server when you connect.
 - **Server status bar.** The status bar of an SSH tab shows the connection and a live CPU reading for the server.
 - **System notifications.** Alerts, finished transfers and triggers can show a system notification while the app is in the background. Text is generic while the app is locked.
-- **Optional Native AOT build.** Extra, experimental download files for desktop that start faster. The regular build stays the default.
 - **Installers for the desktop app.** A Windows setup (per user, no administrator rights, silent install possible), .deb and .rpm packages, install scripts that need one command (PowerShell on Windows, a shell without root on Linux and macOS), and a macOS disk image. Uninstalling never removes your profile. The packages are not code-signed.
+- **Fast start.** On Windows and Linux the app is built ahead of time, so it starts faster and uses less memory.
+- **Notes.** Keep your own notes in folders, as Markdown or plain text, and link them to servers and groups. They sync like the rest of your vault.
+- **Keep running next to the clock.** Closing the window can hide the app instead, so sessions and checks go on. It can also start with the system. Desktop only, off by default.
 
 </details>
 
 <details>
-<summary><strong>Files and transfers</strong> (13)</summary>
+<summary><strong>Files and transfers</strong> (15)</summary>
 
 - **Dual-pane SFTP file manager.** Local to remote and remote to remote, with drag and drop, filters, hidden files and a drives list.
 - **More panes and type to jump.** Add panes to the file manager, up to six side by side. Copy and move go to the pane that was active before (marked Target), and Copy to and Move to list the others. Typing a file name jumps to the first entry that starts with it.
@@ -187,11 +187,13 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Files panel in the terminal.** Browse the current host next to your shell without leaving the tab.
 - **Start folder per host.** Choose where the file manager opens for each host.
 - **ZModem.** Receive and send files with sz and rz inside a terminal tab, with a progress card.
+- **Rename many files at once.** See every new name before you start. Nothing is overwritten, and the last rename can be undone.
+- **Find what fills a folder.** Shows what takes the space and which files have the same content. On an SSH server the server compares them, and one copy always stays.
 
 </details>
 
 <details>
-<summary><strong>Network</strong> (27)</summary>
+<summary><strong>Network</strong> (29)</summary>
 
 - **Port forwarding.** Local, remote and dynamic (SOCKS) rules that you start and stop with one click.
 - **Jump hosts.** Chain hosts through as many hops as you need.
@@ -220,17 +222,19 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **VNC.** VNC hosts open in a tab with view-only, scaling and shared-session options.
 - **Ping, traceroute and port check from the host menu.** Right from a host, no typing.
 - **Web pages through an SSH tunnel.** Save a host's web page and open it in your browser through a temporary tunnel on this device. It ends on stop, lock or quit.
+- **Ask several DNS servers at once.** Large sites give each resolver other addresses. See all the answers side by side.
+- **Maker and model of devices.** From what a device announces, and from a maker list you can download. No hardware address leaves your device.
 
 </details>
 
 <details>
-<summary><strong>Servers</strong> (31)</summary>
+<summary><strong>Servers</strong> (33)</summary>
 
 - **Monitor.** Live CPU, memory, network and load charts, disks, interfaces and a process list with Kill and Force kill.
 - **Monitor overview and alerts.** Watch several servers at once and get alerts for full disks, sustained high CPU and unreachable servers.
 - **Monitor: GPU and disk health.** See GPU load, memory, temperature and power of NVIDIA, AMD and Intel cards, check the SMART health of every disk on demand, and get alerts for a failing disk or a hot GPU.
 - **Uptime checks.** Check websites (status, text, certificate days left), TCP ports and hosts at an interval, keep the history on this device and get told when one goes down, comes back or its certificate is about to expire: by notification, webhook, ntfy, Telegram, Discord or Slack.
-- **Dashboard and wall display.** One page of widgets: servers at a glance, server load, uptime checks, quick connect, port forwards, a note and a clock. Wall mode shows them full screen for a screen on the wall, and can rotate through host groups. It reads only over logins that already exist. The layout stays on this device.
+- **Dashboard and wall display.** One page of widgets: servers at a glance, server load, uptime checks, quick connect, port forwards, a note and a clock. Wall mode shows them full screen for a screen on the wall, and can rotate through host groups. Server load logs in quietly to the servers you pick and never asks for a password; every widget can take a whole row. The dashboard is the same on all your devices.
 - **Server agents.** Install a small program on a Linux server that dials out to the sync server, then reach that server with no open port on it. The agent only relays encrypted bytes; the SSH session still runs end to end. Needs sync server 0.5.0 or newer.
 - **Backups with restic.** Back up folders, Docker volumes and databases of a server with restic: run now, list and browse snapshots, restore, apply keep rules, and schedule it on the server with a systemd timer or cron.
 - **System: systemd.** Start, stop, restart, reload, enable and disable services, optionally with sudo.
@@ -257,14 +261,16 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Server: security check.** A read-only check of SSH settings, updates, firewall, open ports, accounts and time, with commands to copy. It changes nothing by itself.
 - **Server: packages.** Search, install and remove packages on apt, dnf, zypper, pacman and apk servers. A simulation shows exactly what would be installed, upgraded and removed, protected packages such as the SSH server are never removed, and the real command runs in a terminal tab where you answer its question.
 - **Databases.** Browse PostgreSQL, MySQL / MariaDB, MongoDB and Redis databases, and SQLite files, of a server through its SSH connection. SQL engines: schemas, tables, rows, structure and SQL, with caps on rows, text and time, and CSV export; cells can be edited and rows added or deleted in tables with a key, reviewed first and applied in one transaction. SQLite files: the server's own sqlite3 runs over SSH (no download), read-only by default, with the same grid, structure and SQL tabs. MongoDB: databases, collections with counts, documents a page at a time with a filter, projection and sort in Extended JSON, indexes, a command page, and confirmed insert, replace and delete by _id. Redis: keys by SCAN with a pattern, strings, hashes, lists, sets, sorted sets and streams a page at a time as text, hex or JSON, a command page with redis-cli quoting, and a few confirmed edits. Sessions start read-only (on Redis a guard against accidents, since Redis has no read-only mode). No database port is opened to the network. The login can come from the keychain, and saved connections sync with the vault of their server.
+- **Cloud databases.** Managed PostgreSQL, MySQL, MongoDB and Redis, reached directly over TLS with no server in between. The certificate is checked by default.
+- **Uptime alerts on your phone.** An alert found on one device shows as a notification in Shellbridge on your others, while the app is running there.
 
 </details>
 
 <details>
-<summary><strong>Security and teams</strong> (26)</summary>
+<summary><strong>Security and teams</strong> (27)</summary>
 
 - **End-to-end encrypted vaults.** Argon2id, HKDF, XChaCha20-Poly1305 and X25519. Everything is encrypted before it leaves your device.
-- **Sync server.** An optional server that connects your devices and your team. It stores only ciphertext. It is not publicly available yet.
+- **Sync server.** An optional server that connects your devices and your team. It stores only ciphertext. Not publicly available yet.
 - **Sync server on PostgreSQL.** The sync server keeps its data in SQLite by default, or in PostgreSQL if you already run it. A copy command moves an existing SQLite database over in one transaction. MySQL is not supported.
 - **Vaults you can copy and move.** Personal, local and team vaults, with copy or move of hosts, snippets and keys between them.
 - **Sync keys and identities toggle.** Choose whether keychain items are synced at all.
@@ -289,6 +295,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Fingerprint unlock (Android only).** Unlock with a fingerprint on Android 11 and newer. Optional; the master password always works and is never stored.
 - **Passwords for RDP and VNC on a phone.** Where the password manager tools cannot run, an RDP or VNC host asks for its password and says why.
 - **Two-step first-run screen.** The first step asks whether to create a profile or use an existing account; the second asks for the master password.
+- **Tokens in the Keychain.** Telegram, Discord, Slack, ntfy and AI provider tokens in one encrypted place. Alert targets and the assistant pick one.
 
 </details>
 

@@ -5,7 +5,7 @@
   'use strict';
   var API = 'https://api.github.com/repos/nRafinia/Shellbridge.Release/releases/latest';
   var KEY = 'sb-latest-release';
-  // Every file a button can point at. `-aot` builds are experimental and `shellbridge-agent-` is the
+  // Every file a button can point at. `-aot` files exist only in releases before 0.7.0 and `shellbridge-agent-` is the
   // server agent, not the app: findFile() skips both, so a regex only has to describe the wanted file.
   var FILES = {
     'win-setup': { label: 'Windows setup', re: /-setup-x64\.exe$/i },

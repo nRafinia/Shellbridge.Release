@@ -62,7 +62,7 @@ Runs on Windows, macOS, Linux and Android. The app is free to download. The opti
 - OS icons and detection: Hosts show the operating system icon, detected from the server when you connect.
 - Server status bar: The status bar of an SSH tab shows the connection and a live CPU reading for the server.
 - System notifications: Alerts, finished transfers and triggers can show a system notification while the app is in the background. Text is generic while the app is locked.
-- Optional Native AOT build: Extra, experimental download files for desktop that start faster. The regular build stays the default.
+- Fast start: On Windows and Linux the app is built ahead of time, so it starts faster and uses less memory.
 - Installers for the desktop app: A Windows setup (per user, no administrator rights, silent install possible), .deb and .rpm packages, install scripts that need one command (PowerShell on Windows, a shell without root on Linux and macOS), and a macOS disk image. Uninstalling never removes your profile. The packages are not code-signed.
 - Dual-pane SFTP file manager: Local to remote and remote to remote, with drag and drop, filters, hidden files and a drives list.
 - More panes and type to jump: Add panes to the file manager, up to six side by side. Copy and move go to the pane that was active before (marked Target), and Copy to and Move to list the others. Typing a file name jumps to the first entry that starts with it.
@@ -108,7 +108,7 @@ Runs on Windows, macOS, Linux and Android. The app is free to download. The opti
 - Monitor overview and alerts: Watch several servers at once and get alerts for full disks, sustained high CPU and unreachable servers.
 - Monitor: GPU and disk health: See GPU load, memory, temperature and power of NVIDIA, AMD and Intel cards, check the SMART health of every disk on demand, and get alerts for a failing disk or a hot GPU.
 - Uptime checks: Check websites (status, text, certificate days left), TCP ports and hosts at an interval, keep the history on this device and get told when one goes down, comes back or its certificate is about to expire: by notification, webhook, ntfy, Telegram, Discord or Slack.
-- Dashboard and wall display: One page of widgets: servers at a glance, server load, uptime checks, quick connect, port forwards, a note and a clock. Wall mode shows them full screen for a screen on the wall, and can rotate through host groups. It reads only over logins that already exist. The layout stays on this device.
+- Dashboard and wall display: One page of widgets: servers at a glance, server load, uptime checks, quick connect, port forwards, a note and a clock. Wall mode shows them full screen for a screen on the wall, and can rotate through host groups. Server load logs in quietly to the servers you pick and never asks for a password; every widget can take a whole row. The dashboard is the same on all your devices.
 - Server agents: Install a small program on a Linux server that dials out to the sync server, then reach that server with no open port on it. The agent only relays encrypted bytes; the SSH session still runs end to end. Needs sync server 0.5.0 or newer.
 - Backups with restic: Back up folders, Docker volumes and databases of a server with restic: run now, list and browse snapshots, restore, apply keep rules, and schedule it on the server with a systemd timer or cron.
 - System: systemd: Start, stop, restart, reload, enable and disable services, optionally with sudo.
@@ -168,6 +168,15 @@ Runs on Windows, macOS, Linux and Android. The app is free to download. The opti
 - Your provider: Anthropic, an OpenAI-compatible endpoint (a local one such as Ollama works over loopback) or the Claude Code CLI. Off until you configure it.
 - Fleet AI: The same approval flow across many servers at once.
 - Outside AI programs (MCP): Let Claude Code and other AI programs on your computer list the servers you allow and run commands on them. Off by default, one token per program, and they never see a password or key.
+- Notes: Keep your own notes in folders, as Markdown or plain text, and link them to servers and groups. They sync like the rest of your vault.
+- Keep running next to the clock: Closing the window can hide the app instead, so sessions and checks go on. It can also start with the system. Desktop only, off by default.
+- Rename many files at once: See every new name before you start. Nothing is overwritten, and the last rename can be undone.
+- Find what fills a folder: Shows what takes the space and which files have the same content. On an SSH server the server compares them, and one copy always stays.
+- Ask several DNS servers at once: Large sites give each resolver other addresses. See all the answers side by side.
+- Maker and model of devices: From what a device announces, and from a maker list you can download. No hardware address leaves your device.
+- Cloud databases: Managed PostgreSQL, MySQL, MongoDB and Redis, reached directly over TLS with no server in between. The certificate is checked by default.
+- Uptime alerts on your phone: An alert found on one device shows as a notification in Shellbridge on your others, while the app is running there.
+- Tokens in the Keychain: Telegram, Discord, Slack, ntfy and AI provider tokens in one encrypted place. Alert targets and the assistant pick one.
 - Android app: The same app on your phone: terminal, SFTP, Monitor, Fleet, network tools and your synced vault.
 - Touch terminal: Drag to scroll, long-press for select, copy and paste, and the keyboard opens only on a tap.
 - Extra keys bar: Esc, Tab, Ctrl, Alt and arrow keys above the phone keyboard.
