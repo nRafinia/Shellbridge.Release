@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url><loc>https://shellbridge.site/</loc><lastmod>2026-12-15</lastmod>
+  <url><loc>https://shellbridge.site/</loc><lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/hero/dp-1920.webp</image:loc></image:image>
     <video:video><video:thumbnail_loc>https://shellbridge.site/assets/video/intro.webp</video:thumbnail_loc><video:title>Shellbridge in 70 seconds</video:title><video:description>What Shellbridge does, shown in the app itself: terminal, files, live monitoring, scripts on many servers, databases, the assistant and the phone app.</video:description><video:content_loc>https://shellbridge.site/assets/video/intro.mp4</video:content_loc><video:duration>71</video:duration></video:video>
     <video:video><video:thumbnail_loc>https://shellbridge.site/assets/clips/terminal-end.webp</video:thumbnail_loc><video:title>Shellbridge: Opening a server from its card and checking nginx in the terminal</video:title><video:description>Opening a server from its card and checking nginx in the terminal. Recorded from the app itself.</video:description><video:content_loc>https://shellbridge.site/assets/clips/terminal.webm</video:content_loc><video:duration>6</video:duration></video:video>
@@ -16,19 +16,19 @@
     <video:video><video:thumbnail_loc>https://shellbridge.site/assets/clips/phone-monitor-end.webp</video:thumbnail_loc><video:title>Shellbridge: Live charts of a server on a phone</video:title><video:description>Live charts of a server on a phone. Recorded from the app itself.</video:description><video:content_loc>https://shellbridge.site/assets/clips/phone-monitor.webm</video:content_loc><video:duration>5</video:duration></video:video>
     <video:video><video:thumbnail_loc>https://shellbridge.site/assets/clips/phone-terminal-end.webp</video:thumbnail_loc><video:title>Shellbridge: A terminal on a phone with the extra key bar</video:title><video:description>A terminal on a phone with the extra key bar. Recorded from the app itself.</video:description><video:content_loc>https://shellbridge.site/assets/clips/phone-terminal.webm</video:content_loc><video:duration>5</video:duration></video:video>
   </url>
-  <url><loc>https://shellbridge.site/features/ai.html</loc><lastmod>2026-12-14</lastmod>
+  <url><loc>https://shellbridge.site/features/ai.html</loc><lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/ai-approval.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/fleet-approval.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/download.html</loc><lastmod>2026-12-14</lastmod>
+  <url><loc>https://shellbridge.site/features/download.html</loc><lastmod>2026-12-16</lastmod>
   </url>
-  <url><loc>https://shellbridge.site/features/files.html</loc><lastmod>2026-12-15</lastmod>
+  <url><loc>https://shellbridge.site/features/files.html</loc><lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/files.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/terminal.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/</loc><lastmod>2026-12-15</lastmod>
+  <url><loc>https://shellbridge.site/features/</loc><lastmod>2026-12-16</lastmod>
   </url>
-  <url><loc>https://shellbridge.site/features/mobile.html</loc><lastmod>2026-12-14</lastmod>
+  <url><loc>https://shellbridge.site/features/mobile.html</loc><lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-hosts.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-monitor.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-menu.webp</image:loc></image:image>
@@ -36,19 +36,19 @@
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-picker.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-fleet.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/network.html</loc><lastmod>2026-12-15</lastmod>
+  <url><loc>https://shellbridge.site/features/network.html</loc><lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/forwarding.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/network-ping.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-network.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/network-lan.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/security.html</loc><lastmod>2026-12-15</lastmod>
+  <url><loc>https://shellbridge.site/features/security.html</loc><lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/team-vaults.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/password-managers.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/signin-number.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-approve.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/servers.html</loc><lastmod>2026-12-15</lastmod>
+  <url><loc>https://shellbridge.site/features/servers.html</loc><lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/monitor.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-monitor.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/uptime.webp</image:loc></image:image>
@@ -69,9 +69,9 @@
     <image:image><image:loc>https://shellbridge.site/assets/shots/redis.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/cloud-tokens.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/sync-server.html</loc><lastmod>2026-12-15</lastmod>
+  <url><loc>https://shellbridge.site/features/sync-server.html</loc><lastmod>2026-12-16</lastmod>
   </url>
-  <url><loc>https://shellbridge.site/features/terminal.html</loc><lastmod>2026-12-15</lastmod>
+  <url><loc>https://shellbridge.site/features/terminal.html</loc><lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/terminal.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/workspace.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/command-blocks.webp</image:loc></image:image>

@@ -1,8 +1,8 @@
 # Shellbridge
 
-> Cross-platform SSH client for Windows, macOS, Linux and Android: SFTP, server Monitor, an AI assistant that asks first and self-hosted encrypted sync.
+> Cross-platform SSH client for Windows, macOS, Linux and Android: SFTP, server Monitor, an AI assistant that asks first and optional encrypted sync.
 
-Runs on Windows, macOS, Linux and Android. Free to download. The sync server is self-hosted and only stores ciphertext.
+Runs on Windows, macOS, Linux and Android. The app is free to download. The optional sync server only stores ciphertext and is not publicly available yet.
 
 ## Pages
 
@@ -12,9 +12,9 @@ Runs on Windows, macOS, Linux and Android. Free to download. The sync server is 
 - [All features: SSH, SFTP, Monitor and Fleet · Shellbridge](https://shellbridge.site/features/): Every Shellbridge feature in one searchable list: SSH and SFTP client, split panes, tmux, port forwarding, Monitor, Fleet scripts, teams and sync.
 - [SSH client for Android with SFTP and Monitor · Shellbridge](https://shellbridge.site/features/mobile.html): Shellbridge for Android: touch terminal with extra keys bar, SFTP, server Monitor, Fleet, network tools and your encrypted vault. iOS is planned.
 - [Port forwarding, jump hosts and network tools · Shellbridge](https://shellbridge.site/features/network.html): SSH port forwarding (local, remote, SOCKS), jump hosts, proxies, port knocking, Wake-on-LAN, RDP, VNC and built-in ping, MTR, DNS and port-scan tools.
-- [End-to-end encrypted SSH vault and teams · Shellbridge](https://shellbridge.site/features/security.html): End-to-end encrypted vaults (Argon2id, XChaCha20-Poly1305), a self-hosted sync server that sees only ciphertext, teams with key pinning and a gaps list.
+- [End-to-end encrypted SSH vault and teams · Shellbridge](https://shellbridge.site/features/security.html): End-to-end encrypted vaults (Argon2id, XChaCha20-Poly1305), an optional sync server that sees only ciphertext, teams with key pinning and a gaps list.
 - [Server monitoring, uptime, Docker and backups · Shellbridge](https://shellbridge.site/features/servers.html): Live Monitor with GPU and disk health, uptime checks, dashboard, systemd, Docker, KVM, backups with restic, databases, Fleet scripts and server agents.
-- [Self-host the end-to-end encrypted sync server · Shellbridge](https://shellbridge.site/features/sync-server.html): Run the Shellbridge sync server yourself with Docker, Linux or Windows, on SQLite or PostgreSQL. It stores only ciphertext and can relay agents.
+- [What the sync server adds: teams, sharing · Shellbridge](https://shellbridge.site/features/sync-server.html): What the Shellbridge sync server adds: the same vault on all your devices, teams, live terminal sharing and agents. Not publicly available yet.
 - [SSH terminal with tmux and split panes · Shellbridge](https://shellbridge.site/features/terminal.html): SSH, Telnet, serial and local shell terminal with split workspaces, tmux sessions, command palette, snippets, autocomplete, triggers and session logs.
 
 ## Features
@@ -109,7 +109,7 @@ Runs on Windows, macOS, Linux and Android. Free to download. The sync server is 
 - Monitor: GPU and disk health: See GPU load, memory, temperature and power of NVIDIA, AMD and Intel cards, check the SMART health of every disk on demand, and get alerts for a failing disk or a hot GPU.
 - Uptime checks: Check websites (status, text, certificate days left), TCP ports and hosts at an interval, keep the history on this device and get told when one goes down, comes back or its certificate is about to expire: by notification, webhook, ntfy, Telegram, Discord or Slack.
 - Dashboard and wall display: One page of widgets: servers at a glance, server load, uptime checks, quick connect, port forwards, a note and a clock. Wall mode shows them full screen for a screen on the wall, and can rotate through host groups. It reads only over logins that already exist. The layout stays on this device.
-- Server agents: Install a small program on a Linux server that dials out to your own sync server, then reach that server with no open port on it. The agent only relays encrypted bytes; the SSH session still runs end to end. Needs sync server 0.5.0 or newer.
+- Server agents: Install a small program on a Linux server that dials out to the sync server, then reach that server with no open port on it. The agent only relays encrypted bytes; the SSH session still runs end to end. Needs sync server 0.5.0 or newer.
 - Backups with restic: Back up folders, Docker volumes and databases of a server with restic: run now, list and browse snapshots, restore, apply keep rules, and schedule it on the server with a systemd timer or cron.
 - System: systemd: Start, stop, restart, reload, enable and disable services, optionally with sudo.
 - System: journal logs: Filter and follow the journal of a service or the whole host.
@@ -136,7 +136,7 @@ Runs on Windows, macOS, Linux and Android. Free to download. The sync server is 
 - Server: packages: Search, install and remove packages on apt, dnf, zypper, pacman and apk servers. A simulation shows exactly what would be installed, upgraded and removed, protected packages such as the SSH server are never removed, and the real command runs in a terminal tab where you answer its question.
 - Databases: Browse PostgreSQL, MySQL / MariaDB, MongoDB and Redis databases, and SQLite files, of a server through its SSH connection. SQL engines: schemas, tables, rows, structure and SQL, with caps on rows, text and time, and CSV export; cells can be edited and rows added or deleted in tables with a key, reviewed first and applied in one transaction. SQLite files: the server's own sqlite3 runs over SSH (no download), read-only by default, with the same grid, structure and SQL tabs. MongoDB: databases, collections with counts, documents a page at a time with a filter, projection and sort in Extended JSON, indexes, a command page, and confirmed insert, replace and delete by _id. Redis: keys by SCAN with a pattern, strings, hashes, lists, sets, sorted sets and streams a page at a time as text, hex or JSON, a command page with redis-cli quoting, and a few confirmed edits. Sessions start read-only (on Redis a guard against accidents, since Redis has no read-only mode). No database port is opened to the network. The login can come from the keychain, and saved connections sync with the vault of their server.
 - End-to-end encrypted vaults: Argon2id, HKDF, XChaCha20-Poly1305 and X25519. Everything is encrypted before it leaves your device.
-- Self-hosted sync server: Your server stores only ciphertext. Run it on Windows, Linux or in Docker, on SQLite or PostgreSQL.
+- Sync server: An optional server that connects your devices and your team. It stores only ciphertext. Not publicly available yet.
 - Sync server on PostgreSQL: The sync server keeps its data in SQLite by default, or in PostgreSQL if you already run it. A copy command moves an existing SQLite database over in one transaction. MySQL is not supported.
 - Vaults you can copy and move: Personal, local and team vaults, with copy or move of hosts, snippets and keys between them.
 - Sync keys and identities toggle: Choose whether keychain items are synced at all.
@@ -185,7 +185,7 @@ Runs on Windows, macOS, Linux and Android. Free to download. The sync server is 
 - Does the server see my passwords or hosts? No. Records are encrypted on your device with a key derived from your master password (Argon2id) before upload. The server stores ciphertext and sealed key envelopes. See the Security page for the details and the stated limits.
 - What if I forget my master password? It cannot be recovered. That is the price of the server never holding a key to your data. The app says so on the first-run and unlock screens.
 - Which platforms are supported? Windows (x64), macOS (Apple Silicon and Intel), Linux (x64 and ARM64) and Android. The download page links the files of the latest release directly. iOS is planned.
-- Do I need the sync server? No. Vaults are encrypted files on disk and work offline. The server is only for syncing devices, teams and session sharing, and you run it yourself.
+- Do I need the sync server? No. Vaults are encrypted files on disk and work offline. The server is only for syncing devices, teams and session sharing. It is not publicly available yet.
 - Is the AI assistant on by default? No. It is off until you choose a provider, nothing is sent unless you message it, and in Agent mode every command waits for your approval.
 - Does Monitor install an agent on my servers? No. It runs one fixed read-only script over your existing SSH connection, only while the section is showing. The separate, optional server agent exists only to reach a server that has no open port.
 - Can I import my existing hosts? Yes: AWS EC2, DigitalOcean, Hetzner, Azure, Google Cloud, Tailscale, Termius exports, OpenSSH config, PuTTY and CSV.

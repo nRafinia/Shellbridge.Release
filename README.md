@@ -2,7 +2,7 @@
 
 <h1 align="center">Shellbridge</h1>
 
-<p align="center"><strong>A cross-platform SSH client with server monitoring, fleet automation, an AI assistant that asks first, and self-hosted end-to-end encrypted sync.</strong></p>
+<p align="center"><strong>A cross-platform SSH client with server monitoring, fleet automation, an AI assistant that asks first, and optional end-to-end encrypted sync.</strong></p>
 
 <p align="center">
 <a href="https://github.com/nRafinia/Shellbridge.Release/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/nRafinia/Shellbridge.Release?color=f2a900&label=release"></a>
@@ -10,7 +10,7 @@
 <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-a59c8c">
 </p>
 
-<p align="center"><a href="https://shellbridge.site/">Website</a> &middot; <a href="https://shellbridge.site/features/download.html">Download page</a> &middot; <a href="https://shellbridge.site/features/">All features</a> &middot; <a href="https://shellbridge.site/features/sync-server.html">Self-host the sync server</a></p>
+<p align="center"><a href="https://shellbridge.site/">Website</a> &middot; <a href="https://shellbridge.site/features/download.html">Download page</a> &middot; <a href="https://shellbridge.site/features/">All features</a> &middot; <a href="https://shellbridge.site/features/sync-server.html">Sync server</a></p>
 
 <p align="center"><img src="docs/assets/shots/monitor.webp" alt="Shellbridge Monitor with live CPU, memory, network and load charts and a process list" width="820"></p>
 
@@ -109,9 +109,9 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 ## Highlights
 
 - **One window for the whole job:** SSH, SFTP, port forwarding, server Monitor, uptime checks, a dashboard, systemd, cron, containers, KVM, restic backups, databases and Fleet scripts, instead of a terminal plus five other tools.
-- **Zero-knowledge sync you host yourself:** your server only ever stores ciphertext and opaque key envelopes.
+- **Zero-knowledge sync:** the sync server only ever stores ciphertext and opaque key envelopes.
 - **An AI assistant that asks first:** off until you add a provider, and every command needs your approval unless you turn on Auto-run for a tab.
-- **Servers behind a firewall:** an optional agent dials out to your own sync server, so you reach a Linux server without opening a port on it.
+- **Servers behind a firewall:** an optional agent dials out to the sync server, so you reach a Linux server without opening a port on it.
 - **Teams:** shared vaults with Owner, Admin, Editor and Viewer roles and pinned member keys.
 - **Desktop and phone:** the same app on Windows, macOS, Linux and Android.
 - **Its own terminal engine:** truecolor, mouse reporting, 16 panes per workspace, tmux integration and 8 themes.
@@ -231,7 +231,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Monitor: GPU and disk health.** See GPU load, memory, temperature and power of NVIDIA, AMD and Intel cards, check the SMART health of every disk on demand, and get alerts for a failing disk or a hot GPU.
 - **Uptime checks.** Check websites (status, text, certificate days left), TCP ports and hosts at an interval, keep the history on this device and get told when one goes down, comes back or its certificate is about to expire: by notification, webhook, ntfy, Telegram, Discord or Slack.
 - **Dashboard and wall display.** One page of widgets: servers at a glance, server load, uptime checks, quick connect, port forwards, a note and a clock. Wall mode shows them full screen for a screen on the wall, and can rotate through host groups. It reads only over logins that already exist. The layout stays on this device.
-- **Server agents.** Install a small program on a Linux server that dials out to your own sync server, then reach that server with no open port on it. The agent only relays encrypted bytes; the SSH session still runs end to end. Needs sync server 0.5.0 or newer.
+- **Server agents.** Install a small program on a Linux server that dials out to the sync server, then reach that server with no open port on it. The agent only relays encrypted bytes; the SSH session still runs end to end. Needs sync server 0.5.0 or newer.
 - **Backups with restic.** Back up folders, Docker volumes and databases of a server with restic: run now, list and browse snapshots, restore, apply keep rules, and schedule it on the server with a systemd timer or cron.
 - **System: systemd.** Start, stop, restart, reload, enable and disable services, optionally with sudo.
 - **System: journal logs.** Filter and follow the journal of a service or the whole host.
@@ -264,7 +264,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 <summary><strong>Security and teams</strong> (26)</summary>
 
 - **End-to-end encrypted vaults.** Argon2id, HKDF, XChaCha20-Poly1305 and X25519. Everything is encrypted before it leaves your device.
-- **Self-hosted sync server.** Your server stores only ciphertext. Run it on Windows, Linux or in Docker, on SQLite or PostgreSQL.
+- **Sync server.** An optional server that connects your devices and your team. It stores only ciphertext. It is not publicly available yet.
 - **Sync server on PostgreSQL.** The sync server keeps its data in SQLite by default, or in PostgreSQL if you already run it. A copy command moves an existing SQLite database over in one transaction. MySQL is not supported.
 - **Vaults you can copy and move.** Personal, local and team vaults, with copy or move of hosts, snippets and keys between them.
 - **Sync keys and identities toggle.** Choose whether keychain items are synced at all.
@@ -332,13 +332,13 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 
 The full threat model and a list of known gaps is on the [Security page](https://shellbridge.site/features/security.html).
 
-## Self-hosted sync server
+## Sync server
 
-Sync is optional: without it, vaults are encrypted files on your disk and work offline. If you want sync or teams, run the server yourself with Docker, a Linux install script or on Windows, on SQLite (the default) or PostgreSQL. See [Self-host the sync server](https://shellbridge.site/features/sync-server.html).
+Sync is optional: without it, vaults are encrypted files on your disk and work offline. The sync server adds the same vault on all your devices, teams and session sharing. It is not publicly available yet; it is planned as a licence to run yourself or as an account on our server. See [What the sync server adds](https://shellbridge.site/features/sync-server.html).
 
 ## Server agent
 
-An agent is a small program on a Linux server (systemd, x64 or arm64) that dials out to your own sync server, so you can reach the server with no open port on it. It needs sync server 0.5.0 or newer. In the app, open Agents and choose Install agent, or run this on the server and enter the enrolment code from the app when asked (the code is valid for one hour and works once):
+An agent is a small program on a Linux server (systemd, x64 or arm64) that dials out to the sync server, so you can reach the server with no open port on it. It needs sync server 0.5.0 or newer. In the app, open Agents and choose Install agent, or run this on the server and enter the enrolment code from the app when asked (the code is valid for one hour and works once):
 
 ```
 curl -fsSL https://github.com/nRafinia/Shellbridge.Release/releases/latest/download/install-agent.sh | sudo sh

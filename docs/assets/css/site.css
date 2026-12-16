@@ -375,3 +375,49 @@ pre.code code{background:none;padding:0;font-size:inherit}
 .consent-btns{display:flex;gap:.7rem}
 .consent-btns .btn{flex:1;justify-content:center;min-height:44px;cursor:pointer}
 .link-btn{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* Sync server markers (badges, filter) and the "What the sync server adds" page. */
+
+/* The badge has words, not only a colour; it links to the sync server page. */
+.srv-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.24rem .6rem;border-radius:3px;border:1px solid var(--accent);background:rgba(242,169,0,.12);color:var(--accent);font:600 .74rem/1.25 var(--mono);text-decoration:none;white-space:nowrap}
+.srv-badge svg{width:.95rem;height:.95rem;flex:none}
+.srv-badge:hover{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+.srv-badge.better{border-style:dashed;border-color:var(--muted);background:transparent;color:var(--muted)}
+.srv-badge.better:hover{border-color:var(--accent);background:var(--surface2);color:var(--text)}
+[data-theme=light] .srv-badge.needs{background:rgba(179,124,0,.12)}
+[data-theme=light] .srv-badge.needs:hover{color:#fbf8f1}
+.srv-row{margin:.2rem 0 .5rem}
+.fcard .srv-row{margin:.15rem 0 .3rem}
+.srv-legend{margin:0 0 1.4rem;line-height:2.1}
+.srv-legend .srv-badge{vertical-align:middle;margin-right:.2rem}
+.srv-filter[hidden]{display:none}
+
+/* The sync server page */
+.srv-avail{margin-top:1.6rem}
+.srv-sec{margin-top:3.8rem}
+.srv-sec>h2,.srv-sec>h3{scroll-margin-top:90px}
+.srv-sec h2{font-size:1.8rem}
+.srv-sec h3{margin:1.8rem 0 .6rem;font:700 1.02rem var(--mono)}
+.srv-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin-top:1.4rem}
+.srv-col{border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:1.4rem 1.5rem}
+.srv-col.with{border-top:2px solid var(--accent)}
+.srv-col h3{margin:0 0 .2rem;font:700 1.15rem var(--mono)}
+.srv-col .fine{margin-top:.2rem}
+.srv-ul{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.75rem}
+.srv-ul li{position:relative;padding-left:1.6rem}
+.srv-ul li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--ok);font:800 1.05rem var(--mono)}
+.srv-ul.neg li::before{content:"\2715";color:var(--warn)}
+.srv-list{list-style:none;margin:.2rem 0 0;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.srv-list li{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:.3rem 1.4rem;padding:.85rem 1.1rem;border-bottom:1px solid var(--line)}
+.srv-list li:last-child{border-bottom:0}
+.srv-list a{text-decoration:none}
+.srv-list a:hover strong{text-decoration:underline}
+.srv-list span{color:var(--muted)}
+.srv-see{margin-top:1.6rem;align-items:start}
+.srv-see h3{margin:0 0 .2rem;font:700 1.05rem var(--mono)}
+.srv-see h3~h3{margin-top:1.6rem}
+@media (max-width:760px){
+  .srv-cmp{grid-template-columns:minmax(0,1fr)}
+  .srv-list li{grid-template-columns:minmax(0,1fr)}
+  .srv-sec{margin-top:3rem}
+}
