@@ -260,7 +260,7 @@ table.cmp{width:100%;border-collapse:collapse;min-width:640px}
 .cta{text-align:center;padding:clamp(3rem,7vw,6rem) 1.5rem;border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:4px;background:var(--surface)}
 .cta .btn-row{justify-content:center}
 .site-footer{margin-top:5rem;border-top:1px solid var(--line);padding:3rem 0 2rem;background:var(--bg2);color:var(--muted);font-size:.95rem}
-.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:2rem}
 .foot-grid h4{font:700 .78rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
 .foot-grid a{display:block;color:var(--muted);text-decoration:none;padding:.2rem 0}
 .foot-grid a:hover{color:var(--accent)}
