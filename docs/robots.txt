@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://shellbridge.site/sitemap.xml
+Agentmap: https://shellbridge.site/.well-known/ard.json

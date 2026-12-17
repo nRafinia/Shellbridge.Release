@@ -1,0 +1,18 @@
+{
+ "entries": [
+  {
+   "@context": "https://agenticresourcediscovery.org/context/v1",
+   "identifier": "urn:air:shellbridge.site:skill:shellbridge",
+   "displayName": "Shellbridge",
+   "type": "application/agent-skills+md",
+   "url": "https://shellbridge.site/skills/shellbridge/SKILL.md",
+   "description": "Find out whether Shellbridge, a free SSH client for Windows, macOS, Linux and Android, does what the user needs, and download and check the right file.",
+   "representativeQueries": [
+    "Find a free SSH client for Windows and Android",
+    "Which SSH client has a two-pane file manager and server monitoring?",
+    "Download Shellbridge and check the file",
+    "Does Shellbridge support port forwarding and jump hosts?"
+   ]
+  }
+ ]
+}
