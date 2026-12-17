@@ -5,8 +5,8 @@
   'use strict';
   var API = 'https://api.github.com/repos/nRafinia/Shellbridge.Release/releases/latest';
   var KEY = 'sb-latest-release';
-  // Every file a button can point at. `-aot` files exist only in releases before 0.7.0 and `shellbridge-agent-` is the
-  // server agent, not the app: findFile() skips both, so a regex only has to describe the wanted file.
+  // Every file a button can point at. `shellbridge-agent-` is the
+  // server agent, not the app: findFile() skips it, so a regex only has to describe the wanted file.
   var FILES = {
     'win-setup': { label: 'Windows setup', re: /-setup-x64\.exe$/i },
     'win-zip': { label: 'Windows zip', re: /-windows-x64\./i },
@@ -53,7 +53,7 @@
   }
 
   function findFile(assets, id) {
-    for (var i = 0; i < assets.length; i++) if (!/-aot|^shellbridge-agent-/i.test(assets[i].name) && FILES[id].re.test(assets[i].name)) return assets[i];
+    for (var i = 0; i < assets.length; i++) if (!/^shellbridge-agent-/i.test(assets[i].name) && FILES[id].re.test(assets[i].name)) return assets[i];
     return null;
   }
   function find(assets, key) {

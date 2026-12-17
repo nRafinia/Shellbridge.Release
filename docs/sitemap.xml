@@ -20,7 +20,7 @@
     <image:image><image:loc>https://shellbridge.site/assets/shots/ai-approval.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/fleet-approval.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/download.html</loc><lastmod>2026-12-16</lastmod>
+  <url><loc>https://shellbridge.site/features/download.html</loc><lastmod>2026-12-17</lastmod>
   </url>
   <url><loc>https://shellbridge.site/features/files.html</loc><lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/files.webp</image:loc></image:image>
@@ -43,7 +43,7 @@
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-network.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/network-lan.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/security.html</loc><lastmod>2026-12-16</lastmod>
+  <url><loc>https://shellbridge.site/features/security.html</loc><lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/team-vaults.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/password-managers.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/signin-number.webp</image:loc></image:image>
@@ -73,7 +73,7 @@
   </url>
   <url><loc>https://shellbridge.site/features/sync-server.html</loc><lastmod>2026-12-16</lastmod>
   </url>
-  <url><loc>https://shellbridge.site/features/terminal.html</loc><lastmod>2026-12-16</lastmod>
+  <url><loc>https://shellbridge.site/features/terminal.html</loc><lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/terminal.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/workspace.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/command-blocks.webp</image:loc></image:image>

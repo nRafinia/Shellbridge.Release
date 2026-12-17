@@ -52,7 +52,7 @@
 <h1 class="reveal">Get Shellbridge</h1>
 <p class="lede reveal">Pick your platform. Each button downloads the file straight from the latest GitHub release, and every release lists a SHA256SUMS file so you can check what you got.</p>
 <p class="fine" id="dl-status" aria-live="polite">Without JavaScript, the buttons open the releases page, where you can choose a file.</p>
-<div class="cards3 cards-dl"><div class="dl-card reveal" data-platform="windows-x64"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg><h3>Windows (x64)</h3><p>A setup that installs for the current user, no administrator rights needed. The zip holds a self-contained <code>Shellbridge.App.exe</code>; no .NET install needed.</p><p class="fine" data-meta style="margin:0">Latest release</p>
+<div class="cards3 cards-dl"><div class="dl-card reveal" data-platform="windows-x64"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg><h3>Windows (x64)</h3><p>A setup that installs for the current user, no administrator rights needed. The zip holds a self-contained <code>Shellbridge.App.exe</code>; nothing else to install.</p><p class="fine" data-meta style="margin:0">Latest release</p>
 <div class="dl-actions"><a class="btn btn-primary" data-dl="win-setup" href="https://github.com/nRafinia/Shellbridge.Release/releases/latest">Download setup (.exe)</a><a class="btn" data-dl="win-zip" href="https://github.com/nRafinia/Shellbridge.Release/releases/latest">Zip archive</a></div>
 <a class="fine" data-sha href="https://github.com/nRafinia/Shellbridge.Release/releases/latest" hidden>SHA-256 checksums (SHA256SUMS.txt)</a>
 <details class="fine"><summary>Install notes</summary><div>Run the setup. Windows SmartScreen shows &ldquo;Windows protected your PC&rdquo; because the setup is not signed: choose More info, then Run anyway. A newer setup upgrades in place. Silent install: <code>/VERYSILENT /SUPPRESSMSGBOXES /NORESTART</code>. For the zip, unzip anywhere and run <code>Shellbridge.App.exe</code>.</div></details></div><div class="dl-card reveal" data-platform="macos-arm64"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg><h3>macOS (Apple Silicon)</h3><p>For M-series Macs. A disk image, or a zip with the app.</p><p class="fine" data-meta style="margin:0">Latest release</p>
@@ -101,7 +101,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt    # macOS: shasum -a 256 -c --igno
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><a class="brand" href="/"><img src="../assets/icon-64.png" srcset="../assets/icon-32.png 1x, ../assets/icon-64.png 2x" alt="" width="30" height="30">Shellbridge</a>
-<p style="margin-top:.8rem;max-width:34ch">A cross-platform SSH client with optional end-to-end-encrypted sync. Built with .NET and Avalonia.</p></div>
+<p style="margin-top:.8rem;max-width:34ch">A cross-platform SSH client with optional end-to-end-encrypted sync.</p></div>
 <div><h4>Product</h4><a href="/features/">All features</a><a href="../features/terminal.html">Terminal</a><a href="../features/files.html">Files</a><a href="../features/network.html">Network</a></div>
 <div><h4>Platform</h4><a href="../features/servers.html">Servers</a><a href="../features/security.html">Security</a><a href="../features/ai.html">AI assistant</a><a href="../features/mobile.html">Android</a></div>
 <div><h4>Get it</h4><a href="../features/download.html">Download</a><a href="../features/sync-server.html">Sync server</a><a href="https://github.com/nRafinia/Shellbridge.Release/releases">Release notes</a><a href="https://github.com/nRafinia/Shellbridge.Release">GitHub</a></div>
@@ -110,6 +110,6 @@ sha256sum -c --ignore-missing SHA256SUMS.txt    # macOS: shasum -a 256 -c --igno
 </div></footer>
 <script defer src="../assets/js/common.js?v=65683aea"></script>
 <script defer src="../assets/js/consent.js?v=370fd040"></script>
-<script defer src="../assets/js/download.js?v=38bf211e"></script>
+<script defer src="../assets/js/download.js?v=ba3b59dd"></script>
 </body>
 </html>
