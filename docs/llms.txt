@@ -16,6 +16,8 @@ Runs on Windows, macOS, Linux and Android. The app is free to download. The opti
 - [Server monitoring, uptime, Docker and backups · Shellbridge](https://shellbridge.site/features/servers.html): Live Monitor with GPU and disk health, uptime checks, dashboard, systemd, Docker, KVM, backups with restic, databases, Fleet scripts and server agents.
 - [What the sync server adds: teams, sharing · Shellbridge](https://shellbridge.site/features/sync-server.html): What the Shellbridge sync server adds: the same vault on all your devices, teams, live terminal sharing and agents. Not publicly available yet.
 - [SSH terminal with tmux and split panes · Shellbridge](https://shellbridge.site/features/terminal.html): SSH, Telnet, serial and local shell terminal with split workspaces, tmux sessions, command palette, snippets, autocomplete, triggers and session logs.
+- [Shellbridge privacy: what is stored, sent and to whom](https://shellbridge.site/privacy/): What Shellbridge stores on your device, what it sends and when, how to delete your data, and how this website counts visits only if you accept.
+- [Shellbridge terms of use: licence and responsibilities](https://shellbridge.site/terms/): The terms for using Shellbridge: the free-to-use licence, your responsibility for systems you connect to, third-party services, no warranty and liability.
 
 ## Features
 

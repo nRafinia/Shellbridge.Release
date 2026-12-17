@@ -86,4 +86,8 @@
     <image:image><image:loc>https://shellbridge.site/assets/shots/recording.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/hosts.webp</image:loc></image:image>
   </url>
+  <url><loc>https://shellbridge.site/privacy/</loc><lastmod>2026-12-17</lastmod>
+  </url>
+  <url><loc>https://shellbridge.site/terms/</loc><lastmod>2026-12-17</lastmod>
+  </url>
 </urlset>
