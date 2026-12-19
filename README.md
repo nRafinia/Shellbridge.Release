@@ -357,6 +357,46 @@ The full threat model and a list of known gaps is on the [Security page](https:/
 
 Sync is optional: without it, vaults are encrypted files on your disk and work offline. The sync server adds the same vault on all your devices, teams and session sharing. It is not publicly available yet; it is planned as a licence to run yourself or as an account on our server. See [What the sync server adds](https://shellbridge.site/features/sync-server.html).
 
+## MCP server for AI programs
+
+The desktop app (Windows, macOS, Linux) has a local [MCP](https://modelcontextprotocol.io/) server built in. An AI program on the same computer, such as Claude Code, can work on the servers you allow, and never receives their passwords, keys or addresses.
+
+| Tool | What it does |
+|---|---|
+| `list_hosts` | Lists the servers this program may use: label, group, tags and operating system. |
+| `host_status` | Uptime, load, memory and disk use of one server. Read-only. |
+| `run_command` | Runs one shell command on one server, after your approval where the approval level asks for it. |
+
+To set it up:
+
+1. In Shellbridge, open Settings > Outside AI programs (MCP) and switch it on. It is off by default.
+2. Under "Add a program", type a name and choose Add. Copy the token: it is shown only once.
+3. Choose the hosts or groups that this program may use. At first it may use none.
+4. Connect the program. Shellbridge shows the command and the JSON with your token filled in:
+
+```
+claude mcp add --transport http shellbridge http://127.0.0.1:47821/mcp --header "Authorization: Bearer <token>"
+```
+
+```json
+{
+  "mcpServers": {
+    "shellbridge": {
+      "type": "http",
+      "url": "http://127.0.0.1:47821/mcp",
+      "headers": { "Authorization": "Bearer <token>" }
+    }
+  }
+}
+```
+
+How it stays under your control:
+
+- It listens on 127.0.0.1 only, and works only while Shellbridge is open and unlocked.
+- Every program has its own token, its own list of hosts and its own approval level: ask every time, ask unless the command only reads (the default), or never ask. "Never ask" does not apply to hosts of team vaults.
+- When Shellbridge asks, you see the command and the reason the program gave, and can run, edit or refuse it. The page lists recent activity, and one button stops all access.
+- The output of a command goes to the AI program, so allow only servers whose output it may see.
+
 ## Server agent
 
 An agent is a small program on a Linux server (systemd, x64 or arm64) that dials out to the sync server, so you can reach the server with no open port on it. It needs sync server 0.5.0 or newer. In the app, open Agents and choose Install agent, or run this on the server and enter the enrolment code from the app when asked (the code is valid for one hour and works once):
