@@ -1,0 +1,39 @@
+# Shellbridge
+
+> Cross-platform SSH client for Windows, macOS, Linux and Android: SFTP, server Monitor, an AI assistant that asks first and optional encrypted sync.
+
+Runs on Windows, macOS, Linux and Android. The app is free to download. The optional sync server only stores ciphertext and is not publicly available yet.
+
+## Pages
+
+- [AI assistant for SSH with command approval · Shellbridge](https://shellbridge.site/features/ai.html): A dockable AI panel in every terminal tab. Ask questions, or let Agent mode run commands that you approve one by one. Off by default; bring your own AI.
+- [Download the Shellbridge SSH client for all platforms](https://shellbridge.site/features/download.html): Download the Shellbridge SSH client for Windows, macOS, Linux and Android straight from GitHub Releases, with SHA-256 checksums to verify each file.
+- [SFTP client with root access, FTP and S3 · Shellbridge](https://shellbridge.site/features/files.html): Dual-pane SFTP client with root access, transfer queue, FTP/FTPS and S3 buckets, ZModem in the terminal and a files panel in every SSH tab.
+- [All features: SSH, SFTP, Monitor and Fleet · Shellbridge](https://shellbridge.site/features/): Every Shellbridge feature in one searchable list: SSH and SFTP client, split panes, tmux, port forwarding, Monitor, Fleet scripts, teams and sync.
+- [SSH client for Android with SFTP and Monitor · Shellbridge](https://shellbridge.site/features/mobile.html): Shellbridge for Android: touch terminal with extra keys bar, SFTP, server Monitor, Fleet, network tools and your encrypted vault. iOS is planned.
+- [Port forwarding, jump hosts and network tools · Shellbridge](https://shellbridge.site/features/network.html): SSH port forwarding (local, remote, SOCKS), jump hosts, proxies, port knocking, Wake-on-LAN, RDP, VNC and built-in ping, MTR, DNS and port-scan tools.
+- [End-to-end encrypted SSH vault and teams · Shellbridge](https://shellbridge.site/features/security.html): End-to-end encrypted vaults (Argon2id, XChaCha20-Poly1305), an optional sync server that sees only ciphertext, teams with key pinning and a gaps list.
+- [Server monitoring, uptime, Docker and backups · Shellbridge](https://shellbridge.site/features/servers.html): Live Monitor with GPU and disk health, uptime checks, dashboard, systemd, Docker, KVM, backups with restic, databases, Fleet scripts and server agents.
+- [What the sync server adds: teams, sharing · Shellbridge](https://shellbridge.site/features/sync-server.html): What the Shellbridge sync server adds: the same vault on all your devices, teams, live terminal sharing and agents. Not publicly available yet.
+- [SSH terminal with tmux and split panes · Shellbridge](https://shellbridge.site/features/terminal.html): SSH, Telnet, serial and local shell terminal with split workspaces, tmux sessions, command palette, snippets, autocomplete, triggers and session logs.
+- [Shellbridge privacy: what is stored, sent and to whom](https://shellbridge.site/privacy/): What Shellbridge stores on your device, what it sends and when, how to delete your data, and how this website counts visits only if you accept.
+- [Shellbridge terms of use: licence and responsibilities](https://shellbridge.site/terms/): The terms for using Shellbridge: the free-to-use licence, your responsibility for systems you connect to, third-party services, no warranty and liability.
+- [Shellbridge in 70 seconds: a tour of the SSH client](https://shellbridge.site/tour/): Watch Shellbridge in 70 seconds: terminal, files, live monitoring, scripts on many servers, databases, an assistant that asks first and the phone app.
+
+## Questions
+
+- Does the server see my passwords or hosts? No. Records are encrypted on your device with a key derived from your master password (Argon2id) before upload. The server stores ciphertext and sealed key envelopes. See the Security page for the details and the stated limits.
+- What if I forget my master password? It cannot be recovered. That is the price of the server never holding a key to your data. The app says so on the first-run and unlock screens.
+- Which platforms are supported? Windows (x64), macOS (Apple Silicon and Intel), Linux (x64 and ARM64) and Android. The download page links the files of the latest release directly. iOS is planned.
+- Do I need the sync server? No. Vaults are encrypted files on disk and work offline. The server is only for syncing devices, teams and session sharing. It is not publicly available yet.
+- Is the AI assistant on by default? No. It is off until you choose a provider, nothing is sent unless you message it, and in Agent mode every command waits for your approval.
+- Does Monitor install an agent on my servers? No. It runs one fixed read-only script over your existing SSH connection, only while the section is showing. The separate, optional server agent exists only to reach a server that has no open port.
+- Can I import my existing hosts? Yes: AWS EC2, DigitalOcean, Hetzner, Azure, Google Cloud, Tailscale, Termius exports, OpenSSH config, PuTTY and CSV.
+- Does this website track me? Only if you accept. Then Google Tag Manager and Google Analytics load and set cookies to count visits; if you decline, nothing from them loads. You can change your answer with “Cookie choice” at the bottom of every page. The version number on the download buttons comes from GitHub, and your light or dark theme choice and your cookie answer are kept in your browser.
+
+## Links
+
+- [Downloads and release notes](https://github.com/nRafinia/Shellbridge.Release/releases)
+- [Every feature with its description](https://shellbridge.site/llms-full.txt)
+- [The feature list as JSON](https://shellbridge.site/features.json)
+- [Skill: choose, download and check Shellbridge](https://shellbridge.site/skills/shellbridge/SKILL.md)

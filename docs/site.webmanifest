@@ -1,0 +1,21 @@
+{
+ "name": "Shellbridge",
+ "short_name": "Shellbridge",
+ "description": "Cross-platform SSH client for Windows, macOS, Linux and Android: SFTP, server Monitor, an AI assistant that asks first and optional encrypted sync.",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#12110f",
+ "theme_color": "#12110f",
+ "icons": [
+  {
+   "src": "/assets/icon-256.png",
+   "sizes": "256x256",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
