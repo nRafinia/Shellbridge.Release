@@ -269,7 +269,7 @@
   {
    "name": "Installers for the desktop app",
    "area": "Terminal",
-   "description": "A Windows setup (per user, no administrator rights, silent install possible), .deb and .rpm packages, install scripts that need one command (PowerShell on Windows, a shell without root on Linux and macOS), and a macOS disk image. Uninstalling never removes your profile. The packages are not code-signed.",
+   "description": "A Windows setup (per user, no administrator rights, silent install possible), .deb and .rpm packages, install scripts that need one command (PowerShell on Windows, a shell without root on Linux and macOS), and a macOS disk image. Uninstalling never removes your profile. The packages are not code-signed. The install scripts can install a version that you name.",
    "url": "https://shellbridge.site/features/terminal.html#f-installers-for-the-desktop-app"
   },
   {
@@ -395,7 +395,7 @@
   {
    "name": "DNS, subnet and port scan",
    "area": "Network",
-   "description": "A DNS lookup of every record type, a subnet calculator and a port scan in the same window.",
+   "description": "A DNS lookup of every record type, a subnet calculator and a port scan in the same window. The scan takes ranges and presets, all 65535 ports from this device, and can check which service answers.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
@@ -413,7 +413,7 @@
   {
    "name": "Local network scan",
    "area": "Network",
-   "description": "Find the devices on your network with their name, address, latency and open ports, then ping, scan, wake or add one as a host. It scans only when you press the button.",
+   "description": "Find the devices on your network with their name, address, latency and open ports, then ping, scan, wake or add one as a host. It scans only when you press the button. It also finds devices by their IPv6 link-local address.",
    "url": "https://shellbridge.site/features/network.html#local-network"
   },
   {
@@ -533,19 +533,19 @@
   {
    "name": "Uptime checks",
    "area": "Servers",
-   "description": "Check websites (status, text, certificate days left), TCP ports and hosts at an interval, keep the history on this device and get told when one goes down, comes back or its certificate is about to expire: by notification, webhook, ntfy, Telegram, Discord or Slack.",
+   "description": "Check websites (status, text, certificate days left), TCP ports and hosts at an interval, keep the history on this device and get told when one goes down, comes back or its certificate is about to expire: by notification, webhook, ntfy, Telegram, Discord or Slack. Ping, TCP and web checks can go on while the app is locked.",
    "url": "https://shellbridge.site/features/servers.html#uptime"
   },
   {
    "name": "Dashboard and wall display",
    "area": "Servers",
-   "description": "One page of widgets: servers at a glance, server load, uptime checks, quick connect, port forwards, a note and a clock. Wall mode shows them full screen for a screen on the wall, and can rotate through host groups. Server load logs in quietly to the servers you pick and never asks for a password; every widget can take a whole row. The dashboard is the same on all your devices.",
+   "description": "One page of widgets: servers at a glance, server load, uptime checks, quick connect, port forwards, a note and a clock. Wall mode shows them full screen for a screen on the wall, and can rotate through host groups. Server load logs in quietly to the servers you pick and never asks for a password; every widget can take a whole row. The dashboard is the same on all your devices. Domains of your website checks that run out soon are listed with the certificates.",
    "url": "https://shellbridge.site/features/servers.html#dashboard"
   },
   {
    "name": "Server agents",
    "area": "Servers",
-   "description": "Install a small program on a Linux server that dials out to the sync server, then reach that server with no open port on it. The agent only relays encrypted bytes; the SSH session still runs end to end. Needs sync server 0.5.0 or newer.",
+   "description": "Install a small program on a Linux server that dials out to the sync server, then reach that server with no open port on it. The agent only relays encrypted bytes; the SSH session still runs end to end. Needs sync server 0.6.0 or newer.",
    "url": "https://shellbridge.site/features/servers.html#agents"
   },
   {
@@ -893,7 +893,7 @@
   {
    "name": "Outside AI programs (MCP)",
    "area": "AI",
-   "description": "Let Claude Code and other AI programs on your computer list the servers you allow and run commands on them. Off by default, one token per program, and they never see a password or key.",
+   "description": "Let Claude Code and other AI programs on your computer list the servers you allow and run commands on them, and, if you switch it on, read your uptime checks, notes, snippets, databases or IP networks. Off by default, one token per program, items of team vaults are never included, and they never see a password or key.",
    "url": "https://shellbridge.site/features/ai.html#mcp"
   },
   {
@@ -983,7 +983,7 @@
   {
    "name": "Nextcloud and ownCloud",
    "area": "Files",
-   "description": "Choose Nextcloud or ownCloud in the host form, give the server and your user name, and the app builds the WebDAV address.",
+   "description": "Choose Nextcloud or ownCloud in the host form, give the server and your user name, and the app builds the WebDAV address. With Nextcloud you can sign in with your browser instead of typing an app password.",
    "url": "https://shellbridge.site/features/files.html#protocols"
   },
   {
@@ -1001,7 +1001,7 @@
   {
    "name": "Everyday tools",
    "area": "Network",
-   "description": "A page of its own with four tabs and a search: random passwords, UUIDs and keys (hex, base64, WireGuard); Base64, URL, hex and JSON converters; Unix time, number bases and IP addresses; hashes, HMAC, a JWT reader, a certificate reader, and explainers for chmod and cron. A random password is also in the terminal menu and the command palette.",
+   "description": "A page of its own with tabs and a search: random passwords, UUIDs and keys (hex, base64, WireGuard); Base64, URL, hex and JSON converters; comparing two texts and testing a regular expression; QR codes; Unix time, number bases and IP addresses; hashes and checksum comparison, HMAC, a JWT checker, a certificate reader, and explainers for chmod and cron. It also opens before you unlock.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
@@ -1031,7 +1031,7 @@
   {
    "name": "Alerts in the background",
    "area": "Mobile",
-   "description": "Keep watching in the background keeps uptime checks and the sync connection running while the app is not in front, so alerts arrive as phone notifications. It shows a permanent notification and stops when the app locks.",
+   "description": "Keep watching in the background keeps uptime checks and the sync connection running while the app is not in front, so alerts arrive as phone notifications. It shows a permanent notification. When the app locks, the sync connection stops; uptime checks that need no saved password can go on.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
   {
@@ -1099,6 +1099,144 @@
    "area": "Mobile",
    "description": "Android only, optional, on Android 11 and newer. The master password always works.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
+  },
+  {
+   "name": "Post-quantum protection of vault keys",
+   "area": "Security",
+   "description": "Post-quantum protection for your vault keys: ML-KEM-768 together with X25519. It starts by itself with the first sync after the update. Vault contents stay encrypted as before.",
+   "url": "https://shellbridge.site/features/security.html#crypto"
+  },
+  {
+   "name": "Change vault keys",
+   "area": "Security",
+   "description": "In Settings, Account, give your synced vaults and the team vaults you manage new keys, with all their items encrypted again. Data somebody copied from the server before can still be read with the old keys.",
+   "url": "https://shellbridge.site/features/security.html#crypto"
+  },
+  {
+   "name": "Snippet templates",
+   "area": "Terminal",
+   "description": "Write {{name}} in a snippet and Shellbridge asks for the value before it runs, pastes or copies it.",
+   "url": "https://shellbridge.site/features/terminal.html#productivity"
+  },
+  {
+   "name": "From a host to everything about it",
+   "area": "Terminal",
+   "description": "The menu of a host opens network tools for it, adds an uptime check, and shows its monitor, port forwards, backups, logs and known key, with a way back to the host. A found device can be added to Hosts.",
+   "url": "https://shellbridge.site/features/terminal.html#hosts"
+  },
+  {
+   "name": "Filter hosts by key",
+   "area": "Terminal",
+   "description": "See which hosts use a key, from the Keychain or by typing key:name in the Hosts search box.",
+   "url": "https://shellbridge.site/features/terminal.html#hosts"
+  },
+  {
+   "name": "Tell me about new versions",
+   "area": "Terminal",
+   "description": "Off until you say yes, in Settings, About. It asks GitHub for the latest version number once a day and downloads nothing.",
+   "url": "https://shellbridge.site/features/terminal.html#f-tell-me-about-new-versions"
+  },
+  {
+   "name": "Remote desktop page",
+   "area": "Network",
+   "description": "RDP, VNC and RustDesk hosts have a page of their own under Connect, next to Databases.",
+   "url": "https://shellbridge.site/features/network.html#reach"
+  },
+  {
+   "name": "RustDesk hosts",
+   "area": "Network",
+   "description": "Keep RustDesk IDs next to your servers and open them in the RustDesk program installed on your device. Shellbridge does not include it and stores no password for it.",
+   "url": "https://shellbridge.site/features/network.html#reach"
+  },
+  {
+   "name": "MikroTik routers by MAC address",
+   "area": "Network",
+   "description": "Find MikroTik routers on your local network and open their terminal, even without a usable IP address. Only the login is protected: what you type and see travels in plain text on that network.",
+   "url": "https://shellbridge.site/features/network.html#reach"
+  },
+  {
+   "name": "HTTP requests",
+   "area": "Network",
+   "description": "Build, save and send requests from your device or through one of your servers, with collections, variables, history, cURL paste and copy, and import and export of collections (format 2.1).",
+   "url": "https://shellbridge.site/features/network.html#tools"
+  },
+  {
+   "name": "Webhook receiver",
+   "area": "Network",
+   "description": "A temporary address that shows the requests sent to it, on your device, your network or through an SSH server. It speaks plain HTTP, so anyone who knows the address can send to it.",
+   "url": "https://shellbridge.site/features/network.html#tools"
+  },
+  {
+   "name": "Domain report",
+   "area": "Network",
+   "description": "DNS, mail records, blacklists, the web certificate and the registration expiry of a domain in one place.",
+   "url": "https://shellbridge.site/features/network.html#tools"
+  },
+  {
+   "name": "TLS check",
+   "area": "Network",
+   "description": "See the certificate chain of a server, whether the name matches and the chain is trusted, and which TLS versions it accepts, also for mail and FTP servers that switch to TLS with STARTTLS.",
+   "url": "https://shellbridge.site/features/network.html#tools"
+  },
+  {
+   "name": "MTU finder",
+   "area": "Network",
+   "description": "Find the largest packet that gets to a host without being split, from this device.",
+   "url": "https://shellbridge.site/features/network.html#tools"
+  },
+  {
+   "name": "Packet capture",
+   "area": "Network",
+   "description": "Capture network traffic on an SSH server with tcpdump, live or saved as a .pcap file, and let the app install tcpdump there. On a computer you can also capture on the device itself, with the capture program of its system.",
+   "url": "https://shellbridge.site/features/network.html#tools"
+  },
+  {
+   "name": "Syslog receiver",
+   "area": "Network",
+   "description": "Receive, search and save messages from routers, switches and servers while the receiver is running.",
+   "url": "https://shellbridge.site/features/network.html#tools"
+  },
+  {
+   "name": "Neighbours and network map",
+   "area": "Network",
+   "description": "See which device and port each link goes to (LLDP, CDP, MikroTik), as a list or a map.",
+   "url": "https://shellbridge.site/features/network.html#local-network"
+  },
+  {
+   "name": "File server for firmware",
+   "area": "Network",
+   "description": "A temporary TFTP and HTTP server on your device, for example for firmware. It has no password, so anyone on the network can download the offered files while it runs.",
+   "url": "https://shellbridge.site/features/network.html#local-network"
+  },
+  {
+   "name": "Backups of network devices",
+   "area": "Servers",
+   "description": "Save the configuration of MikroTik, Cisco, Junos, Huawei, Aruba/HPE and FortiOS devices over SSH, now or on a schedule while the app is open and unlocked. Versions are stored encrypted and you see what changed.",
+   "url": "https://shellbridge.site/features/servers.html#backups"
+  },
+  {
+   "name": "Processes in System admin",
+   "area": "Servers",
+   "description": "The Processes tab ends or renices a process of a server and shows its open files.",
+   "url": "https://shellbridge.site/features/servers.html#system"
+  },
+  {
+   "name": "IP address book",
+   "area": "Servers",
+   "description": "Keep your networks, VLANs and used addresses, find the next free address and export to CSV.",
+   "url": "https://shellbridge.site/features/servers.html#f-ip-address-book"
+  },
+  {
+   "name": "Agent pre-shared key",
+   "area": "Servers",
+   "description": "An extra key shared by the app and the agent, meant to keep recorded agent traffic closed to a future quantum computer. \"Update...\" adds it to an agent you already have.",
+   "url": "https://shellbridge.site/features/servers.html#agents"
+  },
+  {
+   "name": "Update and move agents",
+   "area": "Servers",
+   "description": "Update an agent from the list when it is older than the app, or move an agent that still uses another sync server or an old address to this one.",
+   "url": "https://shellbridge.site/features/servers.html#agents"
   }
  ]
 }
