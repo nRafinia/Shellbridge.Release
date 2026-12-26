@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shellbridge security design: encryption and known gaps</title>
+<meta name="description" content="How Shellbridge encrypts your hosts and keys, which attacks it is built for, what a sync server can see, and an open list of the known gaps.">
+<meta name="theme-color" content="#12110f">
+<link rel="canonical" href="https://shellbridge.site/security/">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shellbridge">
+<meta property="og:title" content="Shellbridge security design: encryption and known gaps">
+<meta property="og:description" content="How Shellbridge encrypts your hosts and keys, which attacks it is built for, what a sync server can see, and an open list of the known gaps.">
+<meta property="og:url" content="https://shellbridge.site/security/">
+<meta property="og:image" content="https://shellbridge.site/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shellbridge, an SSH client with monitoring, an AI that asks first, and optional encrypted sync">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shellbridge security design: encryption and known gaps">
+<meta name="twitter:description" content="How Shellbridge encrypts your hosts and keys, which attacks it is built for, what a sync server can see, and an open list of the known gaps.">
+<meta name="twitter:image" content="https://shellbridge.site/assets/og.png">
+<meta name="twitter:image:alt" content="Shellbridge, an SSH client with monitoring, an AI that asks first, and optional encrypted sync">
+<script>try{var t=localStorage.getItem('sb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css?v=1c87a62f">
+<style>
+.legal{max-width:72ch}
+.legal h2{font-size:1.6rem;letter-spacing:-.02em;margin:2.8rem 0 .7rem;scroll-margin-top:80px}
+.legal h3{font-size:1.1rem;letter-spacing:-.01em;margin:0 0 .4rem}
+.legal ul{padding-left:1.2rem;margin:0 0 1em}
+.legal li{margin:.4rem 0}
+.legal .entry{border-left:2px solid var(--line);padding:.1rem 0 .1rem 1rem;margin:1.5rem 0}
+.legal .entry p{margin:0 0 .5rem}
+.legal .entry p.who{color:var(--muted);font-size:.95rem}
+.legal mark.owner{background:rgba(242,169,0,.22);color:var(--text);padding:0 .3em;border-radius:3px;outline:1px dashed var(--accent);overflow-wrap:anywhere}
+.legal pre.licence{white-space:pre-wrap;overflow-wrap:anywhere;font:.78rem/1.6 var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:1rem}
+.legal table{border-collapse:collapse;width:100%;font-size:.95rem}
+.legal th,.legal td{border-bottom:1px solid var(--line);padding:.5rem .6rem .5rem 0;text-align:left;vertical-align:top}
+.legal .perm-name{font:.85rem var(--mono);overflow-wrap:anywhere}
+.legal-updated{color:var(--muted);font:.85rem var(--mono)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div><div class="bg-scan" aria-hidden="true"></div><div class="bg-noise" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="/"><img src="../assets/icon-64.png" srcset="../assets/icon-32.png 1x, ../assets/icon-64.png 2x" alt="" width="28" height="28">Shellbridge</a>
+<button class="icon-btn burger" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="nav-links" id="nav-links" aria-label="Main">
+<div class="has-mega"><button class="mega-btn" type="button" aria-expanded="false" aria-controls="mega">Features<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="mega" id="mega"><div class="mega-grid"><a class="mega-item" href="../features/terminal.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg><span><strong>Terminal</strong><small>SSH, Telnet, serial, local shells, workspaces, tmux</small></span></a><a class="mega-item" href="../features/files.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span><strong>Files</strong><small>SFTP, root access, FTP, S3, ZModem</small></span></a><a class="mega-item" href="../features/network.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span><strong>Network</strong><small>Forwarding, jump hosts, knocking, network tools</small></span></a><a class="mega-item" href="../features/servers.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg><span><strong>Servers</strong><small>Monitor, systemd, cron, containers, Fleet</small></span></a><a class="mega-item" href="../features/security.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><strong>Security</strong><small>Encrypted vaults, teams, keychain, 2FA</small></span></a><a class="mega-item" href="../features/ai.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><span><strong>AI assistant</strong><small>Ask or Agent, with approval for every command</small></span></a><a class="mega-item" href="../features/mobile.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span><strong>Mobile</strong><small>Android app, touch terminal, shortcuts</small></span></a></div><div class="mega-foot"><a href="/features/">All features &rarr;</a><a href="../features/download.html">Download</a><a href="../features/sync-server.html">Sync server</a></div></div></div>
+<a href="../features/security.html">Security</a><a href="../features/sync-server.html">Sync server</a><a class="btn btn-primary btn-sm" data-magnetic href="../features/download.html" style="margin-left:.4rem">Download</a>
+<button class="icon-btn nav-theme" data-theme-toggle type="button" aria-label="Toggle light or dark theme"><svg class="theme-ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="theme-ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button></nav>
+</div></header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<p class="crumbs"><a href="/">Home</a> / Security design</p>
+<span class="eyebrow">Security</span>
+<h1 class="reveal">Security design</h1>
+<p class="lede reveal">How Shellbridge protects your data, which attacks it is built for, and where it falls short.</p>
+<p class="legal-updated">Describes version 0.9.0. Last updated: 26 December 2026</p>
+<nav class="chips" style="margin-top:1.2rem" aria-label="On this page"><a class="chip" style="text-decoration:none" href="#status">Read this first</a><a class="chip" style="text-decoration:none" href="#threats">What we defend against</a><a class="chip" style="text-decoration:none" href="#password">Your master password</a><a class="chip" style="text-decoration:none" href="#device">On your device</a><a class="chip" style="text-decoration:none" href="#sync">What the sync server gets</a><a class="chip" style="text-decoration:none" href="#teams">Sharing a vault with a team</a><a class="chip" style="text-decoration:none" href="#quantum">Post-quantum protection of vault keys</a><a class="chip" style="text-decoration:none" href="#hosts">Connecting to servers</a><a class="chip" style="text-decoration:none" href="#ai">The AI assistant</a><a class="chip" style="text-decoration:none" href="#gaps">Known gaps</a><a class="chip" style="text-decoration:none" href="#report">Report a problem</a></nav>
+</div></section>
+<div class="wrap legal">
+<section aria-labelledby="status"><h2 id="status">Read this first</h2><ul>
+<li><strong>No outside review yet.</strong> Nobody outside the project has audited the design or the code. We say so here until that changes.</li>
+<li><strong>The app is closed source.</strong> You cannot check these statements against the code, so this page describes the design in enough detail to be questioned, and lists what it does not protect.</li>
+<li><strong>The sync server is not publicly available yet.</strong> The parts about sync and teams describe how it works for when it is. Without a server, only the parts about your device and your connections apply to you.</li>
+</ul></section><section aria-labelledby="threats"><h2 id="threats">What we defend against</h2><table><thead><tr><th>Who</th><th>What they can do</th><th>What we protect</th></tr></thead><tbody>
+<tr><td>A malicious or hacked sync server</td><td>Read and change every request, forge data, replay old data, hold data back</td><td>The contents of your vaults, your private keys, and that keys the app accepts are genuine. Your master password against guessing, as far as its strength allows</td></tr>
+<tr><td>Someone on the network</td><td>The same, on the wire</td><td>The app talks to a sync server only over https (plain http only to this computer)</td></tr>
+<tr><td>Another member of your team</td><td>Holds the keys of the vaults you share</td><td>Roles, which the server enforces (see the known gaps)</td></tr>
+<tr><td>Someone with your device or a copy of the profile folder</td><td>Work on the files offline</td><td>Everything in your vaults is encrypted under your master password</td></tr>
+</tbody></table>
+<p><strong>Out of scope:</strong> malware that runs as you, a changed copy of the app, and typing your master password into something that only looks like Shellbridge.</p></section><section aria-labelledby="password"><h2 id="password">Your master password</h2><p>The password goes through <strong>Argon2id</strong> (64 MiB of memory, 3 passes, a random 16-byte salt). The 64 bytes that come out are split with HKDF-SHA256 into two independent keys:</p>
+<ul>
+<li>the <strong>master key</strong>, which never leaves your device;</li>
+<li>the <strong>sign-in key</strong>, used only if you sign in to a sync server. The server stores a keyed hash of it, not the key.</li>
+</ul>
+<p>On a new device the server says which Argon2id settings to use. The app refuses settings below 19 MiB or 2 passes, so a server cannot ask for a weak version of your key.</p>
+<p>There is no recovery. Without the password nobody can open your data, and that includes us.</p></section><section aria-labelledby="device"><h2 id="device">On your device</h2><p>A random profile key protects the vault keys, the sign-in token and the list of pinned keys on disk. The master key wraps the profile key, so changing your password does not mean encrypting everything again.</p>
+<p>Each vault has its own random 256-bit key. Every record is encrypted and authenticated with <strong>XChaCha20-Poly1305</strong>.</p></section><section aria-labelledby="sync"><h2 id="sync">What the sync server gets</h2><p>A record on the server is an id, a vault id, a type, a revision number, a deleted mark and ciphertext. The server also sees account email addresses, team names and roles, sizes, times and the network address you connect from.</p>
+<p>It never receives the master password, a vault key it can open, or any host, key, password, snippet or note in readable form.</p></section><section aria-labelledby="teams"><h2 id="teams">Sharing a vault with a team</h2><p>To share a vault, the app seals its key separately for each member. The envelope names its sender and opens only if it was made with the private key of that sender, and it is bound to that one vault.</p>
+<ul>
+<li><strong>Pinning.</strong> The public key of another member is remembered the first time. If it changes later, the vault is not imported and you are told. You can compare fingerprints with the other person by phone or in person.</li>
+<li><strong>Rotation.</strong> When somebody loses access, the device of an owner or admin makes a new vault key and seals it to the remaining members. What is written after that is closed to the person who left.</li>
+<li><strong>Change vault keys.</strong> The same on request, and it encrypts the existing records again too.</li>
+</ul></section><section aria-labelledby="quantum"><h2 id="quantum">Post-quantum protection of vault keys</h2><p>Vault contents are encrypted with 256-bit symmetric keys, which a quantum computer does not threaten in practice. The weak point would be the exchange of those keys. They are therefore sealed with <strong>X-Wing</strong>, which combines ML-KEM-768 with X25519: both would have to be broken.</p>
+<p>What this does not do:</p>
+<ul>
+<li>Copies of server data made before an account moved to the new format stay readable to whoever breaks X25519 one day.</li>
+<li>Who sent a team key is still proven with X25519 alone.</li>
+<li>X-Wing is still a draft standard, and the way we combine it with the key of the sender is our own.</li>
+<li>Your SSH sessions use whatever your server and the app agree on. This section is about vault keys only.</li>
+</ul></section><section aria-labelledby="hosts"><h2 id="hosts">Connecting to servers</h2><p>Host keys are checked against the ones you accepted before. A changed key, or a key of a different type than the saved one, stops the connection with a warning where Cancel is the default. If the check itself fails, the connection fails.</p>
+<p>FTPS certificates are checked by the system first; one you accept yourself is pinned by its SHA-256. Plain FTP and Telnet send everything readable, and plain FTP asks before it connects.</p></section><section aria-labelledby="ai"><h2 id="ai">The AI assistant</h2><p>It is off until you choose a provider. What a server prints is untrusted text that the model reads, so a hostile file or banner can try to steer it. Approving each command is the protection against that. With auto-run on, there is none.</p></section><section aria-labelledby="gaps"><h2 id="gaps">Known gaps</h2><p>These are real limits of the design today. The first six concern the sync server and teams.</p>
+<ul>
+<li><strong>The server can hide or roll back changes.</strong> It cannot read or alter a record, but its revision number and deleted mark are not authenticated, so it can show an older version or mark a record as deleted.</li>
+<li><strong>A brand new device believes the server.</strong> It has nothing to compare with, so a dishonest server could show it an older state of your account.</li>
+<li><strong>Removing a member does not take back what they had.</strong> They keep what they downloaded. New data is protected once an owner or admin device has synced and changed the key; until then it is not.</li>
+<li><strong>First contact is trusted.</strong> A server that is dishonest from the first moment could hand you a wrong key for a colleague. Compare fingerprints for teams where that matters.</li>
+<li><strong>Roles are enforced by the server.</strong> A dishonest server can ignore them, though it cannot write valid data into a vault whose key it does not have.</li>
+<li><strong>Host keys in a shared vault are trusted from every editor of it.</strong> An editor could plant one that makes a wrong server look right.</li>
+<li><strong>Tunnels listen on your own computer.</strong> While a connection through a jump host is open, other programs on the same computer can reach its local port.</li>
+<li><strong>Fleet keeps no audit log.</strong> Which commands ran on which servers is not recorded by the app after it closes.</li>
+<li><strong>Installers are not code-signed.</strong> Check the SHA-256 list of the release. It catches a damaged file, not a replaced release.</li>
+</ul></section><section aria-labelledby="report"><h2 id="report">Report a problem</h2><p>Write to <a href="mailto:naser@rafinia.info">naser@rafinia.info</a> with the version, the system and the steps. Please do not put details of an unfixed problem in a public issue.</p>
+<p>Test only with your own servers and accounts. There is no reward programme.</p></section>
+<div class="next" style="margin-top:3rem"><a href="../features/security.html"><strong>Security features</strong><small>Keychain, unlock, teams</small></a><a href="../privacy/"><strong>Privacy</strong><small>What leaves your device</small></a></div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="/"><img src="../assets/icon-64.png" srcset="../assets/icon-32.png 1x, ../assets/icon-64.png 2x" alt="" width="30" height="30">Shellbridge</a>
+<p style="margin-top:.8rem;max-width:34ch">A cross-platform SSH client with optional end-to-end-encrypted sync.</p></div>
+<div><h4>Product</h4><a href="/features/">All features</a><a href="../tour/">70-second tour</a><a href="../features/terminal.html">Terminal</a><a href="../features/files.html">Files</a><a href="../features/network.html">Network</a></div>
+<div><h4>Platform</h4><a href="../features/servers.html">Servers</a><a href="../features/security.html">Security</a><a href="../features/ai.html">AI assistant</a><a href="../features/mobile.html">Android</a></div>
+<div><h4>Get it</h4><a href="../features/download.html">Download</a><a href="../features/sync-server.html">Sync server</a><a href="https://github.com/nRafinia/Shellbridge.Release/releases">Release notes</a><a href="https://github.com/nRafinia/Shellbridge.Release">GitHub</a></div>
+<div><h4>Legal</h4><a href="../security/">Security design</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms of use</a></div>
+</div>
+<div class="foot-bottom"><span>&copy; <span data-year>2026</span> Shellbridge</span><span>Visits are counted only if you accept. <button type="button" class="link-btn" data-consent hidden>Cookie choice</button></span></div>
+</div></footer>
+<script defer src="../assets/js/common.js?v=65683aea"></script>
+<script defer src="../assets/js/consent.js?v=63bd4c34"></script>
+<script defer src="../assets/js/agent-tools.js?v=948bf06a"></script>
+</body>
+</html>

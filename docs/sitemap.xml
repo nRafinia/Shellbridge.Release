@@ -3,6 +3,8 @@
   <url><loc>https://shellbridge.site/</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/hero/dp-1920.webp</image:loc></image:image>
   </url>
+  <url><loc>https://shellbridge.site/compare/termius/</loc><lastmod>2026-12-26</lastmod>
+  </url>
   <url><loc>https://shellbridge.site/features/ai.html</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/ai-approval.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/fleet-approval.webp</image:loc></image:image>
@@ -30,7 +32,7 @@
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-network.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/network-lan.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/security.html</loc><lastmod>2026-12-24</lastmod>
+  <url><loc>https://shellbridge.site/features/security.html</loc><lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/team-vaults.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/password-managers.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/signin-number.webp</image:loc></image:image>
@@ -58,7 +60,7 @@
     <image:image><image:loc>https://shellbridge.site/assets/shots/cloud-databases.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/cloud-tokens.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/sync-server.html</loc><lastmod>2026-12-24</lastmod>
+  <url><loc>https://shellbridge.site/features/sync-server.html</loc><lastmod>2026-12-26</lastmod>
   </url>
   <url><loc>https://shellbridge.site/features/terminal.html</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/terminal.webp</image:loc></image:image>
@@ -73,7 +75,9 @@
     <image:image><image:loc>https://shellbridge.site/assets/shots/recording.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/hosts.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/privacy/</loc><lastmod>2026-12-24</lastmod>
+  <url><loc>https://shellbridge.site/privacy/</loc><lastmod>2026-12-26</lastmod>
+  </url>
+  <url><loc>https://shellbridge.site/security/</loc><lastmod>2026-12-26</lastmod>
   </url>
   <url><loc>https://shellbridge.site/terms/</loc><lastmod>2026-12-24</lastmod>
   </url>

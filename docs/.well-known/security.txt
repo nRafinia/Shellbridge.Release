@@ -1,0 +1,5 @@
+Contact: mailto:naser@rafinia.info
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://shellbridge.site/.well-known/security.txt
+Policy: https://shellbridge.site/security/#report

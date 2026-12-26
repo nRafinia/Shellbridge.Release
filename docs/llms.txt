@@ -6,6 +6,7 @@ Runs on Windows, macOS, Linux and Android. The app is free to download. The opti
 
 ## Pages
 
+- [Free Termius alternative: Shellbridge vs Termius](https://shellbridge.site/compare/termius/): Shellbridge and Termius side by side: price, platforms, sync, teams and security reviews, with the cases where Termius is still the better choice.
 - [AI assistant for SSH with command approval · Shellbridge](https://shellbridge.site/features/ai.html): A dockable AI panel in every terminal tab. Ask questions, or let Agent mode run commands that you approve one by one. Off by default; bring your own AI.
 - [Download the Shellbridge SSH client for all platforms](https://shellbridge.site/features/download.html): Download the Shellbridge SSH client for Windows, macOS, Linux and Android straight from GitHub Releases, with SHA-256 checksums to verify each file.
 - [SFTP client with root access, FTP and S3 · Shellbridge](https://shellbridge.site/features/files.html): Dual-pane SFTP client with root access, transfer queue, FTP/FTPS and S3 buckets, ZModem in the terminal and a files panel in every SSH tab.
@@ -17,6 +18,7 @@ Runs on Windows, macOS, Linux and Android. The app is free to download. The opti
 - [What the sync server adds: teams, sharing · Shellbridge](https://shellbridge.site/features/sync-server.html): What the Shellbridge sync server adds: the same vault on all your devices, teams, live terminal sharing and agents. Not publicly available yet.
 - [SSH terminal with tmux and split panes · Shellbridge](https://shellbridge.site/features/terminal.html): SSH, Telnet, serial and local shell terminal with split workspaces, tmux sessions, command palette, snippets, autocomplete, triggers and session logs.
 - [Shellbridge privacy: what is stored, sent and to whom](https://shellbridge.site/privacy/): What Shellbridge stores on your device, what it sends and when, how to delete your data, and how this website counts visits only if you accept.
+- [Shellbridge security design: encryption and known gaps](https://shellbridge.site/security/): How Shellbridge encrypts your hosts and keys, which attacks it is built for, what a sync server can see, and an open list of the known gaps.
 - [Shellbridge terms of use: licence and responsibilities](https://shellbridge.site/terms/): The terms for using Shellbridge: the free-to-use licence, your responsibility for systems you connect to, third-party services, no warranty and liability.
 - [Shellbridge in 70 seconds: a tour of the SSH client](https://shellbridge.site/tour/): Watch Shellbridge in 70 seconds: terminal, files, live monitoring, scripts on many servers, databases, an assistant that asks first and the phone app.
 
