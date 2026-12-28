@@ -4,27 +4,27 @@
  "features": [
   {
    "name": "SSH sessions",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "Password, key, certificate, keyboard-interactive and ssh-agent logins, with host key checks.",
-   "url": "https://shellbridge.site/features/terminal.html#connect"
+   "url": "https://shellbridge.site/features/hosts.html#connect"
   },
   {
    "name": "Telnet",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "Telnet hosts for switches, routers and older gear.",
-   "url": "https://shellbridge.site/features/terminal.html#connect"
+   "url": "https://shellbridge.site/features/hosts.html#connect"
   },
   {
    "name": "Serial ports",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "Baud rate, parity, stop bits and flow control (none, XON/XOFF, RTS/CTS). Desktop only.",
-   "url": "https://shellbridge.site/features/terminal.html#connect"
+   "url": "https://shellbridge.site/features/hosts.html#connect"
   },
   {
    "name": "Local shell",
    "area": "Terminal",
    "description": "ConPTY on Windows, a pseudo-terminal on Linux and macOS. Choose the shell and a start directory.",
-   "url": "https://shellbridge.site/features/terminal.html#connect"
+   "url": "https://shellbridge.site/features/terminal.html#local"
   },
   {
    "name": "PowerShell shell integration",
@@ -34,27 +34,27 @@
   },
   {
    "name": "WSL hosts",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "Open a WSL distribution as a host with its own user and start directory, or import your distributions.",
-   "url": "https://shellbridge.site/features/terminal.html#connect"
+   "url": "https://shellbridge.site/features/hosts.html#connect"
   },
   {
    "name": "Terminal type, encoding and keep-alive",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "Per host: the TERM value, the character set and the SSH keep-alive interval.",
-   "url": "https://shellbridge.site/features/terminal.html#connect"
+   "url": "https://shellbridge.site/features/hosts.html#connect"
   },
   {
    "name": "Automatic reconnect",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "Terminals, remote desktops and the file manager reconnect on their own when the connection is lost: after 1, 2, 5, 10, 20 and 30 seconds, then every 30 seconds for ten minutes, at once when the network comes back or the device wakes. It never asks for a password or a host key: if one is needed you get the normal Reconnect button. Switch it off per host or group.",
-   "url": "https://shellbridge.site/features/terminal.html#connect"
+   "url": "https://shellbridge.site/features/hosts.html#reconnect"
   },
   {
    "name": "Environment variables and sets",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "Per-host variables, plus named environment sets that you attach to hosts and groups.",
-   "url": "https://shellbridge.site/features/terminal.html#connect"
+   "url": "https://shellbridge.site/features/hosts.html#connect"
   },
   {
    "name": "Terminal profiles",
@@ -64,9 +64,9 @@
   },
   {
    "name": "Startup snippet",
-   "area": "Terminal",
+   "area": "Snippets and notes",
    "description": "Run a snippet automatically when a host connects.",
-   "url": "https://shellbridge.site/features/terminal.html#productivity"
+   "url": "https://shellbridge.site/features/notes.html#snippets"
   },
   {
    "name": "Own xterm engine",
@@ -172,21 +172,21 @@
   },
   {
    "name": "Command palette",
-   "area": "Terminal",
+   "area": "On your computer",
    "description": "One search box for hosts, tabs, snippets, sections and settings.",
-   "url": "https://shellbridge.site/features/terminal.html#productivity"
+   "url": "https://shellbridge.site/features/desktop.html#palette"
   },
   {
    "name": "Customisable shortcuts",
-   "area": "Terminal",
+   "area": "On your computer",
    "description": "See and change the keyboard shortcuts used across the app.",
-   "url": "https://shellbridge.site/features/terminal.html#productivity"
+   "url": "https://shellbridge.site/features/desktop.html#palette"
   },
   {
    "name": "Snippets",
-   "area": "Terminal",
+   "area": "Snippets and notes",
    "description": "Organised in packages, pasted or run, run on many hosts, or run at startup.",
-   "url": "https://shellbridge.site/features/terminal.html#productivity"
+   "url": "https://shellbridge.site/features/notes.html#snippets"
   },
   {
    "name": "Smart autocomplete",
@@ -208,9 +208,9 @@
   },
   {
    "name": "Host notes runbook",
-   "area": "Terminal",
+   "area": "Snippets and notes",
    "description": "Markdown notes per host. Code blocks have Copy and Run in terminal buttons.",
-   "url": "https://shellbridge.site/features/terminal.html#notes"
+   "url": "https://shellbridge.site/features/notes.html#notes"
   },
   {
    "name": "Session sharing",
@@ -232,45 +232,45 @@
   },
   {
    "name": "Hosts, groups and tags",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "Nested groups with inherited settings, tags, search, sorting and a card or list view.",
-   "url": "https://shellbridge.site/features/terminal.html#hosts"
+   "url": "https://shellbridge.site/features/hosts.html#hosts"
   },
   {
    "name": "Quick connect",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "Type user@host:port or an ssh command line in the Hosts page and press Enter.",
-   "url": "https://shellbridge.site/features/terminal.html#hosts"
+   "url": "https://shellbridge.site/features/hosts.html#hosts"
   },
   {
    "name": "OS icons and detection",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "Hosts show the operating system icon, detected from the server when you connect.",
-   "url": "https://shellbridge.site/features/terminal.html#hosts"
+   "url": "https://shellbridge.site/features/hosts.html#hosts"
   },
   {
    "name": "Server status bar",
    "area": "Terminal",
    "description": "The status bar of an SSH tab shows the connection and a live CPU reading for the server.",
-   "url": "https://shellbridge.site/features/terminal.html#hosts"
+   "url": "https://shellbridge.site/features/terminal.html#productivity"
   },
   {
    "name": "System notifications",
-   "area": "Terminal",
+   "area": "On your computer",
    "description": "Alerts, finished transfers and triggers can show a system notification while the app is in the background. Text is generic while the app is locked.",
-   "url": "https://shellbridge.site/features/terminal.html#notifications"
+   "url": "https://shellbridge.site/features/desktop.html#notifications"
   },
   {
    "name": "Fast start",
-   "area": "Terminal",
+   "area": "On your computer",
    "description": "On Windows and Linux the app is built ahead of time, so it starts faster and uses less memory.",
-   "url": "https://shellbridge.site/features/terminal.html#f-fast-start"
+   "url": "https://shellbridge.site/features/desktop.html#install"
   },
   {
    "name": "Installers for the desktop app",
-   "area": "Terminal",
+   "area": "On your computer",
    "description": "A Windows setup (per user, no administrator rights, silent install possible), .deb and .rpm packages, install scripts that need one command (PowerShell on Windows, a shell without root on Linux and macOS), and a macOS disk image. Uninstalling never removes your profile. The packages are not code-signed. The install scripts can install a version that you name.",
-   "url": "https://shellbridge.site/features/terminal.html#f-installers-for-the-desktop-app"
+   "url": "https://shellbridge.site/features/desktop.html#install"
   },
   {
    "name": "Dual-pane SFTP file manager",
@@ -352,351 +352,351 @@
   },
   {
    "name": "Port forwarding",
-   "area": "Network",
+   "area": "Tunnels and jump hosts",
    "description": "Local, remote and dynamic (SOCKS) rules that you start and stop with one click.",
-   "url": "https://shellbridge.site/features/network.html#forwarding"
+   "url": "https://shellbridge.site/features/tunnels.html#forwarding"
   },
   {
    "name": "Jump hosts",
-   "area": "Network",
+   "area": "Tunnels and jump hosts",
    "description": "Chain hosts through as many hops as you need.",
-   "url": "https://shellbridge.site/features/network.html#chains"
+   "url": "https://shellbridge.site/features/tunnels.html#chains"
   },
   {
    "name": "Proxies",
-   "area": "Network",
+   "area": "Tunnels and jump hosts",
    "description": "Reusable SOCKS5 and HTTP proxies, with optional login, picked per host or group.",
-   "url": "https://shellbridge.site/features/network.html#chains"
+   "url": "https://shellbridge.site/features/tunnels.html#chains"
   },
   {
    "name": "Port knocking",
-   "area": "Network",
+   "area": "Tunnels and jump hosts",
    "description": "Send an optional knock sequence of TCP or UDP ports before connecting to an SSH or Telnet host.",
-   "url": "https://shellbridge.site/features/network.html#knocking"
+   "url": "https://shellbridge.site/features/tunnels.html#knocking"
   },
   {
    "name": "Ping chart",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Continuous ping with a live chart, loss, jitter, min, average and max.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "MTR and traceroute",
-   "area": "Network",
+   "area": "Network tools",
    "description": "See where the path breaks, with per-hop statistics.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "Traceroute with TCP",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Trace with TCP SYN probes to a port (443 by default) next to ICMP, for networks that drop ICMP. It runs on this device (Windows 10 2004 or later, Linux, Android) or on a server with traceroute -T, which usually needs root there.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "DNS, subnet and port scan",
-   "area": "Network",
+   "area": "Network tools",
    "description": "A DNS lookup of every record type, a subnet calculator and a port scan in the same window. The scan takes ranges and presets, all 65535 ports from this device, and can check which service answers.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "Network overview",
-   "area": "Network",
+   "area": "Network tools",
    "description": "This device, your router and the internet as three boxes with the latency between them, your adapters, and a live download and upload chart. The internet and your public IP are asked only when you press a button.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "TCP and HTTP ping",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Time a TCP connect to a port or the answer of a web server, and see a certificate problem in plain words.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "Local network scan",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Find the devices on your network with their name, address, latency and open ports, then ping, scan, wake or add one as a host. It scans only when you press the button. It also finds devices by their IPv6 link-local address.",
    "url": "https://shellbridge.site/features/network.html#local-network"
   },
   {
    "name": "Local network memory",
-   "area": "Network",
+   "area": "Network tools",
    "description": "With a profile open, the scanned networks and their devices are remembered on this device only, encrypted with the profile and never synced: own names, first and last seen, a New mark, devices not seen in the last scan, a guessed type with the reason, and CSV export. Nothing is looked up online.",
    "url": "https://shellbridge.site/features/network.html#local-network"
   },
   {
    "name": "Router check and camera hints",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Press one button to see if your router is safe from the inside: open Telnet or http-only admin pages, UPnP port mappings, DNS that invents answers, a changed router and weak Wi-Fi security, each with a plain reason and what to do. A filter lists devices that may be cameras and why. It only looks, never logs in, and says what it could not check.",
    "url": "https://shellbridge.site/features/network.html#local-network"
   },
   {
    "name": "Whois",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Look up a domain or address from this device, with no server needed, or from a server you pick.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "UPnP and Bonjour discovery",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Search for UPnP devices and Bonjour services and see them grouped by device. A device page opens only when you click it.",
    "url": "https://shellbridge.site/features/network.html#local-network"
   },
   {
    "name": "Wake on LAN tool",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Send a magic packet for any MAC address, with an optional broadcast address and port, or pick a saved host.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "Wi-Fi scanner",
-   "area": "Network",
+   "area": "Network tools",
    "description": "See the Wi-Fi networks around you with signal bars, channel, band, width and security, sort and filter them, and read which channel is least crowded from a chart per band. Asks for location access only when you press Scan.",
    "url": "https://shellbridge.site/features/network.html#local-network"
   },
   {
    "name": "iperf3 client",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Measure the speed to your own iperf3 server over TCP or UDP, upload or download, with up to 16 streams, a live chart, retransmits, packet loss and jitter. No iperf3 program needed.",
    "url": "https://shellbridge.site/features/network.html#local-network"
   },
   {
    "name": "Internet speed test",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Latency, jitter, download and upload against Cloudflare, or a download from your own address. It says what the service sees and how much data it can use before it starts, keeps to your data limit and warns on a metered connection.",
    "url": "https://shellbridge.site/features/network.html#local-network"
   },
   {
    "name": "Network tools without unlocking",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Ping, DNS, whois, scans and the rest work from the unlock screen too. Your profile stays locked and nothing you type is saved.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "Run tools from a server",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Run the network tools from this device or from any SSH host.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "Online and offline dots",
-   "area": "Network",
+   "area": "Hosts",
    "description": "A green or grey dot per host in the Hosts list, checked in the background (you can turn it off).",
-   "url": "https://shellbridge.site/features/network.html#reach"
+   "url": "https://shellbridge.site/features/hosts.html#online"
   },
   {
    "name": "Wake-on-LAN",
-   "area": "Network",
+   "area": "Hosts",
    "description": "Send a magic packet from the host menu, or wake the machine before connecting and wait for it.",
-   "url": "https://shellbridge.site/features/network.html#reach"
+   "url": "https://shellbridge.site/features/hosts.html#online"
   },
   {
    "name": "Remote Desktop (RDP)",
-   "area": "Network",
+   "area": "Remote desktop",
    "description": "Embedded on Windows or in the system client. Full screen, clipboard, drive and printer redirection are per-host options.",
-   "url": "https://shellbridge.site/features/network.html#reach"
+   "url": "https://shellbridge.site/features/remote-desktop.html#rdp"
   },
   {
    "name": "VNC",
-   "area": "Network",
+   "area": "Remote desktop",
    "description": "VNC hosts open in a tab with view-only, scaling and shared-session options.",
-   "url": "https://shellbridge.site/features/network.html#reach"
+   "url": "https://shellbridge.site/features/remote-desktop.html#vnc"
   },
   {
    "name": "Ping, traceroute and port check from the host menu",
-   "area": "Network",
+   "area": "Hosts",
    "description": "Right from a host, no typing.",
-   "url": "https://shellbridge.site/features/network.html#tools"
+   "url": "https://shellbridge.site/features/hosts.html#online"
   },
   {
    "name": "Web pages through an SSH tunnel",
-   "area": "Network",
+   "area": "Tunnels and jump hosts",
    "description": "Save a host's web page and open it in your browser through a temporary tunnel on this device. It ends on stop, lock or quit.",
-   "url": "https://shellbridge.site/features/network.html#webpages"
+   "url": "https://shellbridge.site/features/tunnels.html#webpages"
   },
   {
    "name": "Monitor",
-   "area": "Servers",
+   "area": "Monitoring",
    "description": "Live CPU, memory, network and load charts, disks, interfaces and a process list with Kill and Force kill.",
-   "url": "https://shellbridge.site/features/servers.html#monitor"
+   "url": "https://shellbridge.site/features/monitoring.html#monitor"
   },
   {
    "name": "Monitor overview and alerts",
-   "area": "Servers",
+   "area": "Monitoring",
    "description": "Watch several servers at once and get alerts for full disks, sustained high CPU and unreachable servers.",
-   "url": "https://shellbridge.site/features/servers.html#monitor"
+   "url": "https://shellbridge.site/features/monitoring.html#monitor"
   },
   {
    "name": "Monitor: GPU and disk health",
-   "area": "Servers",
+   "area": "Monitoring",
    "description": "See GPU load, memory, temperature and power of NVIDIA, AMD and Intel cards, check the SMART health of every disk on demand, and get alerts for a failing disk or a hot GPU.",
-   "url": "https://shellbridge.site/features/servers.html#monitor"
+   "url": "https://shellbridge.site/features/monitoring.html#monitor"
   },
   {
    "name": "Uptime checks",
-   "area": "Servers",
+   "area": "Monitoring",
    "description": "Check websites (status, text, certificate days left), TCP ports and hosts at an interval, keep the history on this device and get told when one goes down, comes back or its certificate is about to expire: by notification, webhook, ntfy, Telegram, Discord or Slack. Ping, TCP and web checks can go on while the app is locked.",
-   "url": "https://shellbridge.site/features/servers.html#uptime"
+   "url": "https://shellbridge.site/features/monitoring.html#uptime"
   },
   {
    "name": "Dashboard and wall display",
-   "area": "Servers",
+   "area": "Monitoring",
    "description": "One page of widgets: servers at a glance, server load, uptime checks, quick connect, port forwards, a note and a clock. Wall mode shows them full screen for a screen on the wall, and can rotate through host groups. Server load logs in quietly to the servers you pick and never asks for a password; every widget can take a whole row. The dashboard is the same on all your devices. Domains of your website checks that run out soon are listed with the certificates.",
-   "url": "https://shellbridge.site/features/servers.html#dashboard"
+   "url": "https://shellbridge.site/features/monitoring.html#dashboard"
   },
   {
    "name": "Server agents",
-   "area": "Servers",
+   "area": "Server agents",
    "description": "Install a small program on a Linux server that dials out to the sync server, then reach that server with no open port on it. The agent only relays encrypted bytes; the SSH session still runs end to end. Needs sync server 0.6.0 or newer.",
-   "url": "https://shellbridge.site/features/servers.html#agents"
+   "url": "https://shellbridge.site/features/agents.html#agents"
   },
   {
    "name": "Backups with restic",
-   "area": "Servers",
+   "area": "Backups",
    "description": "Back up folders, Docker volumes and databases of a server with restic: run now, list and browse snapshots, restore, apply keep rules, and schedule it on the server with a systemd timer or cron.",
-   "url": "https://shellbridge.site/features/servers.html#backups"
+   "url": "https://shellbridge.site/features/backups.html#backups"
   },
   {
    "name": "System: systemd",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "Start, stop, restart, reload, enable and disable services, optionally with sudo.",
    "url": "https://shellbridge.site/features/servers.html#system"
   },
   {
    "name": "System: journal logs",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "Filter and follow the journal of a service or the whole host.",
    "url": "https://shellbridge.site/features/servers.html#system"
   },
   {
    "name": "Scheduler: cron",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "Edit a user crontab as plain sentences with the next runs, enable, disable and run now.",
    "url": "https://shellbridge.site/features/servers.html#scheduler"
   },
   {
    "name": "Scheduler: updates",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "See pending package updates for a server.",
    "url": "https://shellbridge.site/features/servers.html#scheduler"
   },
   {
    "name": "Docker and Kubernetes",
-   "area": "Servers",
+   "area": "Containers and virtual machines",
    "description": "Shell, logs, start, stop and restart for containers, grouped by compose project or namespace.",
-   "url": "https://shellbridge.site/features/servers.html#containers"
+   "url": "https://shellbridge.site/features/containers.html#containers"
   },
   {
    "name": "WSL containers (wslc)",
-   "area": "Servers",
+   "area": "Containers and virtual machines",
    "description": "Manage wslc containers grouped by their compose network.",
-   "url": "https://shellbridge.site/features/servers.html#containers"
+   "url": "https://shellbridge.site/features/containers.html#containers"
   },
   {
    "name": "Proxmox and Hyper-V guests",
-   "area": "Servers",
+   "area": "Containers and virtual machines",
    "description": "List virtual machines from Proxmox and Hyper-V, open a console, and use the SSH button on Proxmox guests.",
-   "url": "https://shellbridge.site/features/servers.html#containers"
+   "url": "https://shellbridge.site/features/containers.html#containers"
   },
   {
    "name": "KVM machines and Podman",
-   "area": "Servers",
+   "area": "Containers and virtual machines",
    "description": "Manage libvirt (KVM) machines of a server: state, power, autostart, snapshots, console and VNC through SSH. Podman containers appear beside Docker, as the login user or as root through sudo.",
-   "url": "https://shellbridge.site/features/servers.html#kvm"
+   "url": "https://shellbridge.site/features/containers.html#kvm"
   },
   {
    "name": "Containers panel in a tab",
-   "area": "Servers",
+   "area": "Containers and virtual machines",
    "description": "A side panel in an SSH tab shows the containers of that host.",
-   "url": "https://shellbridge.site/features/servers.html#containers"
+   "url": "https://shellbridge.site/features/containers.html#containers"
   },
   {
    "name": "Fleet scripts",
-   "area": "Servers",
+   "area": "Fleet",
    "description": "Run one script on many servers with a concurrency limit, time limit and a rule for stopping after failures.",
-   "url": "https://shellbridge.site/features/servers.html#fleet"
+   "url": "https://shellbridge.site/features/fleet.html#fleet"
   },
   {
    "name": "Fleet sudo, Stop and rerun",
-   "area": "Servers",
+   "area": "Fleet",
    "description": "A sudo password asked once or taken from the keychain, Stop that really kills the remote process, and rerun of failed hosts.",
-   "url": "https://shellbridge.site/features/servers.html#fleet"
+   "url": "https://shellbridge.site/features/fleet.html#fleet"
   },
   {
    "name": "Fleet AI mode",
-   "area": "Servers",
+   "area": "Fleet",
    "description": "One restricted assistant per server. Identical commands are approved once for all hosts.",
-   "url": "https://shellbridge.site/features/servers.html#fleet"
+   "url": "https://shellbridge.site/features/fleet.html#fleet-ai"
   },
   {
    "name": "Cloud account import",
-   "area": "Servers",
+   "area": "Hosts",
    "description": "Import servers from AWS EC2, DigitalOcean, Hetzner Cloud, Azure, Google Cloud and Tailscale.",
-   "url": "https://shellbridge.site/features/servers.html#import"
+   "url": "https://shellbridge.site/features/hosts.html#import"
   },
   {
    "name": "Saved cloud API tokens",
-   "area": "Servers",
+   "area": "Hosts",
    "description": "The host import can save the API token of Hetzner Cloud, DigitalOcean, Azure, Google Cloud or Tailscale in the keychain (off by default) and pick it next time. They sync like other keychain items.",
-   "url": "https://shellbridge.site/features/servers.html#import"
+   "url": "https://shellbridge.site/features/hosts.html#import"
   },
   {
    "name": "Import from other tools",
-   "area": "Servers",
+   "area": "Hosts",
    "description": "Termius exports, OpenSSH config with known_hosts and keys, PuTTY (including the Windows registry) and CSV.",
-   "url": "https://shellbridge.site/features/servers.html#import"
+   "url": "https://shellbridge.site/features/hosts.html#import"
   },
   {
    "name": "Server: firewall",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "Change ufw and firewalld rules. nftables and iptables are read-only. A change that would block your SSH session is refused, and a risky change is undone by the server after 60 seconds unless a new SSH login works.",
    "url": "https://shellbridge.site/features/servers.html#server-admin"
   },
   {
    "name": "Server: users and SSH keys",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "See a server's Linux accounts and authorized SSH keys, add or remove keys, lock accounts. Changes that would lock your own connection out are refused or ask twice. Accounts are never deleted.",
    "url": "https://shellbridge.site/features/servers.html#server-admin"
   },
   {
    "name": "Server: web servers and certificates",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "Read nginx, Apache and Caddy sites and certificates, and enable or disable a site. The configuration is tested right after the change, and a failed test undoes it. Request a Let's Encrypt certificate with certbot in a terminal tab (you answer certbot's questions yourself), and renew or test one of the certificates certbot manages.",
    "url": "https://shellbridge.site/features/servers.html#server-admin"
   },
   {
    "name": "Server: WireGuard",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "See WireGuard interfaces and peers of a server, and add or remove a peer without a restart. Private keys are removed on the server and never sent to the app.",
    "url": "https://shellbridge.site/features/servers.html#server-admin"
   },
   {
    "name": "Server: Samba",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "See Samba shares, their guest and write access and the Samba users of a server, add or remove a share, and set a Samba password. A change is tested with testparm before it replaces smb.conf, and removing a share deletes no files. Password hashes are never read.",
    "url": "https://shellbridge.site/features/servers.html#server-admin"
   },
   {
    "name": "Server: Git repositories",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "Find Git repositories on a server, see their branch, last commit, remotes and state, and create an empty bare repository. Reading never runs a program from a repository's own settings, credentials in remote URLs are removed on the server, and clone addresses can be copied.",
    "url": "https://shellbridge.site/features/servers.html#server-admin"
   },
   {
    "name": "Server: security check",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "A read-only check of SSH settings, updates, firewall, open ports, accounts and time, with commands to copy. It changes nothing by itself.",
    "url": "https://shellbridge.site/features/servers.html#server-admin"
   },
   {
    "name": "Server: packages",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "Search, install and remove packages on apt, dnf, zypper, pacman and apk servers. A simulation shows exactly what would be installed, upgraded and removed, protected packages such as the SSH server are never removed, and the real command runs in a terminal tab where you answer its question.",
    "url": "https://shellbridge.site/features/servers.html#server-admin"
   },
   {
    "name": "Databases",
-   "area": "Servers",
-   "description": "Browse PostgreSQL, MySQL / MariaDB, MongoDB and Redis databases, and SQLite files, of a server through its SSH connection. SQL engines: schemas, tables, rows, structure and SQL, with caps on rows, text and time, and CSV export; cells can be edited and rows added or deleted in tables with a key, reviewed first and applied in one transaction. SQLite files: the server's own sqlite3 runs over SSH (no download), read-only by default, with the same grid, structure and SQL tabs. MongoDB: databases, collections with counts, documents a page at a time with a filter, projection and sort in Extended JSON, indexes, a command page, and confirmed insert, replace and delete by _id. Redis: keys by SCAN with a pattern, strings, hashes, lists, sets, sorted sets and streams a page at a time as text, hex or JSON, a command page with redis-cli quoting, and a few confirmed edits. Sessions start read-only (on Redis a guard against accidents, since Redis has no read-only mode). No database port is opened to the network. The login can come from the keychain, and saved connections sync with the vault of their server.",
-   "url": "https://shellbridge.site/features/servers.html#databases"
+   "area": "Databases",
+   "description": "Browse PostgreSQL, MySQL, MariaDB, MongoDB, Redis and SQLite of a server through its SSH connection. No database port is opened to the network, the login can come from the keychain, and saved connections sync with the vault of their server.",
+   "url": "https://shellbridge.site/features/databases.html#databases"
   },
   {
    "name": "End-to-end encrypted vaults",
@@ -706,15 +706,15 @@
   },
   {
    "name": "Sync server",
-   "area": "Security",
+   "area": "Teams and sync",
    "description": "An optional server that connects your devices and your team. It stores only ciphertext. Not publicly available yet.",
-   "url": "https://shellbridge.site/features/security.html#sync"
+   "url": "https://shellbridge.site/features/teams.html#sync"
   },
   {
    "name": "Sync server on PostgreSQL",
-   "area": "Security",
+   "area": "Teams and sync",
    "description": "The sync server keeps its data in SQLite by default, or in PostgreSQL if you already run it. A copy command moves an existing SQLite database over in one transaction. MySQL is not supported.",
-   "url": "https://shellbridge.site/features/security.html#sync"
+   "url": "https://shellbridge.site/features/teams.html#sync"
   },
   {
    "name": "Vaults you can copy and move",
@@ -724,39 +724,39 @@
   },
   {
    "name": "Sync keys and identities toggle",
-   "area": "Security",
+   "area": "Teams and sync",
    "description": "Choose whether keychain items are synced at all.",
-   "url": "https://shellbridge.site/features/security.html#sync"
+   "url": "https://shellbridge.site/features/teams.html#sync"
   },
   {
    "name": "Switch sync servers safely",
-   "area": "Security",
+   "area": "Teams and sync",
    "description": "Moving to a new server detaches team vaults instead of deleting them.",
-   "url": "https://shellbridge.site/features/security.html#sync"
+   "url": "https://shellbridge.site/features/teams.html#sync"
   },
   {
    "name": "Require sync at app start",
-   "area": "Security",
+   "area": "Teams and sync",
    "description": "A team vault can be locked until the device has synced, so removed members cannot work offline.",
-   "url": "https://shellbridge.site/features/security.html#sync"
+   "url": "https://shellbridge.site/features/teams.html#sync"
   },
   {
    "name": "Teams and shared vaults",
-   "area": "Security",
+   "area": "Teams and sync",
    "description": "Teams with Owner, Admin, Editor and Viewer roles, and vaults each team can use.",
-   "url": "https://shellbridge.site/features/security.html#teams"
+   "url": "https://shellbridge.site/features/teams.html#teams"
   },
   {
    "name": "Key pinning and rotation",
-   "area": "Security",
+   "area": "Teams and sync",
    "description": "Members' keys are pinned on first use, a changed key is refused, and a vault key is rotated when someone loses access.",
-   "url": "https://shellbridge.site/features/security.html#teams"
+   "url": "https://shellbridge.site/features/teams.html#teams"
   },
   {
    "name": "Approval for shared items",
-   "area": "Security",
+   "area": "Teams and sync",
    "description": "Startup snippets and trigger text from a team vault run only after you approve them, and so do shared RDP drive redirections.",
-   "url": "https://shellbridge.site/features/security.html#teams"
+   "url": "https://shellbridge.site/features/teams.html#teams"
   },
   {
    "name": "Host key verification",
@@ -766,39 +766,39 @@
   },
   {
    "name": "Keys and certificates",
-   "area": "Security",
+   "area": "Keys and passwords",
    "description": "Generate or import Ed25519, ECDSA and RSA keys, use OpenSSH user certificates, and export a key to a host's authorized_keys.",
-   "url": "https://shellbridge.site/features/security.html#keychain"
+   "url": "https://shellbridge.site/features/keychain.html#keychain"
   },
   {
    "name": "Short-lived certificates from Vault, OpenBao and step-ca",
-   "area": "Security",
+   "area": "Keys and passwords",
    "description": "An identity can name a certificate authority. At every login the app asks it for a short-lived SSH certificate for a key made on the spot. The key stays in memory, and the token or password is never stored.",
-   "url": "https://shellbridge.site/features/security.html#keychain"
+   "url": "https://shellbridge.site/features/keychain.html#short-lived"
   },
   {
    "name": "Identities",
-   "area": "Security",
+   "area": "Keys and passwords",
    "description": "Save a username with a password or key once and reuse it on many hosts, for a database, a virtual machine's SSH, the AWS import and sudo in Fleet. Deleting one tells you what still uses it.",
-   "url": "https://shellbridge.site/features/security.html#keychain"
+   "url": "https://shellbridge.site/features/keychain.html#keychain"
   },
   {
    "name": "SSH agent and Pageant",
-   "area": "Security",
+   "area": "Keys and passwords",
    "description": "Authenticate through your running ssh-agent or, on Windows, Pageant.",
-   "url": "https://shellbridge.site/features/security.html#keychain"
+   "url": "https://shellbridge.site/features/keychain.html#keychain"
   },
   {
    "name": "Password managers",
-   "area": "Security",
+   "area": "Keys and passwords",
    "description": "Fetch host passwords from Bitwarden, KeePassXC or 1Password when you connect.",
-   "url": "https://shellbridge.site/features/security.html#keychain"
+   "url": "https://shellbridge.site/features/keychain.html#managers"
   },
   {
    "name": "TOTP auto-answer",
-   "area": "Security",
+   "area": "Keys and passwords",
    "description": "Store a TOTP secret on a host, group or identity and Shellbridge answers one-time-code prompts.",
-   "url": "https://shellbridge.site/features/security.html#keychain"
+   "url": "https://shellbridge.site/features/keychain.html#keychain"
   },
   {
    "name": "Master password and auto-lock",
@@ -820,15 +820,15 @@
   },
   {
    "name": "Two-step sign-in for the sync account",
-   "area": "Security",
+   "area": "Teams and sync",
    "description": "A new device can be asked for an authenticator app code or a one-time recovery code after the password. Devices that are already signed in are never asked.",
-   "url": "https://shellbridge.site/features/security.html#second-step"
+   "url": "https://shellbridge.site/features/teams.html#second-step"
   },
   {
    "name": "Approve a sign-in on your phone",
-   "area": "Security",
+   "area": "Teams and sync",
    "description": "Send the request to your phone, type the number the computer shows and confirm with your fingerprint. A typed code always works too.",
-   "url": "https://shellbridge.site/features/security.html#second-step"
+   "url": "https://shellbridge.site/features/teams.html#second-step"
   },
   {
    "name": "Authenticator code at unlock",
@@ -844,9 +844,9 @@
   },
   {
    "name": "Passwords for RDP and VNC on a phone",
-   "area": "Security",
+   "area": "Remote desktop",
    "description": "Where the password manager tools cannot run, an RDP or VNC host asks for its password and says why.",
-   "url": "https://shellbridge.site/features/security.html#keychain"
+   "url": "https://shellbridge.site/features/remote-desktop.html#rdp"
   },
   {
    "name": "Two-step first-run screen",
@@ -856,57 +856,51 @@
   },
   {
    "name": "AI assistant panel",
-   "area": "AI",
+   "area": "AI assistant",
    "description": "Ask questions about a terminal, or switch to Agent mode and let it run commands that you approve one by one.",
    "url": "https://shellbridge.site/features/ai.html#assistant"
   },
   {
    "name": "Approval for every command",
-   "area": "AI",
+   "area": "AI assistant",
    "description": "Run, edit then run, skip or stop. Auto-run is a per-tab switch and off by default.",
    "url": "https://shellbridge.site/features/ai.html#assistant"
   },
   {
    "name": "Dockable panel",
-   "area": "AI",
+   "area": "AI assistant",
    "description": "Put the assistant on the right, left or bottom of the tab.",
    "url": "https://shellbridge.site/features/ai.html#assistant"
   },
   {
    "name": "Step limit",
-   "area": "AI",
+   "area": "AI assistant",
    "description": "A cap on how many steps one agent run can take.",
    "url": "https://shellbridge.site/features/ai.html#assistant"
   },
   {
    "name": "Your provider",
-   "area": "AI",
+   "area": "AI assistant",
    "description": "Anthropic, an OpenAI-compatible endpoint (a local one such as Ollama works over loopback) or the Claude Code CLI. Off until you configure it.",
    "url": "https://shellbridge.site/features/ai.html#providers"
   },
   {
-   "name": "Fleet AI",
-   "area": "AI",
-   "description": "The same approval flow across many servers at once.",
-   "url": "https://shellbridge.site/features/ai.html#fleet-ai"
-  },
-  {
    "name": "Outside AI programs (MCP)",
-   "area": "AI",
+   "area": "AI assistant",
    "description": "Let Claude Code and other AI programs on your computer list the servers you allow and run commands on them, and, if you switch it on, read your uptime checks, notes, snippets, databases or IP networks. Off by default, one token per program, items of team vaults are never included, and they never see a password or key.",
    "url": "https://shellbridge.site/features/ai.html#mcp"
   },
   {
    "name": "Notes",
-   "area": "Terminal",
+   "area": "Snippets and notes",
    "description": "Keep your own notes in folders, as Markdown or plain text, and link them to servers and groups. They sync like the rest of your vault.",
-   "url": "https://shellbridge.site/features/terminal.html#my-notes"
+   "url": "https://shellbridge.site/features/notes.html#my-notes"
   },
   {
    "name": "Keep running next to the clock",
-   "area": "Terminal",
+   "area": "On your computer",
    "description": "Closing the window can hide the app instead, so sessions and checks go on. It can also start with the system. Desktop only, off by default.",
-   "url": "https://shellbridge.site/features/terminal.html#f-keep-running-next-to-the-clock"
+   "url": "https://shellbridge.site/features/desktop.html#tray"
   },
   {
    "name": "Rename many files at once",
@@ -922,51 +916,51 @@
   },
   {
    "name": "Ask several DNS servers at once",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Large sites give each resolver other addresses. See all the answers side by side.",
-   "url": "https://shellbridge.site/features/network.html#f-ask-several-dns-servers-at-once"
+   "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "Maker and model of devices",
-   "area": "Network",
+   "area": "Network tools",
    "description": "From what a device announces, and from a maker list you can download. No hardware address leaves your device.",
-   "url": "https://shellbridge.site/features/network.html#f-maker-and-model-of-devices"
+   "url": "https://shellbridge.site/features/network.html#local-network"
   },
   {
    "name": "Cloud databases",
-   "area": "Servers",
+   "area": "Databases",
    "description": "Managed PostgreSQL, MySQL, MongoDB and Redis, reached directly over TLS with no server in between. The certificate is checked by default.",
-   "url": "https://shellbridge.site/features/servers.html#cloud-databases"
+   "url": "https://shellbridge.site/features/databases.html#cloud-databases"
   },
   {
    "name": "Uptime alerts on your phone",
-   "area": "Servers",
+   "area": "Monitoring",
    "description": "An alert found on one device shows as a notification in Shellbridge on your others, while the app is running there.",
-   "url": "https://shellbridge.site/features/servers.html#uptime"
+   "url": "https://shellbridge.site/features/monitoring.html#uptime"
   },
   {
    "name": "Tokens in the Keychain",
-   "area": "Security",
+   "area": "Keys and passwords",
    "description": "Telegram, Discord, Slack, ntfy and AI provider tokens in one encrypted place. Alert targets and the assistant pick one.",
-   "url": "https://shellbridge.site/features/security.html#f-tokens-in-the-keychain"
+   "url": "https://shellbridge.site/features/keychain.html#keychain"
   },
   {
    "name": "One page for servers, files and databases",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "The Hosts page shows your groups as a tree on the side, with the servers, file sources and databases of each group inside it. Filter by type, add anything from one \"+ Add\" that asks what you want, and type user@host in the search box to connect.",
-   "url": "https://shellbridge.site/features/terminal.html#hosts"
+   "url": "https://shellbridge.site/features/hosts.html#hosts"
   },
   {
    "name": "Note folders in a tree",
-   "area": "Terminal",
+   "area": "Snippets and notes",
    "description": "Every folder and note has its own menu; folders nest, notes and folders can be dragged onto a folder, and closed folders stay closed on the device.",
-   "url": "https://shellbridge.site/features/terminal.html#f-note-folders-in-a-tree"
+   "url": "https://shellbridge.site/features/notes.html#my-notes"
   },
   {
    "name": "Countdown on Reconnect",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "The Reconnect button shows when the next automatic try starts.",
-   "url": "https://shellbridge.site/features/terminal.html#f-countdown-on-reconnect"
+   "url": "https://shellbridge.site/features/hosts.html#reconnect"
   },
   {
    "name": "OneDrive and Dropbox",
@@ -994,109 +988,109 @@
   },
   {
    "name": "Files through an agent",
-   "area": "Files",
+   "area": "Server agents",
    "description": "The file manager opens its own way through a server agent, checks the host key, and a badge shows that a file pane or a terminal goes through an agent.",
-   "url": "https://shellbridge.site/features/files.html#f-files-through-an-agent"
+   "url": "https://shellbridge.site/features/agents.html#agents"
   },
   {
    "name": "Everyday tools",
-   "area": "Network",
+   "area": "HTTP and everyday tools",
    "description": "A page of its own with tabs and a search: random passwords, UUIDs and keys (hex, base64, WireGuard); Base64, URL, hex and JSON converters; comparing two texts and testing a regular expression; QR codes; Unix time, number bases and IP addresses; hashes and checksum comparison, HMAC, a JWT checker, a certificate reader, and explainers for chmod and cron. It also opens before you unlock.",
-   "url": "https://shellbridge.site/features/network.html#tools"
+   "url": "https://shellbridge.site/features/tools.html#everyday"
   },
   {
    "name": "Certificates for databases",
-   "area": "Servers",
+   "area": "Databases",
    "description": "Keep CA certificates and client certificates with their key in the Keychain and pick them in the database editor. A missing certificate stops the connection.",
-   "url": "https://shellbridge.site/features/servers.html#f-certificates-for-databases"
+   "url": "https://shellbridge.site/features/databases.html#cloud-databases"
   },
   {
    "name": "Databases on your own network",
-   "area": "Servers",
+   "area": "Databases",
    "description": "Add a PostgreSQL, MySQL, MongoDB or Redis that you reach directly, on your computer or network, from the Hosts page, not only a cloud one.",
-   "url": "https://shellbridge.site/features/servers.html#cloud-databases"
+   "url": "https://shellbridge.site/features/databases.html#cloud-databases"
   },
   {
    "name": "Agent only when needed",
-   "area": "Servers",
+   "area": "Server agents",
    "description": "A host with an agent is always tried directly first. The agent is used only when that fails or does not answer within a few seconds.",
-   "url": "https://shellbridge.site/features/servers.html#agents"
+   "url": "https://shellbridge.site/features/agents.html#agents"
   },
   {
    "name": "Remove an agent",
-   "area": "Servers",
+   "area": "Server agents",
    "description": "\"Remove agent\" in a host's menu, and on the server shellbridge-agent uninstall (with --purge to remove its settings) and shellbridge-agent licenses.",
-   "url": "https://shellbridge.site/features/servers.html#agents"
+   "url": "https://shellbridge.site/features/agents.html#agents"
   },
   {
    "name": "Alerts in the background",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "Keep watching in the background keeps uptime checks and the sync connection running while the app is not in front, so alerts arrive as phone notifications. It shows a permanent notification. When the app locks, the sync connection stops; uptime checks that need no saved password can go on.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
   {
    "name": "Android app",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "The same app on your phone: terminal, SFTP, Monitor, Fleet, network tools and your synced vault.",
    "url": "https://shellbridge.site/features/mobile.html#android"
   },
   {
    "name": "Touch terminal",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "Drag to scroll, long-press for select, copy and paste, and the keyboard opens only on a tap.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
   {
    "name": "Extra keys bar",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "Esc, Tab, Ctrl, Alt and arrow keys above the phone keyboard.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
   {
    "name": "Swipe gestures",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "Give one-finger and two-finger swipes an action: the next tab, the next tmux or screen window, or keys of your own.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
   {
    "name": "Pinch and volume keys for font size",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "Pinch the terminal, or turn on the volume keys, to change the font size.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
   {
    "name": "Home-screen host shortcuts",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "Pin a host to the Android home screen and open it directly.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
   {
    "name": "Built for small screens",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "Compact layouts, in-view dialogs and the phone back button closes what is open.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
   {
    "name": "Phone storage and files",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "Browse the phone's storage in the file manager.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
   {
    "name": "Keep-alive for long sessions",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "Long-lived connections hold a keep-alive lease.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
   {
    "name": "Ping on Android",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "Ping and traceroute work without root.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
   {
    "name": "Fingerprint unlock",
-   "area": "Mobile",
+   "area": "Android app",
    "description": "Android only, optional, on Android 11 and newer. The master password always works.",
    "url": "https://shellbridge.site/features/mobile.html#touch"
   },
@@ -1114,129 +1108,201 @@
   },
   {
    "name": "Snippet templates",
-   "area": "Terminal",
+   "area": "Snippets and notes",
    "description": "Write {{name}} in a snippet and Shellbridge asks for the value before it runs, pastes or copies it.",
-   "url": "https://shellbridge.site/features/terminal.html#productivity"
+   "url": "https://shellbridge.site/features/notes.html#snippets"
   },
   {
    "name": "From a host to everything about it",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "The menu of a host opens network tools for it, adds an uptime check, and shows its monitor, port forwards, backups, logs and known key, with a way back to the host. A found device can be added to Hosts.",
-   "url": "https://shellbridge.site/features/terminal.html#hosts"
+   "url": "https://shellbridge.site/features/hosts.html#hosts"
   },
   {
    "name": "Filter hosts by key",
-   "area": "Terminal",
+   "area": "Hosts",
    "description": "See which hosts use a key, from the Keychain or by typing key:name in the Hosts search box.",
-   "url": "https://shellbridge.site/features/terminal.html#hosts"
+   "url": "https://shellbridge.site/features/hosts.html#hosts"
   },
   {
    "name": "Tell me about new versions",
-   "area": "Terminal",
+   "area": "On your computer",
    "description": "Off until you say yes, in Settings, About. It asks GitHub for the latest version number once a day and downloads nothing.",
-   "url": "https://shellbridge.site/features/terminal.html#f-tell-me-about-new-versions"
+   "url": "https://shellbridge.site/features/desktop.html#tray"
   },
   {
    "name": "Remote desktop page",
-   "area": "Network",
+   "area": "Remote desktop",
    "description": "RDP, VNC and RustDesk hosts have a page of their own under Connect, next to Databases.",
-   "url": "https://shellbridge.site/features/network.html#reach"
+   "url": "https://shellbridge.site/features/remote-desktop.html#rdp"
   },
   {
    "name": "RustDesk hosts",
-   "area": "Network",
+   "area": "Remote desktop",
    "description": "Keep RustDesk IDs next to your servers and open them in the RustDesk program installed on your device. Shellbridge does not include it and stores no password for it.",
-   "url": "https://shellbridge.site/features/network.html#reach"
+   "url": "https://shellbridge.site/features/remote-desktop.html#rustdesk"
   },
   {
    "name": "MikroTik routers by MAC address",
-   "area": "Network",
+   "area": "Hosts",
    "description": "Find MikroTik routers on your local network and open their terminal, even without a usable IP address. Only the login is protected: what you type and see travels in plain text on that network.",
-   "url": "https://shellbridge.site/features/network.html#reach"
+   "url": "https://shellbridge.site/features/hosts.html#mikrotik"
   },
   {
    "name": "HTTP requests",
-   "area": "Network",
+   "area": "HTTP and everyday tools",
    "description": "Build, save and send requests from your device or through one of your servers, with collections, variables, history, cURL paste and copy, and import and export of collections (format 2.1).",
-   "url": "https://shellbridge.site/features/network.html#tools"
+   "url": "https://shellbridge.site/features/tools.html#http"
   },
   {
    "name": "Webhook receiver",
-   "area": "Network",
+   "area": "HTTP and everyday tools",
    "description": "A temporary address that shows the requests sent to it, on your device, your network or through an SSH server. It speaks plain HTTP, so anyone who knows the address can send to it.",
-   "url": "https://shellbridge.site/features/network.html#tools"
+   "url": "https://shellbridge.site/features/tools.html#webhooks"
   },
   {
    "name": "Domain report",
-   "area": "Network",
+   "area": "Network tools",
    "description": "DNS, mail records, blacklists, the web certificate and the registration expiry of a domain in one place.",
-   "url": "https://shellbridge.site/features/network.html#tools"
+   "url": "https://shellbridge.site/features/network.html#domains"
   },
   {
    "name": "TLS check",
-   "area": "Network",
+   "area": "Network tools",
    "description": "See the certificate chain of a server, whether the name matches and the chain is trusted, and which TLS versions it accepts, also for mail and FTP servers that switch to TLS with STARTTLS.",
-   "url": "https://shellbridge.site/features/network.html#tools"
+   "url": "https://shellbridge.site/features/network.html#domains"
   },
   {
    "name": "MTU finder",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Find the largest packet that gets to a host without being split, from this device.",
    "url": "https://shellbridge.site/features/network.html#tools"
   },
   {
    "name": "Packet capture",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Capture network traffic on an SSH server with tcpdump, live or saved as a .pcap file, and let the app install tcpdump there. On a computer you can also capture on the device itself, with the capture program of its system.",
-   "url": "https://shellbridge.site/features/network.html#tools"
+   "url": "https://shellbridge.site/features/network.html#capture"
   },
   {
    "name": "Syslog receiver",
-   "area": "Network",
+   "area": "Network tools",
    "description": "Receive, search and save messages from routers, switches and servers while the receiver is running.",
-   "url": "https://shellbridge.site/features/network.html#tools"
+   "url": "https://shellbridge.site/features/network.html#capture"
   },
   {
    "name": "Neighbours and network map",
-   "area": "Network",
+   "area": "Network tools",
    "description": "See which device and port each link goes to (LLDP, CDP, MikroTik), as a list or a map.",
    "url": "https://shellbridge.site/features/network.html#local-network"
   },
   {
    "name": "File server for firmware",
-   "area": "Network",
+   "area": "Network tools",
    "description": "A temporary TFTP and HTTP server on your device, for example for firmware. It has no password, so anyone on the network can download the offered files while it runs.",
-   "url": "https://shellbridge.site/features/network.html#local-network"
+   "url": "https://shellbridge.site/features/network.html#capture"
   },
   {
    "name": "Backups of network devices",
-   "area": "Servers",
+   "area": "Backups",
    "description": "Save the configuration of MikroTik, Cisco, Junos, Huawei, Aruba/HPE and FortiOS devices over SSH, now or on a schedule while the app is open and unlocked. Versions are stored encrypted and you see what changed.",
-   "url": "https://shellbridge.site/features/servers.html#backups"
+   "url": "https://shellbridge.site/features/backups.html#network-devices"
   },
   {
    "name": "Processes in System admin",
-   "area": "Servers",
+   "area": "Server administration",
    "description": "The Processes tab ends or renices a process of a server and shows its open files.",
    "url": "https://shellbridge.site/features/servers.html#system"
   },
   {
    "name": "IP address book",
-   "area": "Servers",
+   "area": "Network tools",
    "description": "Keep your networks, VLANs and used addresses, find the next free address and export to CSV.",
-   "url": "https://shellbridge.site/features/servers.html#f-ip-address-book"
+   "url": "https://shellbridge.site/features/network.html#ipam"
   },
   {
    "name": "Agent pre-shared key",
-   "area": "Servers",
+   "area": "Server agents",
    "description": "An extra key shared by the app and the agent, meant to keep recorded agent traffic closed to a future quantum computer. \"Update...\" adds it to an agent you already have.",
-   "url": "https://shellbridge.site/features/servers.html#agents"
+   "url": "https://shellbridge.site/features/agents.html#agents"
   },
   {
    "name": "Update and move agents",
-   "area": "Servers",
+   "area": "Server agents",
    "description": "Update an agent from the list when it is older than the app, or move an agent that still uses another sync server or an old address to this one.",
-   "url": "https://shellbridge.site/features/servers.html#agents"
+   "url": "https://shellbridge.site/features/agents.html#agents"
+  },
+  {
+   "name": "Browse tables and run SQL",
+   "area": "Databases",
+   "description": "Schemas, tables, views, columns, indexes and keys of PostgreSQL, MySQL and MariaDB, an SQL page and CSV export.",
+   "url": "https://shellbridge.site/features/databases.html#databases"
+  },
+  {
+   "name": "Review row changes before Apply",
+   "area": "Databases",
+   "description": "Change cells, add and delete rows. Nothing is sent before Apply, Review shows the statements, and one transaction runs them or none.",
+   "url": "https://shellbridge.site/features/databases.html#databases"
+  },
+  {
+   "name": "Read-only until you say so",
+   "area": "Databases",
+   "description": "Every database session starts read-only, and you switch changes on yourself.",
+   "url": "https://shellbridge.site/features/databases.html#databases"
+  },
+  {
+   "name": "Redis keys and commands",
+   "area": "Databases",
+   "description": "Browse keys by pattern, read every common type as text, hex or JSON, and run commands. Dangerous ones ask first.",
+   "url": "https://shellbridge.site/features/databases.html#nosql"
+  },
+  {
+   "name": "MongoDB documents",
+   "area": "Databases",
+   "description": "Page through documents with a filter, projection and sort, see the indexes, and insert, replace or delete after you confirm.",
+   "url": "https://shellbridge.site/features/databases.html#nosql"
+  },
+  {
+   "name": "SQLite files on a server",
+   "area": "Databases",
+   "description": "Open a database file where it is, with the sqlite3 program of the server. Nothing is downloaded.",
+   "url": "https://shellbridge.site/features/databases.html#nosql"
+  },
+  {
+   "name": "Random passwords, keys and IDs",
+   "area": "HTTP and everyday tools",
+   "description": "Passwords, UUIDs, hex and base64 keys, WireGuard keys, ports and MAC addresses, made on your device and not saved.",
+   "url": "https://shellbridge.site/features/tools.html#everyday"
+  },
+  {
+   "name": "Encode and decode",
+   "area": "HTTP and everyday tools",
+   "description": "Base64 (also of files), URL, hex and JSON, in both directions.",
+   "url": "https://shellbridge.site/features/tools.html#everyday"
+  },
+  {
+   "name": "Compare texts and test expressions",
+   "area": "HTTP and everyday tools",
+   "description": "See the lines that differ between two texts, copy them as a unified diff, and try a regular expression on your own text.",
+   "url": "https://shellbridge.site/features/tools.html#everyday"
+  },
+  {
+   "name": "QR codes",
+   "area": "HTTP and everyday tools",
+   "description": "Turn a text, a link or a Wi-Fi network into a QR code.",
+   "url": "https://shellbridge.site/features/tools.html#everyday"
+  },
+  {
+   "name": "Cron, chmod, time and numbers",
+   "area": "HTTP and everyday tools",
+   "description": "A cron line as a sentence with its next runs, file modes, Unix time, number bases and IP addresses.",
+   "url": "https://shellbridge.site/features/tools.html#everyday"
+  },
+  {
+   "name": "Hashes, JWT and certificates",
+   "area": "HTTP and everyday tools",
+   "description": "Hashes of texts and files, checksum comparison, HMAC, reading and checking a JWT, and reading a certificate.",
+   "url": "https://shellbridge.site/features/tools.html#everyday"
   }
  ]
 }

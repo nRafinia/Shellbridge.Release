@@ -116,6 +116,15 @@
     pre.appendChild(b);
   });
 
+  // an old link to a section that has moved to another feature page
+  var id = location.hash.slice(1), at = location.pathname.lastIndexOf('/features/');
+  if (id && at !== -1 && !document.getElementById(id) && window.fetch) {
+    var base = location.pathname.slice(0, at + 10);
+    fetch(base + 'anchors.json').then(function (r) { return r.json(); }).then(function (m) {
+      if (Object.prototype.hasOwnProperty.call(m, id)) location.replace(base + m[id]);
+    }).catch(function () { /* the page itself is still right */ });
+  }
+
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
 })();
