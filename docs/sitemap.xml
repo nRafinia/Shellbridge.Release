@@ -133,7 +133,7 @@
   </url>
   <url><loc>https://shellbridge.site/guides/ssh-behind-nat/</loc><lastmod>2026-12-28</lastmod>
   </url>
-  <url><loc>https://shellbridge.site/privacy/</loc><lastmod>2026-12-28</lastmod>
+  <url><loc>https://shellbridge.site/privacy/</loc><lastmod>2026-12-30</lastmod>
   </url>
   <url><loc>https://shellbridge.site/releases/0.7.0/</loc><lastmod>2026-12-28</lastmod>
   </url>
@@ -145,9 +145,9 @@
   </url>
   <url><loc>https://shellbridge.site/releases/</loc><lastmod>2026-12-30</lastmod>
   </url>
-  <url><loc>https://shellbridge.site/security/</loc><lastmod>2026-12-28</lastmod>
+  <url><loc>https://shellbridge.site/security/</loc><lastmod>2026-12-30</lastmod>
   </url>
-  <url><loc>https://shellbridge.site/terms/</loc><lastmod>2026-12-28</lastmod>
+  <url><loc>https://shellbridge.site/terms/</loc><lastmod>2026-12-30</lastmod>
   </url>
   <url><loc>https://shellbridge.site/tour/</loc><lastmod>2026-12-19</lastmod>
     <video:video><video:thumbnail_loc>https://shellbridge.site/assets/video/intro.webp</video:thumbnail_loc><video:title>Shellbridge in 70 seconds</video:title><video:description>What Shellbridge does, shown in the app itself: terminal, files, live monitoring, scripts on many servers, databases, the assistant and the phone app.</video:description><video:content_loc>https://shellbridge.site/assets/video/intro.mp4</video:content_loc><video:duration>70</video:duration></video:video>
