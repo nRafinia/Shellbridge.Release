@@ -29,7 +29,7 @@
     <image:image><image:loc>https://shellbridge.site/assets/shots/palette.webp</image:loc></image:image>
     <image:image><image:loc>https://shellbridge.site/assets/shots/phone-palette.webp</image:loc></image:image>
   </url>
-  <url><loc>https://shellbridge.site/features/download.html</loc><lastmod>2026-12-28</lastmod>
+  <url><loc>https://shellbridge.site/features/download.html</loc><lastmod>2026-12-30</lastmod>
   </url>
   <url><loc>https://shellbridge.site/features/files.html</loc><lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://shellbridge.site/assets/shots/files.webp</image:loc></image:image>
@@ -139,9 +139,11 @@
   </url>
   <url><loc>https://shellbridge.site/releases/0.8.0/</loc><lastmod>2026-12-28</lastmod>
   </url>
-  <url><loc>https://shellbridge.site/releases/0.9.0/</loc><lastmod>2026-12-28</lastmod>
+  <url><loc>https://shellbridge.site/releases/0.9.0/</loc><lastmod>2026-12-30</lastmod>
   </url>
-  <url><loc>https://shellbridge.site/releases/</loc><lastmod>2026-12-28</lastmod>
+  <url><loc>https://shellbridge.site/releases/0.9.1/</loc><lastmod>2026-12-30</lastmod>
+  </url>
+  <url><loc>https://shellbridge.site/releases/</loc><lastmod>2026-12-30</lastmod>
   </url>
   <url><loc>https://shellbridge.site/security/</loc><lastmod>2026-12-28</lastmod>
   </url>
