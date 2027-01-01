@@ -95,6 +95,7 @@
         if (!a) { btn.hidden = true; return; }
         btn.hidden = false; btn.href = a.url;
         btn.title = a.name + ' \u00b7 ' + size(a.size);
+        var sz = btn.querySelector('[data-size]'); if (sz) sz.textContent = size(a.size);
         shown.push(btn); names.push(a.name + ' (' + size(a.size) + ')');
       });
       // The archive is the main button only when the release has no installer for this card.
