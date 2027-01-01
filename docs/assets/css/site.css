@@ -345,6 +345,10 @@ pre.code code{background:none;padding:0;font-size:inherit}
 .way .btn{padding:.65rem 1.1rem}.way .btn small{font-weight:400;opacity:.75}.way .btn small:empty{display:none}
 .way pre.code{margin:0;padding:.7rem 5.2rem .7rem 1rem;overflow:hidden}.way pre.code code{display:block;overflow-x:auto}
 .way .copy{top:50%;transform:translateY(-50%)}
+/* Long commands: smaller so that they fit the wide panel, wrapped where the panel is narrower */
+.way pre.code{font-size:.8rem}
+@media (max-width:1150px){.way pre.code code{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media (max-width:640px){.way pre.code{padding:.7rem .8rem 2.6rem}.way .copy{top:auto;bottom:.5rem;transform:none}}
 .os-block details{margin:0;border-top:1px solid var(--line);padding:1rem 0}.os-block details p{margin:.6rem 0 0}
 .store-badge{display:inline-block;border-radius:4px}
 .store-badge img{height:46px;width:auto}

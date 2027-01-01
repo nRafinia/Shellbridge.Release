@@ -42,6 +42,7 @@ Installers, stores and scripts (only the Microsoft Store copy is signed, see [In
 | Windows, winget | `winget install Shellbridge.App` | The same setup, hash checked by winget |
 | Windows script | `install.ps1` | Downloads and runs the setup silently |
 | Windows, Uptodown | [Setup on Uptodown](https://shellbridge.en.uptodown.com/windows) | We upload each version there ourselves |
+| Linux, with system updates | [Our signed repository](#linux-repository) for apt, dnf and zypper | New versions come with your system updates |
 | Debian, Ubuntu | `shellbridge_<version>-1_amd64.deb`, `shellbridge_<version>-1_arm64.deb` | `sudo apt install ./<file>` |
 | Fedora, RHEL, openSUSE | `shellbridge-<version>-1.x86_64.rpm`, `shellbridge-<version>-1.aarch64.rpm` | `sudo dnf install ./<file>` |
 | macOS | `Shellbridge-<version>-mac-arm64.dmg`, `Shellbridge-<version>-mac-x64.dmg` | Drag Shellbridge to Applications |
@@ -80,7 +81,23 @@ None of the installers, packages and scripts is code-signed. The files are check
   .\install.ps1 -Uninstall
   ```
   The last two run on a saved copy of the script. It needs Windows PowerShell 5.1 or PowerShell 7, and stops when Shellbridge is running. It installs 0.5.0 and newer.
-- **Linux, Debian and Ubuntu:** `sudo apt install ./shellbridge_<version>-1_amd64.deb`. **Fedora, RHEL, openSUSE:** `sudo dnf install ./shellbridge-<version>-1.x86_64.rpm`. Use the `arm64` or `aarch64` file on ARM. There is no apt or dnf repository, so to update install the newer file.
+- **Linux, Debian and Ubuntu:** `sudo apt install ./shellbridge_<version>-1_amd64.deb`. **Fedora, RHEL, openSUSE:** `sudo dnf install ./shellbridge-<version>-1.x86_64.rpm`. Use the `arm64` or `aarch64` file on ARM. To update, install the newer file, or use the repository below.
+- <a id="linux-repository"></a>**Linux, from our repository:** updates arrive with your system updates. For x64 and ARM64. Key fingerprint: `3D91 9E8D DD8F 636E 2BED D29B B107 579D B944 2E89`.
+  ```
+  # Debian, Ubuntu
+  sudo curl -fsSL --create-dirs -o /etc/apt/keyrings/shellbridge.asc https://shellbridge.site/linux/shellbridge.asc
+  sudo curl -fsSL -o /etc/apt/sources.list.d/shellbridge.sources https://shellbridge.site/linux/shellbridge.sources
+  sudo apt update
+  sudo apt install shellbridge
+
+  # Fedora, RHEL
+  sudo curl -fsSL -o /etc/yum.repos.d/shellbridge.repo https://shellbridge.site/linux/shellbridge.repo
+  sudo dnf install shellbridge
+
+  # openSUSE
+  sudo zypper addrepo https://shellbridge.site/linux/shellbridge.repo
+  sudo zypper install shellbridge
+  ```
 - **Linux and macOS, from a shell, no root:**
   ```
   curl -fsSL https://github.com/nRafinia/Shellbridge.Release/releases/latest/download/install.sh | sh
@@ -454,7 +471,7 @@ Get-FileHash .\Shellbridge-<version>-windows-x64.zip -Algorithm SHA256   # Windo
 - **Customisable shortcuts.** See and change the keyboard shortcuts used across the app.
 - **System notifications.** Alerts, finished transfers and triggers can show a system notification while the app is in the background. Text is generic while the app is locked.
 - **Fast start.** On Windows and Linux the app is built ahead of time, so it starts faster and uses less memory.
-- **Installers for the desktop app.** A Windows setup (per user, no administrator rights, silent install possible), .deb and .rpm packages, install scripts that need one command (PowerShell on Windows, a shell without root on Linux and macOS), and a macOS disk image. Uninstalling never removes your profile. The packages are not code-signed. The install scripts can install a version that you name.
+- **Installers for the desktop app.** A Windows setup (per user, no administrator rights, silent install possible), .deb and .rpm packages, install scripts that need one command (PowerShell on Windows, a shell without root on Linux and macOS), and a macOS disk image. On Linux also from our own signed repository for apt, dnf and zypper. Uninstalling never removes your profile. The packages are not code-signed. The install scripts can install a version that you name.
 - **Keep running next to the clock.** Closing the window can hide the app instead, so sessions and checks go on. It can also start with the system. Desktop only, off by default.
 - **Tell me about new versions.** Off until you say yes, in Settings, About. It asks GitHub for the latest version number once a day and downloads nothing.
 
