@@ -332,9 +332,21 @@ pre.code code{background:none;padding:0;font-size:inherit}
   .js .reveal{opacity:1;transform:none}
 }
 .cta .lede{margin-inline:auto}
-.cards-dl{grid-template-columns:repeat(3,1fr)}
-@media (max-width:980px){.cards-dl{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.cards-dl{grid-template-columns:1fr}}
+/* download page: one block for each system, its files on the left and its other ways to install on the right */
+.os-block{margin-top:3rem;scroll-margin-top:80px}
+.os-block>h2{display:flex;align-items:center;gap:.7rem;font-size:1.8rem;margin-bottom:1rem}
+.os-block>h2 .ico{width:28px;height:28px;color:var(--accent)}
+.os-grid{display:grid;gap:1.2rem;grid-template-columns:1fr 2fr}
+.os-grid.n2{grid-template-columns:repeat(3,1fr)}
+.os-grid>*{min-width:0}
+.os-ways{border:1px solid var(--line);border-radius:4px;padding:1.5rem;display:flex;flex-direction:column;gap:1.3rem;align-self:start}
+.way h3{font-size:1.05rem;margin:0 0 .3rem}
+.way p{margin:0}.way pre.code{margin:.3rem 0 .5rem;padding-right:5.2rem;overflow:hidden}.way pre.code code{display:block;overflow-x:auto}
+.store-badge{display:flex;justify-content:center;padding:.1rem 0;border-radius:4px}
+.store-badge img{height:48px;width:auto}
+[data-theme=light] .store-badge .on-dark,html:not([data-theme=light]) .store-badge .on-light{display:none}
+@media (max-width:980px){.os-grid,.os-grid.n2{grid-template-columns:1fr 1fr}.os-grid.n2 .os-ways{grid-column:1/-1}}
+@media (max-width:700px){.os-grid,.os-grid.n2{grid-template-columns:1fr}}
 
 /* mega menu */
 .nav{position:relative}

@@ -33,23 +33,20 @@ Get the file for your system from the [latest release](https://github.com/nRafin
 | Linux (arm64) | `Shellbridge-<version>-linux-arm64.tar.gz` | A folder with the program and its libraries; keep them together |
 | Android | `Shellbridge-<version>-android.apk` | Sideload the APK (`-android-unsigned.apk` if the release was built without signing keys) |
 
-Stores and package managers:
-
-| Where | Systems | How |
-| --- | --- | --- |
-| Microsoft Store | Windows 10 and 11 (x64) | [Shellbridge in the Microsoft Store](https://apps.microsoft.com/detail/9N9W83B5HV2F). Signed by the Store, updates come through the Store |
-| winget | Windows (x64) | `winget install Shellbridge.App` |
-| Uptodown | Android, Windows, Mac (Apple Silicon) | [Android](https://shellbridge.en.uptodown.com/android), [Windows](https://shellbridge.en.uptodown.com/windows), [Mac](https://shellbridge.en.uptodown.com/mac) |
-
-Installers and scripts (all unsigned, see [Installers](#installers)):
+Installers, stores and scripts (only the Microsoft Store copy is signed, see [Installers](#installers)):
 
 | Platform | File | Notes |
 | --- | --- | --- |
 | Windows (x64) | `Shellbridge-<version>-setup-x64.exe` | Setup for the current user, no administrator rights needed |
+| Windows, Microsoft Store | [Shellbridge in the Microsoft Store](https://apps.microsoft.com/detail/9N9W83B5HV2F) | Windows 10 and 11 (x64), updated through the Store |
+| Windows, winget | `winget install Shellbridge.App` | The same setup, hash checked by winget |
+| Windows script | `install.ps1` | Downloads and runs the setup silently |
+| Windows, Uptodown | [Setup on Uptodown](https://shellbridge.en.uptodown.com/windows) | We upload each version there ourselves |
 | Debian, Ubuntu | `shellbridge_<version>-1_amd64.deb`, `shellbridge_<version>-1_arm64.deb` | `sudo apt install ./<file>` |
 | Fedora, RHEL, openSUSE | `shellbridge-<version>-1.x86_64.rpm`, `shellbridge-<version>-1.aarch64.rpm` | `sudo dnf install ./<file>` |
 | macOS | `Shellbridge-<version>-mac-arm64.dmg`, `Shellbridge-<version>-mac-x64.dmg` | Drag Shellbridge to Applications |
-| Windows script | `install.ps1` | Downloads and runs the setup silently |
+| macOS, Uptodown | [Disk image on Uptodown](https://shellbridge.en.uptodown.com/mac) | Apple Silicon only |
+| Android, Uptodown | [APK on Uptodown](https://shellbridge.en.uptodown.com/android) | The same APK |
 | Linux and macOS script | `install.sh` | Installs for the current user, no root |
 | Server agent (Linux x64, arm64) | `shellbridge-agent-<version>-linux-x64.tar.gz`, `shellbridge-agent-<version>-linux-arm64.tar.gz` | A small program for a server, see [Server agent](#server-agent) |
 | Server agent installer | `install-agent.sh` | Installs the agent as a systemd service on a Linux server |
