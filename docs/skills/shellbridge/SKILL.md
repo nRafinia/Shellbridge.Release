@@ -17,7 +17,8 @@ Shellbridge is an SSH client with a file manager, server monitoring, network too
 
 1. Send the user to https://shellbridge.site/features/download.html. It has one button for each system: Windows, macOS, Linux and Android. There is no iOS app yet.
 2. The files and their SHA-256 checksums are on https://github.com/nRafinia/Shellbridge.Release/releases/latest. Compare the checksum before the file is opened.
-3. Do not download the app from any other address.
+3. On Windows the app is also in the Microsoft Store (https://apps.microsoft.com/detail/9N9W83B5HV2F) and in winget (`winget install Shellbridge.App`). Uptodown has our files for Android, Windows and Mac: https://shellbridge.en.uptodown.com/android
+4. Do not download the app from any other address.
 
 ## Limits to tell the user
 

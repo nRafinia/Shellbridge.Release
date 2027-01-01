@@ -50,7 +50,7 @@ Runs on Windows, macOS, Linux and Android. The app is free to download. The opti
 
 - Does the server see my passwords or hosts? No. Records are encrypted on your device with a key derived from your master password (Argon2id) before upload. The server stores ciphertext and sealed key envelopes. See the Security page for the details and the stated limits.
 - What if I forget my master password? It cannot be recovered. That is the price of the server never holding a key to your data. The app says so on the first-run and unlock screens.
-- Which platforms are supported? Windows (x64), macOS (Apple Silicon and Intel), Linux (x64 and ARM64) and Android. The download page links the files of the latest release directly. iOS is planned.
+- Which platforms are supported? Windows (x64), macOS (Apple Silicon and Intel), Linux (x64 and ARM64) and Android. The download page links the files of the latest release directly; on Windows it is also in the Microsoft Store and winget. iOS is planned.
 - Do I need the sync server? No. Vaults are encrypted files on disk and work offline. The server is only for syncing devices, teams and session sharing. It is not publicly available yet.
 - Is the AI assistant on by default? No. It is off until you choose a provider, nothing is sent unless you message it, and in Agent mode every command waits for your approval.
 - Does Monitor install an agent on my servers? No. It runs one fixed read-only script over your existing SSH connection, only while the section is showing. The separate, optional server agent exists only to reach a server that has no open port.
@@ -60,6 +60,8 @@ Runs on Windows, macOS, Linux and Android. The app is free to download. The opti
 ## Links
 
 - [Downloads and release notes](https://github.com/nRafinia/Shellbridge.Release/releases)
+- [Microsoft Store](https://apps.microsoft.com/detail/9N9W83B5HV2F)
+- winget: `winget install Shellbridge.App`
 - [Every feature with its description](https://shellbridge.site/llms-full.txt)
 - [The feature list as JSON](https://shellbridge.site/features.json)
 - [Skill: choose, download and check Shellbridge](https://shellbridge.site/skills/shellbridge/SKILL.md)

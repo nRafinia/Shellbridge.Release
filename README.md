@@ -33,6 +33,14 @@ Get the file for your system from the [latest release](https://github.com/nRafin
 | Linux (arm64) | `Shellbridge-<version>-linux-arm64.tar.gz` | A folder with the program and its libraries; keep them together |
 | Android | `Shellbridge-<version>-android.apk` | Sideload the APK (`-android-unsigned.apk` if the release was built without signing keys) |
 
+Stores and package managers:
+
+| Where | Systems | How |
+| --- | --- | --- |
+| Microsoft Store | Windows 10 and 11 (x64) | [Shellbridge in the Microsoft Store](https://apps.microsoft.com/detail/9N9W83B5HV2F). Signed by the Store, updates come through the Store |
+| winget | Windows (x64) | `winget install Shellbridge.App` |
+| Uptodown | Android, Windows, Mac (Apple Silicon) | [Android](https://shellbridge.en.uptodown.com/android), [Windows](https://shellbridge.en.uptodown.com/windows), [Mac](https://shellbridge.en.uptodown.com/mac) |
+
 Installers and scripts (all unsigned, see [Installers](#installers)):
 
 | Platform | File | Notes |
@@ -85,7 +93,8 @@ None of the installers, packages and scripts is code-signed. The files are check
   The last two run on a saved copy of the script. It installs to `~/.local/opt/shellbridge` on Linux (with a menu entry) and to `~/Applications/Shellbridge.app` on macOS.
 - **macOS disk image:** open the `.dmg` and drag Shellbridge to Applications. The app is not notarized: right-click and choose Open, or use System Settings > Privacy & Security > Open Anyway.
 - Uninstalling never removes your profile and settings.
-- winget manifests (`Shellbridge-<version>-winget-manifests.zip`) and a Homebrew cask (`shellbridge.rb`) are attached to each release as files only. They are not in the winget or Homebrew catalogues, so `winget install` and `brew install` do not find Shellbridge yet.
+- **winget:** `winget install Shellbridge.App`, and `winget upgrade Shellbridge.App` for a newer version. It uses the same setup.
+- A Homebrew cask (`shellbridge.rb`) is attached to each release as a file only. It is not in the Homebrew catalogue, so `brew install` does not find Shellbridge yet.
 
 ### Verify the download
 

@@ -269,7 +269,7 @@
   {
    "name": "Installers for the desktop app",
    "area": "On your computer",
-   "description": "A Windows setup (per user, no administrator rights, silent install possible), .deb and .rpm packages, install scripts that need one command (PowerShell on Windows, a shell without root on Linux and macOS), and a macOS disk image. Uninstalling never removes your profile. The packages are not code-signed. The install scripts can install a version that you name.",
+   "description": "A Windows setup (per user, no administrator rights, silent install possible), .deb and .rpm packages, install scripts that need one command (PowerShell on Windows, a shell without root on Linux and macOS), and a macOS disk image. On Windows also in the Microsoft Store and winget. Uninstalling never removes your profile. Only the Store copy is code-signed. The install scripts can install a version that you name.",
    "url": "https://shellbridge.site/features/desktop.html#install"
   },
   {
