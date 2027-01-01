@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://github.com/nRafinia/Shellbridge.Release/releases/download/
+Suites: repodata/
+Architectures: amd64 arm64
+Signed-By: /etc/apt/keyrings/shellbridge.asc

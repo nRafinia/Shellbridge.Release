@@ -1,0 +1,9 @@
+# The index is signed and holds the SHA-256 of each package, so the packages need no signature of their own.
+[shellbridge]
+name=Shellbridge
+baseurl=https://github.com/nRafinia/Shellbridge.Release/releases/download/
+type=rpm-md
+enabled=1
+repo_gpgcheck=1
+gpgcheck=0
+gpgkey=https://shellbridge.site/linux/shellbridge.asc
