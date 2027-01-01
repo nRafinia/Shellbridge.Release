@@ -93,7 +93,7 @@
       card.querySelectorAll('[data-dl]').forEach(function (btn) {
         var id = btn.getAttribute('data-dl'), a = FILES[id] && findFile(rel.assets, id);
         if (!a) { btn.hidden = true; return; }
-        btn.hidden = false; btn.href = a.url;
+        btn.hidden = false; btn.href = a.url; btn.removeAttribute('target');
         btn.title = a.name + ' \u00b7 ' + size(a.size);
         var sz = btn.querySelector('[data-size]'); if (sz) sz.textContent = size(a.size);
         shown.push(btn); names.push(a.name + ' (' + size(a.size) + ')');
